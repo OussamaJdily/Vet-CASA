@@ -1,3 +1,6 @@
 node_modules/
-promo/cap/
-promo/out/
+cap/
+out/
+out2/
+raw/
+raw_old/
