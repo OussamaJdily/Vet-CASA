@@ -9,30 +9,30 @@ const BEAT = (60 / 124) * 30;
 export const bf = (n: number) => Math.round(n * BEAT);
 export const TOTAL2 = bf(58);
 
-const CREAM = '#F6F4F1';
-const BROWN = '#2B2724';
-const INK = '#0B0B0B';
-const OR = '#F0AD73'; // client accent (Barbor)
-const F = 'Instrument Sans, Helvetica Neue, Arial, sans-serif';
-const DOTS = {blue: '#3F5BD9', yellow: '#F5B335', green: '#2FA37F', red: '#F0643F'};
+export const CREAM = '#F6F4F1';
+export const BROWN = '#2B2724';
+export const INK = '#0B0B0B';
+export const OR = '#F0AD73'; // client accent (Barbor)
+export const F = 'Instrument Sans, Helvetica Neue, Arial, sans-serif';
+export const DOTS = {blue: '#3F5BD9', yellow: '#F5B335', green: '#2FA37F', red: '#F0643F'};
 
-const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const out = Easing.bezier(0.16, 1, 0.3, 1);
-const inOut = Easing.bezier(0.65, 0, 0.2, 1);
-const slam = (f: number, at = 0, d = 9) => interpolate(f, [at, at + d], [0, 1], {easing: out, ...clamp});
+export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const out = Easing.bezier(0.16, 1, 0.3, 1);
+export const inOut = Easing.bezier(0.65, 0, 0.2, 1);
+export const slam = (f: number, at = 0, d = 9) => interpolate(f, [at, at + d], [0, 1], {easing: out, ...clamp});
 
-const FontCss = () => (
+export const FontCss = () => (
   <style>{`@font-face{font-family:'Instrument Sans';src:url(${staticFile('fonts/instrument.woff2')}) format('woff2');font-weight:400 700}`}</style>
 );
 
-const Grain: React.FC<{o?: number}> = ({o = 0.09}) => {
+export const Grain: React.FC<{o?: number}> = ({o = 0.09}) => {
   const f = useCurrentFrame();
   const j = (f * 37) % 211;
   return <AbsoluteFill style={{backgroundImage: `url(${staticFile('img/noise.png')})`, backgroundPosition: `${j}px ${(j * 3) % 199}px`, opacity: o, mixBlendMode: 'overlay', pointerEvents: 'none'}} />;
 };
 
 /* ───────── Kreavik mark (4 dots) + wordmark ───────── */
-const Mark: React.FC<{size: number; f: number; at?: number; spin?: boolean}> = ({size, f, at = 0, spin}) => {
+export const Mark: React.FC<{size: number; f: number; at?: number; spin?: boolean}> = ({size, f, at = 0, spin}) => {
   const pos = [
     {c: DOTS.blue, x: 0, y: -1},
     {c: DOTS.yellow, x: 1, y: 0},
@@ -54,7 +54,7 @@ const Mark: React.FC<{size: number; f: number; at?: number; spin?: boolean}> = (
   );
 };
 
-const Lockup: React.FC<{at?: number; scale?: number; tag?: string; sub?: string; textColor?: string}> = ({at = 0, scale = 1, tag, sub, textColor = BROWN}) => {
+export const Lockup: React.FC<{at?: number; scale?: number; tag?: string; sub?: string; textColor?: string}> = ({at = 0, scale = 1, tag, sub, textColor = BROWN}) => {
   const f = useCurrentFrame();
   const word = 'Kreavik'.split('');
   return (
@@ -112,7 +112,7 @@ const Intro: React.FC = () => (
 );
 
 /* ───────── real-footage window helpers ───────── */
-type Ev = {t: number; type: string; x: number; y: number; ms?: number};
+export type Ev = {t: number; type: string; x: number; y: number; ms?: number};
 const cursorAt = (evs: Ev[], t: number) => {
   const moves = evs.filter((e) => e.type === 'move');
   if (!moves.length || t < moves[0].t) return null;
@@ -144,7 +144,7 @@ const Label: React.FC<{idx: number; text: string; light?: boolean}> = ({idx, tex
   );
 };
 
-const Brand: React.FC = () => {
+export const Brand: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <div style={{position: 'absolute', top: 76, left: 80, display: 'flex', alignItems: 'center', gap: 16, opacity: slam(f, 4, 10)}}>
@@ -164,8 +164,8 @@ const Whip: React.FC<{dur: number; children: React.ReactNode}> = ({dur, children
   return <AbsoluteFill style={{transform: `translateX(${x}px)`, filter: blur > 0.5 ? `blur(${blur}px)` : undefined}}>{children}</AbsoluteFill>;
 };
 
-type ShotP = {file: string; from: number; dur: number; kind: 'lap' | 'ph'; label: string; idx: number; evs?: Ev[]; push?: number};
-const Shot: React.FC<ShotP> = ({file, from, dur, kind, label, idx, evs = [], push = 0.07}) => {
+export type ShotP = {file: string; from: number; dur: number; kind: 'lap' | 'ph'; label: string; idx: number; evs?: Ev[]; push?: number};
+export const Shot: React.FC<ShotP> = ({file, from, dur, kind, label, idx, evs = [], push = 0.07}) => {
   const f = useCurrentFrame();
   const t = from + f / 30;
   const src = staticFile(`clips/${file}.mp4`);
@@ -203,7 +203,7 @@ const Shot: React.FC<ShotP> = ({file, from, dur, kind, label, idx, evs = [], pus
 };
 
 /* duo: real laptop + real phone, same section */
-const Duo: React.FC<{dur: number}> = ({dur}) => {
+export const Duo: React.FC<{dur: number}> = ({dur}) => {
   const f = useCurrentFrame();
   const sc = 1 + interpolate(f, [0, dur], [0, 0.05]);
   const pIn = slam(f, 5, 16);
@@ -249,12 +249,12 @@ const Outro: React.FC = () => (
 );
 
 /* flash on downbeats */
-const Flash: React.FC<{at: number; color?: string; d?: number}> = ({at, color = '#fff', d = 6}) => {
+export const Flash: React.FC<{at: number; color?: string; d?: number}> = ({at, color = '#fff', d = 6}) => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{background: color, opacity: interpolate(f, [at - 1, at, at + d], [0, 0.9, 0], clamp), pointerEvents: 'none'}} />;
 };
 
-const Sfx: React.FC<{at: number; file: string; vol?: number; from?: number}> = ({at, file, vol = 0.8, from = 0}) => (
+export const Sfx: React.FC<{at: number; file: string; vol?: number; from?: number}> = ({at, file, vol = 0.8, from = 0}) => (
   <Sequence from={Math.max(0, at)}>
     <Audio src={staticFile(`audio/${file}.mp3`)} volume={vol} startFrom={from} />
   </Sequence>
