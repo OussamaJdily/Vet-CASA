@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Scoop — Casa Craft (9:16)</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/ar.css">
+<style>
+  :root{ --night:#0F0E0D; --cream:#F4EFE6; --mute:#9C958A; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#000;overflow:hidden}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--night);color:var(--cream);
+    font-family:'Switzer',system-ui,sans-serif;transform-origin:0 0}
+  .scene{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:var(--night)}
+  .abs{position:absolute}
+  .display{font-family:'Clash Display',sans-serif;font-weight:600;letter-spacing:-0.04em;line-height:.95}
+  .ar{font-family:'Readex Pro',sans-serif;direction:rtl;unicode-bidi:isolate;letter-spacing:0;font-weight:500;line-height:1.3}
+  .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+  .line>span{display:inline-block;will-change:transform}
+  .C{text-align:center} .C .ar{text-align:center}
+  .clip{position:absolute;overflow:hidden;background:#F7F3EC;will-change:transform}
+  .clip>img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none}
+  .clip.card{box-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1)}
+  .cur{position:absolute;left:0;top:0;width:34px;height:34px;z-index:5;display:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+  .ripple{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2.5px solid rgba(23,20,15,.85);opacity:0;z-index:4}
+  .shade{position:absolute;left:0;right:0;pointer-events:none}
+  .ltw{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:20}
+  .lt{display:flex;align-items:center;gap:20px;padding:22px 40px 22px 22px;border-radius:32px;gap:26px;white-space:nowrap;
+    background:rgba(16,14,12,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+  .lt .n{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Clash Display';font-weight:600;font-size:27px;color:#17140F;flex:none}
+  .lt .tt{font-family:'Clash Display';font-weight:600;font-size:40px;line-height:1.05}
+  .lt .fr{font-size:29px;color:rgba(244,239,230,.8);margin-top:4px}
+  .lt .arl{font-size:29px;color:rgba(244,239,230,.8);margin-top:2px;text-align:left}
+  .kick{display:flex;align-items:center;gap:16px;font-size:25px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);white-space:nowrap}
+  .kick b{font-family:'Clash Display';letter-spacing:.02em;font-size:28px}
+  .kick i{display:block;height:2px;width:56px;background:currentColor;transform-origin:0 50%}
+  .kick .ar{font-size:27px;letter-spacing:0;text-transform:none;color:var(--mute)}
+  .pill{display:inline-flex;align-items:center;gap:16px;height:70px;padding:0 34px;border-radius:35px;background:var(--cream);color:#17140F;font-size:26px;font-weight:600;white-space:nowrap}
+  .pill .sep{width:1.5px;height:28px;background:currentColor;opacity:.25}
+  .pill b{width:12px;height:12px;border-radius:50%;background:#9FD27A;display:inline-block}
+  .glass{background:rgba(16,14,12,.74);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--cream)}
+  .dot{position:absolute;border-radius:50%}
+  #wipe{position:absolute;inset:0;pointer-events:none;z-index:50}
+  .bar-wipe{position:absolute;top:0;height:100%}
+  #grain{position:absolute;inset:0;z-index:58;pointer-events:none;background-image:url(assets/grain.png);mix-blend-mode:overlay;opacity:.07}
+  .wm{position:absolute;left:56px;top:104px;width:96px;z-index:60;pointer-events:none}
+  #flash{position:absolute;inset:0;background:#fff;z-index:55;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- A INTRO FLASHES -->
+  <section class="scene" id="A">
+    <div class="clip" id="Aclip" style="left:0;top:0;width:1080px;height:1920px"><img alt=""></div>
+    <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(15,14,13,.45),rgba(15,14,13,.72))"></div><div class="abs" style="inset:0;background:radial-gradient(60% 30% at 50% 47%,rgba(15,14,13,.55),rgba(15,14,13,0))"></div>
+    <div class="abs C" id="Aw" style="left:0;right:0;top:770px"></div>
+  </section>
+
+  <!-- B LOGO -->
+  <section class="scene" id="B">
+    <img id="Bbase" class="abs" src="assets/logo-base.png" style="left:50%;top:50%;width:600px;margin:-330px 0 0 -300px">
+    <img id="Btop" class="abs" src="assets/logo-top-w.png" style="left:50%;top:50%;width:600px;margin:-330px 0 0 -300px">
+    <div class="abs kick" id="Bk" style="left:0;right:0;top:1170px;justify-content:center;color:var(--cream);font-size:34px"><span>pr&eacute;sente</span><i style="width:40px"></i><span class="ar" style="color:var(--cream);font-size:36px">تقدّم</span></div>
+  </section>
+
+  <!-- C TITLE -->
+  <section class="scene" id="C">
+    <div class="abs display C" id="Cw" style="left:0;right:0;top:700px;font-size:270px;font-weight:700;letter-spacing:-.06em"><span class="line"><span>scoop</span></span></div>
+    <div class="abs C" id="Cs" style="left:0;right:0;top:1030px">
+      <span class="line" style="font-size:48px;font-weight:500"><span>Boutique de mode en ligne</span></span>
+      <span class="line ar" style="font-size:46px;margin-top:10px"><span>متجر أزياء إلكتروني</span></span>
+    </div>
+    <div id="Cdots"></div>
+  </section>
+
+  <!-- D HERO (card template) -->
+  <section class="scene" id="D">
+    <div class="abs kick" id="Dk" style="left:60px;top:300px"><b>01</b><i></i><span>Shuffle</span><span class="ar">التنسيق</span></div>
+    <div class="abs" id="Dt" style="left:56px;top:350px">
+      <span class="line display" style="font-size:96px"><span>Un look complet,</span></span>
+      <span class="line display" style="font-size:96px"><span>en un clic.</span></span>
+      <span class="line ar" style="font-size:54px;font-weight:600;margin-top:14px;text-align:left"><span>إطلالة كاملة بنقرة واحدة.</span></span>
+    </div>
+    <div class="clip" id="Dclip"><img alt=""></div>
+  </section>
+
+  <!-- E FLAVOURS -->
+  <section class="scene" id="E"><div class="clip" id="Eclip" style="left:0;top:0;width:1080px;height:1920px"><img alt=""></div>
+    <div class="shade" style="bottom:0;height:760px;background:linear-gradient(180deg,rgba(15,14,13,0),rgba(15,14,13,.55))"></div></section>
+
+  <!-- F HOME -->
+  <section class="scene" id="F"><div class="clip" id="Fclip" style="left:0;top:0;width:1080px;height:1920px"><img alt=""></div>
+    <div class="shade" style="bottom:0;height:760px;background:linear-gradient(180deg,rgba(15,14,13,0),rgba(15,14,13,.55))"></div></section>
+
+  <!-- G STACK -->
+  <section class="scene" id="G">
+    <div class="abs" id="Ggrid" style="inset:0;transform-origin:50% 50%"></div>
+    <div class="abs C" id="Gt" style="left:0;right:0;top:850px;z-index:10;text-align:center"></div>
+  </section>
+
+  <!-- H PRODUCT (card) -->
+  <section class="scene" id="H">
+    <div class="abs kick" id="Hk" style="left:60px;top:300px"><b>04</b><i></i><span>Fiche produit</span><span class="ar">صفحة المنتج</span></div>
+    <div class="abs" id="Ht" style="left:56px;top:350px">
+      <span class="line display" style="font-size:96px"><span>Taille, panier,</span></span>
+      <span class="line display" style="font-size:96px"><span>c&rsquo;est r&eacute;gl&eacute;.</span></span>
+      <span class="line ar" style="font-size:54px;font-weight:600;margin-top:14px;text-align:left"><span>المقاس والسلة في ثوانٍ.</span></span>
+    </div>
+    <div class="clip card" id="Hclip"><img alt=""></div>
+  </section>
+
+  <!-- I SEARCH (card) -->
+  <section class="scene" id="I">
+    <div class="abs kick" id="Ik" style="left:60px;top:300px"><b>05</b><i></i><span>Recherche</span><span class="ar">البحث</span></div>
+    <div class="abs" id="It" style="left:56px;top:350px">
+      <span class="line display" style="font-size:96px"><span>Trouv&eacute;</span></span>
+      <span class="line display" style="font-size:96px"><span>en un mot.</span></span>
+      <span class="line ar" style="font-size:54px;font-weight:600;margin-top:14px;text-align:left"><span>ابحث بكلمة واحدة.</span></span>
+    </div>
+    <div class="clip card" id="Iclip"><img alt=""></div>
+  </section>
+
+  <!-- J MOBILE full-bleed -->
+  <section class="scene" id="J">
+    <div class="clip" id="Jbg" style="left:-60px;top:-60px;width:1200px;height:2040px;filter:blur(46px) saturate(1.15)"><img alt=""></div>
+    <div class="abs" style="inset:0;background:rgba(15,14,13,.55)"></div>
+    <div class="clip" id="Jclip" style="left:154px;top:205px;width:772px;height:1670px;border-radius:64px;box-shadow:0 0 0 12px #1b1917,0 0 0 14px rgba(255,255,255,.16),0 60px 120px -30px rgba(0,0,0,.85)"><img alt=""></div>
+    <div class="abs C" id="Jt" style="left:0;right:0;top:1500px;z-index:10;text-align:center"></div>
+  </section>
+
+  <!-- K FEATURES -->
+  <section class="scene" id="K">
+    <div class="abs kick" id="Kk" style="left:60px;top:300px"><b>07</b><i></i><span>Services</span><span class="ar">الخدمات</span></div>
+    <div id="Kitems"></div>
+    <div class="abs" id="Kprog" style="left:60px;right:60px;top:1420px;height:3px;background:rgba(244,239,230,.15)"><div style="height:100%;width:0;background:var(--cream)"></div></div>
+  </section>
+
+  <!-- L WALL -->
+  <section class="scene" id="L">
+    <div class="abs" id="Lwall" style="left:0;top:0;width:5880px;height:3360px;transform-origin:0 0"></div>
+    <div class="abs" id="Ltint" style="inset:0;background:rgba(15,14,13,0)"></div>
+    <div class="abs display C" id="Lw" style="left:0;right:0;top:760px;font-size:250px;font-weight:700;letter-spacing:-.06em"><span class="line"><span>scoop</span></span></div>
+    <div class="abs C" id="Ls" style="left:0;right:0;top:1060px">
+      <span class="line" style="font-size:32px;font-weight:500"><span>Design &amp; d&eacute;veloppement</span></span>
+      <span class="line" style="font-size:32px;font-weight:700"><span>Casa Craft</span></span>
+      <span class="line ar" style="font-size:30px;margin-top:8px"><span>تصميم وتطوير Casa Craft</span></span>
+    </div>
+  </section>
+
+  <!-- M END -->
+  <section class="scene" id="M">
+    <img id="Mbase" class="abs" src="assets/logo-base.png" style="left:50%;top:330px;width:480px;margin-left:-240px">
+    <img id="Mtop" class="abs" src="assets/logo-top-w.png" style="left:50%;top:330px;width:480px;margin-left:-240px">
+    <div class="abs C" id="Mt" style="left:0;right:0;top:820px">
+      <span class="line display" style="font-size:110px"><span>Un projet</span></span>
+      <span class="line display" style="font-size:110px"><span>en t&ecirc;te&nbsp;?</span></span>
+      <span class="line ar" style="font-size:62px;font-weight:600;margin-top:14px"><span>لديك مشروع في بالك؟</span></span>
+    </div>
+    <div class="abs C" id="Mp" style="left:0;right:0;top:1250px"><span class="pill" style="height:86px;font-size:32px;padding:0 46px;border-radius:43px;gap:18px"><b></b>Contactez-moi<span class="sep"></span><span class="ar" style="font-weight:600">تواصل معي</span></span></div>
+    <div class="abs kick" id="Mf" style="left:0;right:0;top:1400px;justify-content:center;color:var(--mute);font-size:18px"><span>Casa Craft</span><i style="width:30px"></i><span>Creative Digital Services</span></div>
+  </section>
+
+  <div id="wipe"></div>
+  <div id="flash"></div>
+  <div id="grain"></div>
+  <img class="wm" id="wmD" src="assets/logo-w.png" alt="">
+  <img class="wm" id="wmL" src="assets/logo.png" alt="">
+</div>
+
+<script>
+const W=1080, H=1920, FPS=30, PAL=['#F6C6CC','#C9D0F3','#D5E5BE','#F5E7A6','#F8D2B8'];
+const $=s=>document.querySelector(s);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, prog=(t,a,d)=>clamp((t-a)/d);
+const E={ out:t=>1-Math.pow(1-clamp(t),3), expo:t=>{t=clamp(t);return t===1?1:1-Math.pow(2,-10*t)},
+  inOut:t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}, in:t=>Math.pow(clamp(t),3),
+  quint:t=>{t=clamp(t);return t<.5?16*t*t*t*t*t:1-Math.pow(-2*t+2,5)/2},
+  back:t=>{t=clamp(t);const c1=1.25,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)} };
+
+const N={dhero:252,dflav:150,dhome:360,dshop:195,dproduct:180,dlooks:210,dnewin:165,dsearch:165,mshop:180,mlooks:180,mproduct:180,mhome:180};
+const CUR={};
+async function loadCursors(){ for(const k of ['dhero','dflav','dshop','dproduct','dnewin','dsearch']){ try{ CUR[k]=await (await fetch(`frames/${k}/cursor.json`)).json(); }catch(e){} } }
+const src=(shot,t)=>`frames/${shot}/${String(clamp(Math.floor(t*30),0,N[shot]-1)).padStart(4,'0')}.jpg`;
+const pending=[];
+function setImg(img,s){ if(img.getAttribute('src')!==s){ img.setAttribute('src',s); pending.push(img.decode().catch(()=>{})); } }
+
+const ARROW=`<svg class="cur arrow" viewBox="0 0 34 34"><path d="M6 4 L6 27 L12 21.6 L16.4 30.5 L20.6 28.6 L16.3 19.8 L24.5 19.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+const HAND=`<svg class="cur hand" viewBox="0 0 34 34"><path d="M12 3.5c1.2 0 2.1.9 2.1 2.1v8.6l.6-.1c.3-1 1.2-1.7 2.3-1.7 1 0 1.9.6 2.2 1.5.4-.5 1.1-.8 1.8-.8 1.1 0 2 .7 2.2 1.7.4-.3.9-.4 1.5-.4 1.3 0 2.3 1 2.3 2.3V23c0 4.2-3.4 7.4-7.5 7.4h-2.4c-2.3 0-4.4-1.1-5.8-2.9l-4.8-6.6c-.7-1-.5-2.4.5-3.1 1-.7 2.2-.5 2.9.3l1.9 2.2V5.6c0-1.2.9-2.1 2.2-2.1z" fill="#fff" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+function decorate(c){ c.insertAdjacentHTML('beforeend',ARROW+HAND+'<div class="ripple"></div>'); }
+['Dclip','Eclip','Hclip','Iclip'].forEach(id=>decorate(document.getElementById(id)));
+
+/* cover-fit footage into a w×h box; cam = {s (extra zoom), cx, cy (focus, 0..1 of source), follow (0..1 pan toward cursor)} */
+function clip(el,shot,t,w,h,cam){
+  const mob=shot[0]==='m', IW=mob?975:1920, IH=mob?2110:1080, VPW=mob?390:1536;
+  const img=el.querySelector('img'); setImg(img,src(shot,t)); img.style.width=IW+'px'; img.style.height=IH+'px';
+  const c=Object.assign({s:1,cx:.5,cy:.5,follow:0},cam||{}); const cd=CUR[shot]; const f=Math.floor(t*30);
+  let cx=c.cx, cy=c.cy;
+  if(c.follow && cd){ let sx=0,sy=0,n=0; for(let i=f-14;i<=f+14;i++){ const q=cd.frames[clamp(i,0,cd.frames.length-1)]; if(q){sx+=q.x;sy+=q.y;n++;} }
+    if(n){ cx=lerp(cx,sx/n/VPW,c.follow); cy=lerp(cy,sy/n/(VPW*IH/IW),c.followY||0); } }
+  const S=Math.max(w/IW,h/IH)*c.s, dW=IW*S, dH=IH*S;
+  const tx=clamp(w/2-cx*dW,w-dW,0), ty=clamp(h/2-cy*dH,h-dH,0);
+  img.style.transform=`translate(${tx}px,${ty}px) scale(${S})`;
+  const ar=el.querySelector('.arrow'); if(!ar) return; const hd=el.querySelector('.hand'), rp=el.querySelector('.ripple');
+  const fr=cd&&cd.frames[clamp(f,0,cd.frames.length-1)];
+  if(!fr){ ar.style.display='none'; hd.style.display='none'; rp.style.opacity=0; return; }
+  const k=(IW/VPW)*S, px=tx+fr.x*k, py=ty+fr.y*k;
+  const sc=clamp(k*0.62,.62,2.2)*(fr.down?.88:1);
+  const use=fr.ptr?hd:ar, other=fr.ptr?ar:hd; other.style.display='none'; use.style.display='block';
+  const hx=fr.ptr?12:6, hy=4; use.style.transformOrigin=`${hx}px ${hy}px`; use.style.transform=`translate(${px-hx}px,${py-hy}px) scale(${sc})`;
+  let lc=-1; for(let i=f;i>=Math.max(0,f-14);i--){ if(cd.frames[i]&&cd.frames[i].down&&!(cd.frames[i-1]&&cd.frames[i-1].down)){lc=i;break;} }
+  if(lc>=0){ const q=(t*30-lc)/14; rp.style.left=px+'px'; rp.style.top=py+'px'; rp.style.opacity=(1-q)*.8; rp.style.transform=`scale(${(.3+q*1.1)*clamp(k*.7,.7,2)})`; } else rp.style.opacity=0;
+}
+function box(el,x,y,w,h,r=0){ el.style.left=x+'px'; el.style.top=y+'px'; el.style.width=w+'px'; el.style.height=h+'px'; el.style.borderRadius=r+'px'; }
+function lines(root,t,start,stg=.08,dur=.75,out=null){ root.querySelectorAll('.line>span').forEach((s,i)=>{ let y=(1-E.expo(prog(t,start+i*stg,dur)))*112; if(out!==null) y-=E.in(prog(t,out+i*.03,.3))*112; s.style.transform=`translateY(${y}%)`; }); }
+function kick(el,t,a,out=null){ let o=E.out(prog(t,a,.45)); if(out!==null) o*=1-E.out(prog(t,out,.25)); el.style.opacity=o; const r=el.querySelector('i'); if(r) r.style.transform=`scaleX(${E.expo(prog(t,a+.1,.7))})`; }
+function punch(el,t){ const p=E.expo(prog(t,0,.4)); el.style.transform=`scale(${lerp(1.08,1,p)})`; el.style.filter=p<1?`blur(${(1-p)*10}px)`:'none'; }
+
+function makeLT(parent,top,n,col,title,fr,ar){ const w=document.createElement('div'); w.className='ltw'; w.style.top=top+'px';
+  w.innerHTML=`<div class="lt"><div class="n" style="background:${col}">${n}</div><div><div class="tt">${title}</div><div class="fr">${fr}</div><div class="ar arl">${ar}</div></div></div>`; parent.appendChild(w); return w.firstElementChild; }
+function lt(el,t,a,out){ const p=E.expo(prog(t,a,.7)), q=E.in(prog(t,out,.3)); el.style.opacity=clamp(p*1.5)*(1-q); el.style.transform=`translateY(${(1-p)*60+q*30}px)`; }
+const LT={ D:makeLT($('#D'),1330,'01',PAL[0],'Shuffle','Femme, homme, en un geste.','للنساء والرجال بلمسة.'),
+  E:makeLT($('#E'),1440,'02',PAL[2],'Catégories','Cinq univers, un survol.','خمس فئات بتمريرة.'),
+  F:makeLT($('#F'),1440,'03',PAL[3],'Accueil','Un parcours fluide.','تصفّح سلس وحيوي.'),
+  H:makeLT($('#H'),1380,'04',PAL[1],'Paiement à la livraison','Simple et rassurant.','بسيط ومطمئن.'),
+  I:makeLT($('#I'),1380,'05',PAL[4],'Résultats en direct','Pendant la saisie.','أثناء الكتابة.') };
+
+/* intro */
+const AW=[['Mode','موضة','mhome',.3,{cy:0}],['Couleurs','ألوان','dflav',2.4,{follow:1}],['Looks','إطلالات','mlooks',1.3,{cy:0}],['Panier','السلة','dproduct',3.9,{cx:.86}],['Recherche','بحث','dsearch',3.3,{cx:.3}],['Style','أناقة','mshop',2.2,{cy:0}]];
+$('#Aw').innerHTML=AW.map((w,i)=>`<div class="w" style="position:absolute;left:0;right:0;display:none"><div class="display" style="font-size:190px;color:#fff">${w[0]}</div><div class="ar" style="font-size:88px;font-weight:600;color:#fff;margin-top:12px;text-align:center">${w[1]}</div></div>`).join('');
+for(let i=0;i<5;i++){ const d=document.createElement('div'); d.className='dot'; d.style.cssText=`width:30px;height:30px;background:${PAL[i]};left:${540-84+i*42-15}px;top:1200px`; $('#Cdots').appendChild(d); }
+
+/* stack */
+const GSH=['dshop','dnewin','dlooks'], GW=960, GH=540;
+GSH.forEach((s,i)=>{ const c=document.createElement('div'); c.className='clip card'; box(c,60,190+i*(GH+30),GW,GH,24); c.innerHTML='<img alt="">'; c.dataset.shot=s; $('#Ggrid').appendChild(c); });
+$('#Gt').innerHTML=`<div class="glass" id="Gp" style="display:inline-flex;flex-direction:column;align-items:center;padding:28px 48px;border-radius:32px"><div class="display" style="font-size:66px">Chaque page,</div><div class="display" style="font-size:66px">soignée.</div><div class="ar" style="font-size:40px;font-weight:600;margin-top:10px;text-align:center">كل صفحة بعناية.</div></div>`;
+
+/* mobile */
+const JS=[['mhome',.4],['mshop',1.0],['mlooks',1.6],['mproduct',.6]];
+$('#Jt').innerHTML=`<div class="glass" id="Jp" style="display:inline-flex;flex-direction:column;align-items:center;padding:28px 46px;border-radius:32px"><div class="kick" style="justify-content:center;margin-bottom:16px"><b>06</b><i></i><span>Mobile</span><span class="ar">الهاتف</span></div><div class="display" style="font-size:72px">Pensée mobile.</div><div class="ar" style="font-size:42px;font-weight:600;margin-top:8px;text-align:center">مصمَّم للهاتف أولاً.</div></div>`;
+
+/* features */
+const KI=[['Paiement','à la livraison','الدفع عند الاستلام',PAL[3]],['Livraison offerte','dès 1 500 DH','توصيل مجاني من 1500 درهم',PAL[2]],['Échange','sous 7 jours','استبدال خلال 7 أيام',PAL[1]],['Fait','au Maroc','صنع في المغرب',PAL[4]]];
+$('#Kitems').innerHTML=KI.map(([a,b,ar,c])=>`<div class="abs C k" style="left:0;right:0;top:620px;display:none"><div style="width:80px;height:80px;border-radius:50%;background:${c};margin:0 auto 46px"></div><span class="line display" style="font-size:112px"><span>${a}</span></span><span class="line display" style="font-size:112px"><span>${b}</span></span><span class="line ar" style="font-size:60px;font-weight:600;margin-top:20px"><span>${ar}</span></span></div>`).join('');
+
+/* wall */
+const WSH=['dhero','dflav','dshop','dhome','dlooks','dproduct','dnewin','dsearch','dhome'], WOFF=[2.0,2.0,3.0,6.0,3.2,4.5,2.4,3.6,9.0];
+WSH.forEach((s,i)=>{ const c=document.createElement('div'); c.className='clip card'; box(c,(i%3)*1980,Math.floor(i/3)*1140,1920,1080,40); c.innerHTML='<img alt="">'; $('#Lwall').appendChild(c); });
+
+function bars(host){ for(let i=0;i<5;i++){ const b=document.createElement('div'); b.className='bar-wipe'; b.style.cssText=`left:${i*216}px;width:218px;background:${PAL[i]}`; host.appendChild(b);} }
+bars($('#wipe'));
+
+/* ---------------- timeline: 120 BPM ---------------- */
+const TL=[['A',0,3],['B',3,2],['C',5,2],['D',7,8],['E',15,4],['F',19,4],['G',23,4],['H',27,5],['I',32,3],['J',35,6],['K',41,4],['L',45,3],['M',48,4]];
+const DURATION=52, WIPES=[23,35];
+const TONE={A:'d',B:'x',C:'d',D:'d',E:'l',F:'l',G:'d',H:'d',I:'d',J:'d',K:'d',L:'d',M:'x'};
+const CARD={x:30,y:700,w:1020,h:574};
+
+function cardScene(id,shot,t,st,cam,enterFull){
+  const el=$('#'+id+'clip');
+  let g=1; if(enterFull) g=E.quint(prog(t,.35,1.1));
+  const bx=lerp(0,CARD.x,g), by=lerp(0,CARD.y,g), bw=lerp(W,CARD.w,g), bh=lerp(H,CARD.h,g);
+  if(!enterFull){ const e=E.expo(prog(t,0,.9)); el.style.transform=`translateY(${(1-e)*260}px) scale(${lerp(.92,1,e)})`; el.style.opacity=clamp(e*1.6); }
+  box(el,bx,by,bw,bh,lerp(0,26,g)); clip(el,shot,st,bw,bh,cam);
+  if(enterFull) el.classList.toggle('card',g>.05);
+}
+
+const R={
+  A(t){ const i=Math.min(5,Math.floor(t/.5)), l=t-i*.5, w=AW[i];
+    clip($('#Aclip'),w[2],w[3]+l,W,H,w[4]); $('#Aclip img').style.filter='blur(3px) brightness(.9)'; $('#Aclip').style.transform=`scale(${lerp(1.12,1.02,E.out(l/.5))})`;
+    document.querySelectorAll('#Aw .w').forEach((el,j)=>{ el.style.display=j===i?'block':'none'; if(j===i){ const p=E.expo(l/.22); el.style.transform=`scale(${lerp(1.18,1,p)})`; el.style.opacity=clamp(p*2); } });
+    $('#flash').style.opacity = l<.06 && i>0 ? .3*(1-l/.06) : 0; },
+  B(t){ const tp=E.back(prog(t,.05,.6)); $('#Btop').style.transform=`translateY(${(1-tp)*-190}px)`; $('#Btop').style.opacity=clamp(prog(t,.05,.15));
+    const bs=E.expo(prog(t,.2,.7)); $('#Bbase').style.transform=`translateY(${(1-bs)*90}px)`; $('#Bbase').style.opacity=bs;
+    kick($('#Bk'),t,.7,1.75); const o=E.in(prog(t,1.7,.3)); [$('#Btop'),$('#Bbase')].forEach(e=>{ if(o>0){ e.style.opacity=1-o; e.style.filter=`blur(${o*10}px)`;} else e.style.filter='none'; }); },
+  C(t){ lines($('#Cw'),t,.05,.1,.9,1.75); lines($('#Cs'),t,.35,.1,.7,1.75); $('#Cw').style.transform=`scale(${lerp(1,1.05,t/2)})`;
+    [...$('#Cdots').children].forEach((d,i)=>{ const p=E.back(prog(t,.6+i*.06,.45)); d.style.transform=`scale(${p*(1-prog(t,1.75,.2))})`; }); },
+  D(t){ kick($('#Dk'),t,1.0,7.6); lines($('#Dt'),t,1.05,.09,.8,7.55);
+    const g=E.quint(prog(t,.35,1.1)); const el=$('#Dclip'); const bw=lerp(W,CARD.w,g), bh=lerp(H,CARD.h,g);
+    box(el,lerp(0,CARD.x,g),lerp(0,CARD.y,g),bw,bh,lerp(0,26,g)); el.classList.toggle('card',g>.05);
+    clip(el,'dhero',t,bw,bh,{s:lerp(1,1.06,prog(t,1.6,6)),cx:.5,cy:.55});
+    lt(LT.D,t,1.6,7.6); },
+  E(t){ punch($('#Eclip'),t); clip($('#Eclip'),'dflav',.4+t,W,H,{s:1.5,cx:.5,cy:.8,follow:1}); lt(LT.E,t,.5,3.6); },
+  F(t){ punch($('#Fclip'),t); const st=1.8+9.9*E.inOut(t/4); clip($('#Fclip'),'dhome',st,W,H,{s:1.35,cx:.45,cy:.72}); lt(LT.F,t,.4,3.6); },
+  G(t){ [...$('#Ggrid').children].forEach((c,i)=>{ const p=E.expo(prog(t,.05+i*.1,.8)); c.style.transform=`translateX(${(1-p)*(i%2?-1:1)*700}px)`; c.style.opacity=clamp(p*1.6);
+      clip(c,c.dataset.shot,[1.0,1.5,1.2][i]+t,GW,GH,null); });
+    $('#Ggrid').style.transform=`scale(${lerp(1,1.03,t/4)})`;
+    const p=E.back(prog(t,.75,.5)); $('#Gp').style.transform=`scale(${lerp(.9,1,p)})`; $('#Gp').style.opacity=clamp(p*1.4)*(1-prog(t,3.6,.3)); },
+  H(t){ kick($('#Hk'),t,.15,4.6); lines($('#Ht'),t,.2,.09,.8,4.55);
+    const st=.6+t; const push=E.inOut(prog(st,1.0,.8))*(1-E.inOut(prog(st,3.5,.7)));
+    cardScene('H','dproduct',t,st,{s:lerp(1,1.9,push),cx:.6,cy:.68},false); lt(LT.H,t,.9,4.6); },
+  I(t){ kick($('#Ik'),t,.15,2.65); lines($('#It'),t,.2,.09,.8,2.6);
+    const st=.5+t; const push=E.inOut(prog(st,.9,.7))*(1-E.inOut(prog(st,2.7,.6)));
+    cardScene('I','dsearch',t,st,{s:lerp(1,1.9,push),cx:.28,cy:.2},false); lt(LT.I,t,.7,2.65); },
+  J(t){ const i=Math.min(3,Math.floor(t/1.5)), l=t-i*1.5; const [sh,off]=JS[i];
+    clip($('#Jclip'),sh,off+l,772,1670,{cy:0}); clip($('#Jbg'),sh,off+l,1200,2040,{cy:.3}); const p=E.expo(prog(l,0,.4)); const ent=E.quint(prog(t,0,.9)); $('#Jclip').style.transform=`translateY(${(1-ent)*600}px) scale(${lerp(1.04,1,p)})`; $('#Jclip').querySelector('img').style.filter=p<1&&i>0?`blur(${(1-p)*8}px)`:'none';
+    const q=E.back(prog(t,.5,.55)); $('#Jp').style.transform=`scale(${lerp(.88,1,q)})`; $('#Jp').style.opacity=clamp(q*1.4)*(1-prog(t,5.65,.3)); },
+  K(t){ kick($('#Kk'),t,.05,3.75); const i=Math.min(3,Math.floor(t)), l=t-i;
+    document.querySelectorAll('#Kitems .k').forEach((el,j)=>{ el.style.display=j===i?'block':'none'; if(j===i){ lines(el,l,0,.07,.55,j<3?.78:3.0); const d=el.firstElementChild; d.style.transform=`scale(${E.back(prog(l,0,.4))})`; } });
+    $('#Kprog div').style.width=(clamp(t/4)*100)+'%'; },
+  L(t){ const z=E.quint(prog(t,.2,1.6));
+    const s0=H/1080, s1=1000/5880, s=s0*Math.pow(s1/s0,z);           // exponential zoom feels linear
+    const cx=1980+960, cy=1140+540;
+    const wx=W/2-cx*s, wy=H/2-cy*s;
+    $('#Lwall').style.transform=`translate(${wx}px,${wy}px) scale(${s})`;
+    [...$('#Lwall').children].forEach((c,i)=>{ clip(c,WSH[i],WOFF[i]+t,1920,1080,null); });
+    $('#Ltint').style.background=`rgba(15,14,13,${.78*E.out(prog(t,1.7,.6))})`;
+    lines($('#Lw'),t,1.85,.1,.8); lines($('#Ls'),t,2.05,.08,.6); },
+  M(t){ const tp=E.back(prog(t,.05,.6)); $('#Mtop').style.transform=`translateY(${(1-tp)*-170}px)`; $('#Mtop').style.opacity=clamp(prog(t,.05,.15));
+    const bs=E.expo(prog(t,.2,.7)); $('#Mbase').style.transform=`translateY(${(1-bs)*80}px)`; $('#Mbase').style.opacity=bs;
+    lines($('#Mt'),t,.55,.1,.85); const p=E.back(prog(t,1.1,.55)); $('#Mp').style.transform=`scale(${lerp(.85,1,p)})`; $('#Mp').style.opacity=clamp(p*1.3);
+    kick($('#Mf'),t,1.4); }
+};
+
+function drawWipe(t){ const host=$('#wipe'); let any=false;
+  for(const c of WIPES){ const a=c-.45; if(t>=a&&t<=c+.5){ any=true; [...host.children].forEach((b,i)=>{ const pin=E.inOut(prog(t,a+i*.04,.42)), pout=E.inOut(prog(t,c+.02+i*.04,.42)); b.style.transform=`translateY(${(1-pin)*100-pout*100}%)`; }); } }
+  host.style.display=any?'block':'none'; }
+
+window.seek=async function(t){
+  pending.length=0; let tone='d';
+  for(const [id,s,d] of TL){ const el=document.getElementById(id), on=t>=s&&t<s+d; el.style.visibility=on?'visible':'hidden'; if(on){ R[id](t-s); tone=TONE[id]; } }
+  if(!(t<3)) $('#flash').style.opacity=0;
+  drawWipe(t);
+  const f=Math.floor(t*30); $('#grain').style.backgroundPosition=`${(f*137)%384}px ${(f*251)%384}px`;
+  const fi=clamp((t-.3)/.3); $('#wmD').style.opacity=(tone==='d'?.95:0)*fi; $('#wmL').style.opacity=(tone==='l'?.95:0)*fi;
+  await Promise.all(pending);
+};
+window.DURATION=DURATION; window.FPS=FPS; window.W=W; window.H=H;
+(async()=>{ await document.fonts.ready; await loadCursors();
+  const fit=()=>{ const k=Math.min(innerWidth/W,innerHeight/H); $('#stage').style.transform=`scale(${k})`; };
+  if(!location.search.includes('render')){ fit(); addEventListener('resize',fit); const t0=performance.now(); const loop=async()=>{ await seek(((performance.now()-t0)/1000)%DURATION); requestAnimationFrame(loop); }; loop(); }
+  window.READY=true; })();
+</script>
+</body>
+</html>

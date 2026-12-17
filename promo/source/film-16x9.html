@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Scoop — Casa Craft (16:9)</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/ar.css">
+<style>
+  :root{ --paper:#F3F1EC; --ink:#0E0E0E; --mute:#8A857C; --line:rgba(14,14,14,.12); --blue:#ABEEFE; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#000;overflow:hidden}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--paper);color:var(--ink);
+    font-family:'Switzer',system-ui,sans-serif;transform-origin:0 0}
+  .scene{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:var(--paper)}
+  .dots{position:absolute;inset:-40px;background-image:radial-gradient(rgba(14,14,14,.11) 1.4px,transparent 1.6px);background-size:40px 40px}
+  .abs{position:absolute}
+  .display{font-family:'Clash Display',sans-serif;font-weight:600;letter-spacing:-0.035em;line-height:.98}
+  .ar{font-family:'Readex Pro',sans-serif;direction:rtl;unicode-bidi:isolate;letter-spacing:0;font-weight:500;line-height:1.3}
+  .line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+  .line>span{display:inline-block;will-change:transform}
+  .C{text-align:center} .C .ar{text-align:center} .L .ar{text-align:left}
+  .clip{position:absolute;overflow:hidden;background:#F7F3EC}
+  .clip>img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none}
+  .frame{border-radius:22px;box-shadow:0 40px 90px -40px rgba(14,14,14,.35),0 0 0 1px rgba(14,14,14,.07)}
+  .cur{position:absolute;left:0;top:0;width:34px;height:34px;z-index:5;display:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+  .ripple{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2.5px solid rgba(14,14,14,.85);opacity:0;z-index:4}
+  /* browser */
+  .br{position:absolute;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 50px 110px -45px rgba(14,14,14,.45),0 0 0 1px rgba(14,14,14,.08)}
+  .br .bar{position:absolute;left:0;right:0;top:0;height:44px;background:#EDEAE4;display:flex;align-items:center;padding:0 18px;gap:9px;overflow:hidden}
+  .br .bar i{width:12px;height:12px;border-radius:50%;display:block;flex:none}
+  .br .bar .url{position:absolute;left:50%;top:9px;transform:translateX(-50%);height:26px;width:34%;border-radius:8px;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;color:#55514A}
+  .br .bar .url svg{width:11px;height:11px}
+  .br .clip{left:0;right:0;bottom:0}
+  /* type */
+  .kick{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+  .kick b{font-family:'Clash Display';letter-spacing:.02em;font-size:19px}
+  .kick i{display:block;height:2px;width:48px;background:currentColor;transform-origin:0 50%}
+  .kick .ar{font-size:18px;letter-spacing:0;text-transform:none;color:var(--mute)}
+  .chip{display:inline-flex;align-items:center;gap:18px;padding:16px 28px 16px 16px;border-radius:24px;background:rgba(255,255,255,.92);
+    box-shadow:0 24px 50px -24px rgba(14,14,14,.35),0 0 0 1px rgba(14,14,14,.06);white-space:nowrap}
+  .chip .n{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Clash Display';font-weight:600;font-size:19px;flex:none}
+  .chip .tt{font-family:'Clash Display';font-weight:600;font-size:26px;line-height:1.05}
+  .chip .fr{font-size:17px;color:#5E5A53;margin-top:4px}
+  .chip .arl{font-size:17px;color:#5E5A53;margin-top:1px;text-align:left}
+  .pill{display:inline-flex;align-items:center;gap:16px;height:76px;padding:0 40px;border-radius:38px;background:var(--ink);color:var(--paper);font-size:27px;font-weight:600;white-space:nowrap}
+  .pill .sep{width:1.5px;height:28px;background:currentColor;opacity:.3}
+  .pill b{width:12px;height:12px;border-radius:50%;background:var(--blue);display:inline-block}
+  /* phone */
+  .ph{position:absolute;width:364px;height:768px;border-radius:58px;background:#111;padding:12px;box-shadow:0 60px 110px -45px rgba(14,14,14,.6),0 0 0 1.5px rgba(14,14,14,.25)}
+  .ph .clip{position:absolute;left:12px;top:12px;width:340px;height:744px;border-radius:46px}
+  .ph .isl{position:absolute;left:50%;top:24px;width:96px;height:28px;margin-left:-48px;border-radius:14px;background:#111;z-index:6}
+  .feat{display:flex;flex-direction:column;align-items:center;gap:10px;width:380px;opacity:.35}
+  .feat svg{width:44px;height:44px}
+  .feat .t{font-family:'Clash Display';font-weight:600;font-size:22px}
+  .feat .ar{font-size:17px;color:var(--mute)}
+  /* hud */
+  #hud{position:absolute;inset:0;z-index:40;pointer-events:none}
+  #hudL{position:absolute;left:40px;top:24px;width:76px}
+  #hudR{position:absolute;right:40px;top:40px;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+  #hudR b{font-family:'Clash Display';font-size:17px;letter-spacing:.02em}
+  #hudR .tot{color:var(--mute)}
+  #hudR .ar{font-size:16px;letter-spacing:0;color:var(--mute);text-transform:none}
+  #rail{position:absolute;left:40px;right:40px;top:1043px;height:2px;background:var(--line)}
+  #rail .f{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+  #rail .tk{position:absolute;top:-4px;width:2px;height:10px;background:rgba(14,14,14,.35)}
+  #hudB{position:absolute;left:40px;right:40px;top:1012px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+  #iris{position:absolute;inset:0;z-index:50;pointer-events:none}
+  #iris div{position:absolute;inset:0}
+  #grain{position:absolute;inset:0;z-index:58;pointer-events:none;background-image:url(assets/grain.png);mix-blend-mode:multiply;opacity:.06}
+  #wm{position:absolute;left:40px;top:24px;width:76px;z-index:60;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- A  HOOK -->
+  <section class="scene" id="A">
+    <div class="clip" id="Aclip" style="left:0;top:0;width:1920px;height:1080px"><img alt=""></div>
+    <div class="abs" style="inset:0;background:rgba(243,241,236,.7)"></div>
+    <div class="abs C" id="Aw" style="left:0;right:0;top:380px"></div>
+    <div class="abs" id="Acnt" style="right:40px;bottom:40px;font-family:'Clash Display';font-weight:600;font-size:20px;letter-spacing:.04em"></div>
+  </section>
+
+  <!-- B  LOGO STING -->
+  <section class="scene" id="B">
+    <div class="dots"></div>
+    <div class="abs" style="left:743px;top:250px;width:434px;height:318px">
+      <img id="Bbase" src="assets/logo-basetext.png" style="position:absolute;left:0;top:0;width:434px" alt="">
+      <img id="Btop" src="assets/logo-diamond.png" style="position:absolute;left:0;top:0;width:434px" alt="">
+    </div>
+    <div class="abs kick" id="Bk" style="left:0;right:0;top:660px;justify-content:center;font-size:23px"><span>pr&eacute;sente</span><i style="width:36px"></i><span class="ar" style="font-size:22px;color:var(--ink)">تقدّم</span></div>
+  </section>
+
+  <!-- C  WORDMARK -->
+  <section class="scene" id="C">
+    <div class="dots"></div>
+    <div class="abs display C" id="Cw" style="left:0;right:0;top:300px;font-size:300px;font-weight:700;letter-spacing:-.06em"><span class="line"><span>scoop</span></span></div>
+    <div class="abs C" id="Cs" style="left:0;right:0;top:640px">
+      <span class="line" style="font-size:36px;font-weight:500"><span>Boutique de mode en ligne</span></span>
+      <span class="line ar" style="font-size:34px;margin-top:6px"><span>متجر أزياء إلكتروني</span></span>
+    </div>
+    <div id="Cdots"></div>
+  </section>
+
+  <!-- D  SHUFFLE -->
+  <section class="scene" id="D">
+    <div class="dots"></div>
+    <div class="abs L" id="Dcol" style="left:40px;top:370px;width:600px">
+      <div class="kick" id="Dk"><b>01</b><i></i><span>Shuffle</span><span class="ar">التنسيق</span></div>
+      <div id="Dt" style="margin-top:30px">
+        <span class="line display" style="font-size:76px"><span>Un look complet,</span></span>
+        <span class="line display" style="font-size:76px"><span>en un clic.</span></span>
+        <span class="line ar" style="font-size:42px;font-weight:600;margin-top:14px"><span>إطلالة كاملة بنقرة واحدة.</span></span>
+      </div>
+      <div id="Dc" style="margin-top:44px"></div>
+    </div>
+    <div class="br" id="Dbr"></div>
+  </section>
+
+  <!-- E  CATEGORIES -->
+  <section class="scene" id="E">
+    <div class="clip frame" id="Eclip" style="left:40px;top:100px;width:1840px;height:900px"><img alt=""></div>
+    <div class="abs" id="Ec" style="left:84px;top:836px;z-index:8"></div>
+  </section>
+
+  <!-- F  HOME -->
+  <section class="scene" id="F">
+    <div class="clip frame" id="Fclip" style="left:40px;top:100px;width:1840px;height:900px"><img alt=""></div>
+    <div class="abs" id="Fc" style="left:84px;top:836px;z-index:8"></div>
+  </section>
+
+  <!-- G  PAGES -->
+  <section class="scene" id="G">
+    <div class="dots"></div>
+    <div class="abs C" id="Gt" style="left:0;right:0;top:118px">
+      <div class="kick" id="Gk" style="justify-content:center"><b>04</b><i></i><span>Pages</span><span class="ar">الصفحات</span></div>
+      <div id="Gtt" style="margin-top:22px">
+        <span class="line display" style="font-size:70px"><span>Chaque page, soign&eacute;e.</span></span>
+        <span class="line ar" style="font-size:38px;font-weight:600;margin-top:8px"><span>كل صفحة بعناية.</span></span>
+      </div>
+    </div>
+    <div id="Ggrid"></div>
+  </section>
+
+  <!-- H  PRODUCT -->
+  <section class="scene" id="H">
+    <div class="dots"></div>
+    <div class="br" id="Hbr"></div>
+    <div class="abs L" id="Hcol" style="left:1290px;top:370px;width:600px">
+      <div class="kick" id="Hk"><b>05</b><i></i><span>Fiche produit</span><span class="ar">صفحة المنتج</span></div>
+      <div id="Ht" style="margin-top:30px">
+        <span class="line display" style="font-size:76px"><span>Taille, panier,</span></span>
+        <span class="line display" style="font-size:76px"><span>c&rsquo;est r&eacute;gl&eacute;.</span></span>
+        <span class="line ar" style="font-size:42px;font-weight:600;margin-top:14px"><span>المقاس والسلة في ثوانٍ.</span></span>
+      </div>
+      <div id="Hc" style="margin-top:44px"></div>
+    </div>
+  </section>
+
+  <!-- I  SEARCH -->
+  <section class="scene" id="I">
+    <div class="dots"></div>
+    <div class="abs L" id="Icol" style="left:40px;top:370px;width:600px">
+      <div class="kick" id="Ik"><b>06</b><i></i><span>Recherche</span><span class="ar">البحث</span></div>
+      <div id="It" style="margin-top:30px">
+        <span class="line display" style="font-size:76px"><span>Trouv&eacute;</span></span>
+        <span class="line display" style="font-size:76px"><span>en un mot.</span></span>
+        <span class="line ar" style="font-size:42px;font-weight:600;margin-top:14px"><span>ابحث بكلمة واحدة.</span></span>
+      </div>
+      <div id="Ic" style="margin-top:44px"></div>
+    </div>
+    <div class="br" id="Ibr"></div>
+  </section>
+
+  <!-- J  MOBILE -->
+  <section class="scene" id="J">
+    <div class="dots"></div>
+    <svg class="abs" id="Jrh" viewBox="0 0 1000 560" style="left:690px;top:240px;width:1180px;height:661px"><path d="M500 0 L1000 280 L500 560 L0 280 Z" fill="#ABEEFE"/></svg>
+    <div class="abs L" id="Jcol" style="left:40px;top:400px;width:600px">
+      <div class="kick" id="Jk"><b>07</b><i></i><span>Mobile</span><span class="ar">الهاتف</span></div>
+      <div id="Jt" style="margin-top:30px">
+        <span class="line display" style="font-size:76px"><span>Pens&eacute;e</span></span>
+        <span class="line display" style="font-size:76px"><span>mobile.</span></span>
+        <span class="line ar" style="font-size:42px;font-weight:600;margin-top:14px"><span>مصمَّم للهاتف أولاً.</span></span>
+      </div>
+    </div>
+    <div id="Jph"></div>
+  </section>
+
+  <!-- K  SERVICES -->
+  <section class="scene" id="K">
+    <div class="dots"></div>
+    <div class="abs kick" id="Kk" style="left:0;right:0;top:150px;justify-content:center"><b>08</b><i></i><span>Services</span><span class="ar">الخدمات</span></div>
+    <div id="Kitems"></div>
+    <div class="abs" id="Krow" style="left:200px;right:200px;top:820px;display:flex;justify-content:space-between"></div>
+  </section>
+
+  <!-- L  WALL -->
+  <section class="scene" id="L">
+    <div class="abs" id="Lwall" style="left:0;top:0;width:5880px;height:3360px;transform-origin:0 0"></div>
+    <div class="abs" id="Ltint" style="inset:0"></div>
+    <div class="abs display C" id="Lw" style="left:0;right:0;top:330px;font-size:240px;font-weight:700;letter-spacing:-.06em"><span class="line"><span>scoop</span></span></div>
+    <div class="abs C" id="Ls" style="left:0;right:0;top:620px">
+      <span class="line" style="font-size:30px;font-weight:500"><span>Design &amp; d&eacute;veloppement</span></span>
+      <span class="line display" style="font-size:44px;margin-top:6px"><span>Casa Craft</span></span>
+      <span class="line ar" style="font-size:28px;margin-top:6px"><span>تصميم وتطوير Casa Craft</span></span>
+    </div>
+  </section>
+
+  <!-- M  END -->
+  <section class="scene" id="M">
+    <div class="dots"></div>
+    <div class="abs" style="left:822px;top:120px;width:276px;height:202px">
+      <img id="Mbase" src="assets/logo-basetext.png" style="position:absolute;left:0;top:0;width:276px" alt="">
+      <img id="Mtop" src="assets/logo-diamond.png" style="position:absolute;left:0;top:0;width:276px" alt="">
+    </div>
+    <div class="abs C" id="Mt" style="left:0;right:0;top:390px">
+      <span class="line display" style="font-size:100px"><span>Un projet en t&ecirc;te&nbsp;?</span></span>
+      <span class="line ar" style="font-size:52px;font-weight:600;margin-top:12px"><span>لديك مشروع في بالك؟</span></span>
+    </div>
+    <div class="abs C" id="Mp" style="left:0;right:0;top:700px"><span class="pill"><b></b>Contactez-moi<span class="sep"></span><span class="ar" style="font-weight:600">تواصل معي</span></span></div>
+    <div class="abs kick" id="Mf" style="left:0;right:0;top:880px;justify-content:center;color:var(--mute);font-size:15px"><span>Casa Craft</span><i style="width:30px"></i><span>Creative Digital Services</span></div>
+  </section>
+
+  <div id="hud">
+    <div id="hudR"><b id="hn">01</b><span class="tot">/ 08</span><i style="display:block;width:34px;height:2px;background:currentColor"></i><span id="hl"></span><span class="ar" id="ha"></span></div>
+    <div id="hudB"><span>Scoop &mdash; Boutique en ligne</span><span>Design &amp; d&eacute;veloppement Casa Craft</span></div>
+    <div id="rail"><div class="f"></div></div>
+  </div>
+  <div id="iris"><div id="irK" style="background:#0E0E0E"></div><div id="irB" style="background:#ABEEFE"></div></div>
+  <div id="grain"></div>
+  <img id="wm" src="assets/logo-real.png" alt="">
+</div>
+
+<script>
+const W=1920, H=1080, FPS=30, PAL=['#F6C6CC','#C9D0F3','#D5E5BE','#F5E7A6','#F8D2B8'], BLUE='#ABEEFE';
+const $=s=>document.querySelector(s);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, prog=(t,a,d)=>clamp((t-a)/d);
+const E={ out:t=>1-Math.pow(1-clamp(t),3), expo:t=>{t=clamp(t);return t===1?1:1-Math.pow(2,-10*t)},
+  inOut:t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}, in:t=>Math.pow(clamp(t),3),
+  quint:t=>{t=clamp(t);return t<.5?16*t*t*t*t*t:1-Math.pow(-2*t+2,5)/2},
+  back:t=>{t=clamp(t);const c1=1.25,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)} };
+
+const N={dhero:252,dflav:150,dhome:360,dshop:195,dproduct:180,dlooks:210,dnewin:165,dsearch:165,mshop:180,mlooks:180,mproduct:180,mhome:180};
+const CUR={};
+async function loadCursors(){ for(const k of ['dhero','dflav','dshop','dproduct','dnewin','dsearch']){ try{ CUR[k]=await (await fetch(`frames/${k}/cursor.json`)).json(); }catch(e){} } }
+const src=(shot,t)=>`frames/${shot}/${String(clamp(Math.floor(t*30),0,N[shot]-1)).padStart(4,'0')}.jpg`;
+const pending=[];
+function setImg(img,s){ if(img.getAttribute('src')!==s){ img.setAttribute('src',s); pending.push(img.decode().catch(()=>{})); } }
+
+const ARROW=`<svg class="cur arrow" viewBox="0 0 34 34"><path d="M6 4 L6 27 L12 21.6 L16.4 30.5 L20.6 28.6 L16.3 19.8 L24.5 19.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+const HAND=`<svg class="cur hand" viewBox="0 0 34 34"><path d="M12 3.5c1.2 0 2.1.9 2.1 2.1v8.6l.6-.1c.3-1 1.2-1.7 2.3-1.7 1 0 1.9.6 2.2 1.5.4-.5 1.1-.8 1.8-.8 1.1 0 2 .7 2.2 1.7.4-.3.9-.4 1.5-.4 1.3 0 2.3 1 2.3 2.3V23c0 4.2-3.4 7.4-7.5 7.4h-2.4c-2.3 0-4.4-1.1-5.8-2.9l-4.8-6.6c-.7-1-.5-2.4.5-3.1 1-.7 2.2-.5 2.9.3l1.9 2.2V5.6c0-1.2.9-2.1 2.2-2.1z" fill="#fff" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+function decorate(c){ c.insertAdjacentHTML('beforeend',ARROW+HAND+'<div class="ripple"></div>'); }
+const LOCK=`<svg viewBox="0 0 12 12"><rect x="2" y="5.2" width="8" height="6" rx="1.4" fill="#6E6A63"/><path d="M3.8 5.4V3.9a2.2 2.2 0 0 1 4.4 0v1.5" fill="none" stroke="#6E6A63" stroke-width="1.4"/></svg>`;
+function makeBrowser(el,cursor){ el.innerHTML=`<div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url">${LOCK}scoop</div></div><div class="clip"><img alt=""></div>`; if(cursor) decorate(el.querySelector('.clip')); return el; }
+
+/* cover-fit footage into a w×h box; cam = {s, cx, cy, follow} */
+function clip(el,shot,t,w,h,cam){
+  const mob=shot[0]==='m', IW=mob?975:1920, IH=mob?2110:1080, VPW=mob?390:1536;
+  const img=el.querySelector('img'); setImg(img,src(shot,t)); img.style.width=IW+'px'; img.style.height=IH+'px';
+  const c=Object.assign({s:1,cx:.5,cy:.5,follow:0},cam||{}); const cd=CUR[shot]; const f=Math.floor(t*30);
+  let cx=c.cx, cy=c.cy;
+  if(c.follow && cd){ let sx=0,sy=0,n=0; for(let i=f-14;i<=f+14;i++){ const q=cd.frames[clamp(i,0,cd.frames.length-1)]; if(q){sx+=q.x;sy+=q.y;n++;} }
+    if(n){ cx=lerp(cx,sx/n/VPW,c.follow); cy=lerp(cy,sy/n/(VPW*IH/IW),c.followY||0); } }
+  const S=Math.max(w/IW,h/IH)*c.s, dW=IW*S, dH=IH*S;
+  const tx=clamp(w/2-cx*dW,w-dW,0), ty=clamp(h/2-cy*dH,h-dH,0);
+  img.style.transform=`translate(${tx}px,${ty}px) scale(${S})`;
+  const ar=el.querySelector('.arrow'); if(!ar) return; const hd=el.querySelector('.hand'), rp=el.querySelector('.ripple');
+  const fr=cd&&cd.frames[clamp(f,0,cd.frames.length-1)];
+  if(!fr){ ar.style.display='none'; hd.style.display='none'; rp.style.opacity=0; return; }
+  const k=(IW/VPW)*S, px=tx+fr.x*k, py=ty+fr.y*k;
+  const sc=clamp(k*0.7,.72,2.2)*(fr.down?.88:1);
+  const use=fr.ptr?hd:ar, other=fr.ptr?ar:hd; other.style.display='none'; use.style.display='block';
+  const hx=fr.ptr?12:6, hy=4; use.style.transformOrigin=`${hx}px ${hy}px`; use.style.transform=`translate(${px-hx}px,${py-hy}px) scale(${sc})`;
+  let lc=-1; for(let i=f;i>=Math.max(0,f-14);i--){ if(cd.frames[i]&&cd.frames[i].down&&!(cd.frames[i-1]&&cd.frames[i-1].down)){lc=i;break;} }
+  if(lc>=0){ const q=(t*30-lc)/14; rp.style.left=px+'px'; rp.style.top=py+'px'; rp.style.opacity=(1-q)*.8; rp.style.transform=`scale(${(.3+q*1.1)*clamp(k*.7,.7,2)})`; } else rp.style.opacity=0;
+}
+function box(el,x,y,w,h,r){ el.style.left=x+'px'; el.style.top=y+'px'; el.style.width=w+'px'; el.style.height=h+'px'; if(r!==undefined) el.style.borderRadius=r+'px'; }
+/* browser: outer box (x,y,w) with screen w×(w*9/16); bar height bh */
+function browser(el,shot,t,x,y,w,bh,cam,r=18){ const sh=Math.round(w*9/16); box(el,x,y,w,sh+bh,r);
+  const bar=el.querySelector('.bar'); bar.style.height=bh+'px'; bar.style.opacity=clamp(bh/30);
+  const c=el.querySelector('.clip'); c.style.top=bh+'px'; c.style.height=sh+'px'; c.style.width=w+'px'; clip(c,shot,t,w,sh,cam); }
+function lines(root,t,start,stg=.08,dur=.75,out=null){ root.querySelectorAll('.line>span').forEach((s,i)=>{ let y=(1-E.expo(prog(t,start+i*stg,dur)))*112; if(out!==null) y-=E.in(prog(t,out+i*.03,.3))*112; s.style.transform=`translateY(${y}%)`; }); }
+function kick(el,t,a,out=null){ let o=E.out(prog(t,a,.45)); if(out!==null) o*=1-E.out(prog(t,out,.25)); el.style.opacity=o; const r=el.querySelector('i'); if(r) r.style.transform=`scaleX(${E.expo(prog(t,a+.1,.7))})`; }
+function rise(el,t,a,out){ const p=E.expo(prog(t,a,.7)), q=out===undefined?0:E.in(prog(t,out,.3)); el.style.opacity=clamp(p*1.5)*(1-q); el.style.transform=`translateY(${(1-p)*40+q*20}px)`; }
+function chip(host,n,col,title,fr,ar){ host.innerHTML=`<div class="chip"><div class="n" style="background:${col}">${n}</div><div><div class="tt">${title}</div><div class="fr">${fr}</div><div class="ar arl">${ar}</div></div></div>`; }
+
+/* build */
+makeBrowser($('#Dbr'),true); makeBrowser($('#Hbr'),true); makeBrowser($('#Ibr'),true);
+decorate($('#Eclip'));
+chip($('#Dc'),'01',PAL[0],'Shuffle','Femme, homme, en un geste.','للنساء والرجال بلمسة.');
+chip($('#Ec'),'02',PAL[2],'Catégories','Cinq univers, un survol.','خمس فئات بتمريرة.');
+chip($('#Fc'),'03',PAL[3],'Accueil','Un parcours fluide.','تصفّح سلس وحيوي.');
+chip($('#Hc'),'05',PAL[1],'Paiement à la livraison','Simple et rassurant.','بسيط ومطمئن.');
+chip($('#Ic'),'06',PAL[4],'Résultats en direct','Pendant la saisie.','أثناء الكتابة.');
+
+const AW=[['Mode','موضة','dhero',2.4,{}],['Couleurs','ألوان','dflav',2.4,{follow:1}],['Looks','إطلالات','dlooks',1.3,{}],['Panier','السلة','dproduct',3.9,{}],['Recherche','بحث','dsearch',3.3,{}],['Style','أناقة','dnewin',1.5,{}]];
+$('#Aw').innerHTML=AW.map(w=>`<div class="w" style="position:absolute;left:0;right:0;display:none"><div class="display" style="font-size:230px">${w[0]}</div><div class="ar" style="font-size:92px;font-weight:600;margin-top:8px;text-align:center">${w[1]}</div></div>`).join('');
+for(let i=0;i<5;i++){ const d=document.createElement('div'); d.className='abs'; d.style.cssText=`width:26px;height:26px;border-radius:50%;background:${PAL[i]};left:${960-84+i*42-13}px;top:800px;box-shadow:0 0 0 1px rgba(14,14,14,.08)`; $('#Cdots').appendChild(d); }
+
+const GSH=[['dshop',1.0,'Boutique','المتجر'],['dnewin',1.5,'Nouveautés','الجديد'],['dlooks',1.2,'Looks','الإطلالات']], GW=580;
+GSH.forEach((g,i)=>{ const w=document.createElement('div'); w.className='abs'; w.style.cssText=`left:${40+i*(GW+50)}px;top:400px;width:${GW}px`;
+  const b=document.createElement('div'); b.className='br'; makeBrowser(b,false); w.appendChild(b);
+  w.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:0;right:0;top:${Math.round(GW*9/16)+34+26}px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Clash Display';font-weight:600;font-size:26px">${g[2]}</span><span class="ar" style="font-size:22px;color:var(--mute)">${g[3]}</span></div>`);
+  $('#Ggrid').appendChild(w); });
+
+const JS=[['mhome',.2],['mshop',.0],['mlooks',.0]], JX=[690,1100,1510], JY=[190,130,190];
+JS.forEach((j,i)=>{ const p=document.createElement('div'); p.className='ph'; p.style.left=JX[i]+'px'; p.style.top=JY[i]+'px'; p.innerHTML='<div class="clip"><img alt=""></div><div class="isl"></div>'; $('#Jph').appendChild(p); });
+
+const IC={
+ cash:`<svg viewBox="0 0 48 48" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="38" height="22" rx="4"/><circle cx="24" cy="24" r="5"/><path d="M11 19v10M37 19v10"/></svg>`,
+ truck:`<svg viewBox="0 0 48 48" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h24v20H4zM28 19h8l7 7v6H28z"/><circle cx="12" cy="35" r="4" fill="#F3F1EC"/><circle cx="35" cy="35" r="4" fill="#F3F1EC"/></svg>`,
+ swap:`<svg viewBox="0 0 48 48" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h28l-7-7M39 30H11l7 7"/></svg>`,
+ pin:`<svg viewBox="0 0 48 48" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 43s14-12.5 14-24a14 14 0 0 0-28 0c0 11.5 14 24 14 24z"/><path d="M24 12l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7z" stroke-width="2"/></svg>` };
+const KI=[['cash','Paiement à la livraison','الدفع عند الاستلام',PAL[3]],['truck','Livraison offerte dès 1 500 DH','توصيل مجاني من 1500 درهم',PAL[2]],['swap','Échange sous 7 jours','استبدال خلال 7 أيام',PAL[1]],['pin','Fait au Maroc','صنع في المغرب',PAL[4]]];
+$('#Kitems').innerHTML=KI.map(([ic,fr,ar,c])=>`<div class="abs C k" style="left:0;right:0;top:250px;display:none"><div class="ic" style="width:132px;height:132px;border-radius:50%;background:${c};margin:0 auto 40px;display:flex;align-items:center;justify-content:center">${IC[ic].replace('<svg','<svg style="width:64px;height:64px"')}</div><span class="line display" style="font-size:96px"><span>${fr}</span></span><span class="line ar" style="font-size:50px;font-weight:600;margin-top:16px"><span>${ar}</span></span></div>`).join('');
+$('#Krow').innerHTML=KI.map(([ic,fr,ar])=>`<div class="feat">${IC[ic]}<div class="t">${fr}</div><div class="ar">${ar}</div></div>`).join('');
+$('#Krow').style.left='40px'; $('#Krow').style.right='40px';
+[...$('#Krow').children].forEach(f=>{ f.style.width='420px'; });
+
+const WSH=['dhero','dflav','dshop','dhome','dlooks','dproduct','dnewin','dsearch','dhome'], WOFF=[2.0,2.0,3.0,6.0,3.2,4.5,2.4,3.6,9.0];
+WSH.forEach((s,i)=>{ const c=document.createElement('div'); c.className='clip frame'; box(c,(i%3)*1980,Math.floor(i/3)*1140,1920,1080,36); c.innerHTML='<img alt="">'; $('#Lwall').appendChild(c); });
+
+/* ---------------- timeline: 120 BPM, same grid as the 9:16 cut ---------------- */
+const TL=[['A',0,3],['B',3,2],['C',5,2],['D',7,8],['E',15,4],['F',19,4],['G',23,4],['H',27,5],['I',32,3],['J',35,6],['K',41,4],['L',45,3],['M',48,4]];
+const DURATION=52, IRIS=[7,23,35];
+const CH={D:[1,'Shuffle','التنسيق'],E:[2,'Catégories','الفئات'],F:[3,'Accueil','الرئيسية'],G:[4,'Pages','الصفحات'],H:[5,'Fiche produit','صفحة المنتج'],I:[6,'Recherche','البحث'],J:[7,'Mobile','الهاتف'],K:[8,'Services','الخدمات']};
+const CHS=[7,15,19,23,27,32,35,41,45];
+CHS.slice(1,-1).forEach(s=>{ const k=document.createElement('div'); k.className='tk'; k.style.left=((s-7)/38*100)+'%'; $('#rail').appendChild(k); });
+
+const R={
+  A(t){ const i=Math.min(5,Math.floor(t/.5)), l=t-i*.5, w=AW[i];
+    clip($('#Aclip'),w[2],w[3]+l,W,H,w[4]); $('#Aclip').style.transform=`scale(${lerp(1.1,1.02,E.out(l/.5))})`; $('#Aclip img').style.filter='blur(12px)';
+    document.querySelectorAll('#Aw .w').forEach((el,j)=>{ el.style.display=j===i?'block':'none'; if(j===i){ const p=E.expo(l/.22); el.style.transform=`scale(${lerp(1.14,1,p)})`; el.style.opacity=clamp(p*2); } });
+    $('#Acnt').textContent=`0${i+1} / 06`; },
+  B(t){ const tp=E.back(prog(t,.05,.6)); $('#Btop').style.transform=`translateY(${(1-tp)*-260}px)`; $('#Btop').style.opacity=clamp(prog(t,.05,.12));
+    const bs=E.expo(prog(t,.22,.7)); $('#Bbase').style.transform=`translateY(${(1-bs)*120}px)`; $('#Bbase').style.opacity=clamp(bs*1.4);
+    kick($('#Bk'),t,.7,1.72); const o=E.in(prog(t,1.7,.3)); [$('#Btop'),$('#Bbase')].forEach(e=>{ if(o>0){ e.style.opacity=1-o; e.style.filter=`blur(${o*10}px)`;} else e.style.filter='none'; }); },
+  C(t){ lines($('#Cw'),t,.05,.1,.9,1.72); lines($('#Cs'),t,.35,.1,.7,1.72); $('#Cw').style.transform=`scale(${lerp(1,1.04,t/2)})`;
+    [...$('#Cdots').children].forEach((d,i)=>{ const p=E.back(prog(t,.6+i*.06,.45)); d.style.transform=`scale(${p*(1-prog(t,1.72,.2))})`; }); },
+  D(t){ kick($('#Dk'),t,1.0,7.62); lines($('#Dt'),t,1.05,.09,.8,7.58); rise($('#Dc'),t,1.7,7.6);
+    const g=E.quint(prog(t,.2,1.2));
+    const x=lerp(40,680,g), y=lerp(100,180,g), w=lerp(1840,1200,g), bh=lerp(0,44,g);
+    const push=E.inOut(prog(t,2.2,1.2))*(1-E.inOut(prog(t,6.6,.9)));
+    browser($('#Dbr'),'dhero',t,x,y,w,bh,{s:lerp(1,1.22,push),cx:.5,cy:.62},lerp(22,18,g)); },
+  E(t){ const e=E.expo(prog(t,0,.6)); $('#Eclip').style.transform=`scale(${lerp(1.03,1,e)})`;
+    clip($('#Eclip'),'dflav',.4+t,1840,900,{s:1.08,cx:.5,cy:.6,follow:.9}); rise($('#Ec'),t,.45,3.62); },
+  F(t){ const e=E.expo(prog(t,0,.6)); $('#Fclip').style.transform=`scale(${lerp(1.03,1,e)})`;
+    const st=1.8+9.9*E.inOut(t/4); clip($('#Fclip'),'dhome',st,1840,900,{s:1.04,cx:.5,cy:.5}); rise($('#Fc'),t,.4,3.62); },
+  G(t){ kick($('#Gk'),t,.5,3.65); lines($('#Gtt'),t,.55,.09,.8,3.6);
+    [...$('#Ggrid').children].forEach((w,i)=>{ const p=E.expo(prog(t,.15+i*.1,.9)); w.style.transform=`translateY(${(1-p)*520+Math.sin((t+i)*.9)*4}px)`; w.style.opacity=clamp(p*1.6);
+      browser(w.firstElementChild,GSH[i][0],GSH[i][1]+t,0,0,GW,34,null,14); }); },
+  H(t){ kick($('#Hk'),t,.15,4.62); lines($('#Ht'),t,.2,.09,.8,4.58); rise($('#Hc'),t,.9,4.6);
+    const st=.6+t; const push=E.inOut(prog(st,1.0,.8))*(1-E.inOut(prog(st,3.5,.7)));
+    const e=E.expo(prog(t,0,.9)); const br=$('#Hbr'); br.style.transform=`translateY(${(1-e)*300}px)`; br.style.opacity=clamp(e*1.6);
+    browser(br,'dproduct',st,40,180,1200,44,{s:lerp(1,1.9,push),cx:.6,cy:.68}); },
+  I(t){ kick($('#Ik'),t,.15,2.65); lines($('#It'),t,.2,.09,.8,2.6); rise($('#Ic'),t,.7,2.65);
+    const st=.5+t; const push=E.inOut(prog(st,.9,.7))*(1-E.inOut(prog(st,2.7,.6)));
+    const e=E.expo(prog(t,0,.9)); const br=$('#Ibr'); br.style.transform=`translateY(${(1-e)*300}px)`; br.style.opacity=clamp(e*1.6);
+    browser(br,'dsearch',st,680,180,1200,44,{s:lerp(1,1.9,push),cx:.28,cy:.2}); },
+  J(t){ kick($('#Jk'),t,.5,5.65); lines($('#Jt'),t,.55,.09,.8,5.6);
+    const r=E.expo(prog(t,.1,1.0)); $('#Jrh').style.transform=`scale(${lerp(.4,1,r)}) translateY(${Math.sin(t*.8)*6}px)`; $('#Jrh').style.opacity=r;
+    [...$('#Jph').children].forEach((p,i)=>{ const q=E.expo(prog(t,.2+i*.12,1.0)); p.style.transform=`translateY(${(1-q)*900+Math.sin(t*1.1+i*1.7)*6}px)`;
+      clip(p.firstElementChild,JS[i][0],JS[i][1]+t,340,744,{cy:0}); }); },
+  K(t){ kick($('#Kk'),t,.05,3.75); const i=Math.min(3,Math.floor(t)), l=t-i;
+    document.querySelectorAll('#Kitems .k').forEach((el,j)=>{ el.style.display=j===i?'block':'none'; if(j===i){ lines(el,l,0,.07,.55,j<3?.8:3.0); el.querySelector('.ic').style.transform=`scale(${E.back(prog(l,0,.4))*(j<3?1-E.in(prog(l,.82,.16)):1)})`; } });
+    [...$('#Krow').children].forEach((f,j)=>{ const on=j<=i; const a=j===i?E.out(prog(l,0,.3)):1; f.style.opacity=on?lerp(.35,1,a):.35; f.style.transform=`translateY(${j===i?(1-a)*10:0}px)`; });
+    $('#Krow').style.opacity=E.out(prog(t,.1,.5)); },
+  L(t){ const z=E.quint(prog(t,.2,1.6));
+    const s0=1, s1=1500/5880, s=s0*Math.pow(s1/s0,z);
+    const cx=1980+960, cy=1140+540;
+    $('#Lwall').style.transform=`translate(${W/2-cx*s}px,${H/2-cy*s}px) scale(${s})`;
+    [...$('#Lwall').children].forEach((c,i)=>{ clip(c,WSH[i],WOFF[i]+t,1920,1080,null); });
+    $('#Ltint').style.background=`rgba(243,241,236,${.9*E.out(prog(t,1.7,.6))})`;
+    lines($('#Lw'),t,1.85,.1,.8); lines($('#Ls'),t,2.05,.08,.6); },
+  M(t){ const tp=E.back(prog(t,.05,.6)); $('#Mtop').style.transform=`translateY(${(1-tp)*-200}px)`; $('#Mtop').style.opacity=clamp(prog(t,.05,.12));
+    const bs=E.expo(prog(t,.22,.7)); $('#Mbase').style.transform=`translateY(${(1-bs)*90}px)`; $('#Mbase').style.opacity=clamp(bs*1.4);
+    lines($('#Mt'),t,.55,.1,.85); const p=E.back(prog(t,1.1,.55)); $('#Mp').style.transform=`scale(${lerp(.85,1,p)})`; $('#Mp').style.opacity=clamp(p*1.3);
+    kick($('#Mf'),t,1.4); }
+};
+
+/* brand iris: the logo's isometric diamond closes (black, then blue) and opens on the next scene */
+function rh(r,close){ const cx=960, cy=540, v=r*.56; const a=`${cx}px ${cy-v}px`; return `${a}, ${cx+r}px ${cy}px, ${cx}px ${cy+v}px, ${cx-r}px ${cy}px`+(close?`, ${a}, 0 0`:''); }
+function drawIris(t){ const host=$('#iris'); let any=false; const R0=2000;
+  for(const c of IRIS){ if(t>=c-.5&&t<c+.55){ any=true;
+    const kIn=E.inOut(prog(t,c-.5,.4)), bIn=E.inOut(prog(t,c-.42,.4)), bOut=E.inOut(prog(t,c,.42)), kOut=E.inOut(prog(t,c+.08,.42));
+    const set=(el,inn,out)=>{ if(t<c) el.style.clipPath=`polygon(${rh(inn*R0)})`; else el.style.clipPath=`polygon(evenodd, 0 0, 1920px 0, 1920px 1080px, 0 1080px, 0 0, ${rh(out*R0,true)})`; };
+    set($('#irK'),kIn,kOut); set($('#irB'),bIn,bOut); } }
+  host.style.display=any?'block':'none'; }
+
+function drawHud(t,id){ const ch=CH[id]; const hud=$('#hud');
+  const on=t>=7&&t<45; const fin=E.out(prog(t,7.3,.5)), fout=1-E.out(prog(t,44.7,.3)); hud.style.opacity=on?fin*fout:0; if(!on) return;
+  if(ch){ $('#hn').textContent=String(ch[0]).padStart(2,'0'); $('#hl').textContent=ch[1]; $('#ha').textContent=ch[2];
+    const s=CHS[ch[0]-1]; const a=E.expo(prog(t,s,.5)); $('#hudR').style.transform=`translateY(${(1-a)*-14}px)`; $('#hudR').style.opacity=a; }
+  $('#rail .f').style.width=(clamp((t-7)/38)*100)+'%'; }
+
+window.seek=async function(t){
+  pending.length=0; let cur='A';
+  for(const [id,s,d] of TL){ const el=document.getElementById(id), on=t>=s&&t<s+d; el.style.visibility=on?'visible':'hidden'; if(on){ R[id](t-s); cur=id; } }
+  drawIris(t); drawHud(t,cur);
+  const f=Math.floor(t*30); $('#grain').style.backgroundPosition=`${(f*137)%384}px ${(f*251)%384}px`;
+  const wmOn=!(cur==='B'||cur==='M'); let irisK=1; for(const c of IRIS){ const d=Math.abs(t-c); if(d<.4) irisK=Math.min(irisK,clamp((d-.25)/.15)); } $('#wm').style.opacity=wmOn?clamp((t-.3)/.3)*irisK:0;
+  await Promise.all(pending);
+};
+window.DURATION=DURATION; window.FPS=FPS; window.W=W; window.H=H;
+(async()=>{ await document.fonts.ready; await loadCursors();
+  const fit=()=>{ const k=Math.min(innerWidth/W,innerHeight/H); $('#stage').style.transform=`scale(${k})`; };
+  if(!location.search.includes('render')){ fit(); addEventListener('resize',fit); const t0=performance.now(); const loop=async()=>{ await seek(((performance.now()-t0)/1000)%DURATION); requestAnimationFrame(loop); }; loop(); }
+  window.READY=true; })();
+</script>
+</body>
+</html>
