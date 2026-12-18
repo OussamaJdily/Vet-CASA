@@ -9,7 +9,13 @@ const SHOTS = {
   r_looks: { url: '/', n: 120, scroll: [[0, 100, 0, 880], [100, 119, 880, 880]] },
   r_anat:  { url: '/', n: 105, scroll: [[0, 104, +process.env.A0 || 2800, +process.env.A1 || 4400]] },
   r_prod:  { url: '/products/corduroy-jacket-tobacco', n: 150, scroll: [[0, 62, 0, 980], [62, 149, 980, 980]], taps: [[78, '50'], [104, 'Add to bag']] },
-  r_trust: { url: '/', n: 75, scroll: [[0, 74, +process.env.T0 || 6150, +process.env.T1 || 6420]] },
+  r_trust: { url: '/', n: 95, scroll: [[0, 94, +process.env.T0 || 6150, +process.env.T1 || 6420]] },
+  r_day08: { url: '/', n: 50, scroll: [[0, 49, 4560, 4640]] },
+  r_day13: { url: '/', n: 50, scroll: [[0, 49, 5060, 5140]] },
+  r_day20: { url: '/', n: 50, scroll: [[0, 49, 5510, 5590]] },
+  r_coll:  { url: '/collection', n: 125, scroll: [[0, 8, 0, 0], [8, 112, 0, 1330], [112, 124, 1330, 1330]] },
+  r_look:  { url: '/looks/camel-hour', n: 140, scroll: [[0, 14, 0, 0], [14, 100, 0, 730], [100, 139, 730, 730]] },
+  r_atel:  { url: '/atelier', n: 110, scroll: [[0, 96, 0, 760], [96, 109, 760, 760]] },
 };
 const yAt = (sc, f) => { for (const [a, b, y0, y1] of sc) if (f >= a && f <= b) return y0 + (y1 - y0) * ss(b > a ? (f - a) / (b - a) : 1); return sc[sc.length - 1][3]; };
 (async () => {
