@@ -5,7 +5,7 @@ const [,, out='out/frames.mp4', fromS='0', toS=null, step='1'] = process.argv;
 (async () => {
   const b = await chromium.launch({ args: ['--disable-web-security','--allow-file-access-from-files'] });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await p.goto('file://' + path.resolve(__dirname, 'index.html') + '?render');
+  await p.goto('file://' + path.resolve(__dirname, 'index.html') + '?render'+(process.env.CUT?'&cut='+process.env.CUT:''));
   await p.evaluate(() => document.fonts.ready);
   const FPS = 30, DUR = await p.evaluate(() => window.DURATION);
   const f0 = Math.round(+fromS * FPS), f1 = Math.round((toS ? +toS : DUR) * FPS);

@@ -441,10 +441,23 @@ let fitted=false;
 function fitAll(){ const scs=[...document.querySelectorAll('.scene')]; scs.forEach(x=>x.style.display='block'); document.querySelectorAll('[data-fit]').forEach(el=>{ el.style.whiteSpace='nowrap'; const max=+el.dataset.fit;
   let fs=parseFloat(getComputedStyle(el).fontSize); const w=()=>{ const r=document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
   while(w()>max && fs>20){ fs-=1; el.style.fontSize=fs+'px'; } }); scs.forEach(x=>x.style.display='none'); fitted=true; }
-window.seek=async t=>{ if(!fitted){ await document.fonts.ready; fitAll(); } render(t); await imagesReady(); await document.fonts.ready; render(t); return true; };
-window.DURATION=DURATION;
+// ---- Short cut (?cut=short): short time -> master time, piecewise linear [shortStart, masterStart, speed]
+const SHORT=[[0,0,1.5],[2,3.2,1],[4,12,2],[6,17,1.5],[8,27,2],[9.25,29.5,1],[10.5,32,1.6],[12,37,1],[14.5,41,1]];
+const SHORT_CUTS=[2,4,6,8,10.5,12,14.5], SHORT_DUR=17.5;
+const IS_SHORT=location.search.includes('cut=short');
+function toMaster(ts){ let seg=SHORT[0]; for(const s of SHORT) if(ts>=s[0]) seg=s; return seg[1]+(ts-seg[0])*seg[2]; }
+function drawAt(ts){
+  if(!IS_SHORT){ render(ts); return; }
+  render(toMaster(ts));
+  // short-cut overrides: flash on its own cuts, HUD timecode on short time
+  let fl=0; for(const c of SHORT_CUTS){ const d=ts-c; if(d>=0&&d<.1) fl=Math.max(fl,(1-d/.1)*(c===2?.7:.25)); }
+  $('flash').style.opacity=fl;
+  const f=Math.floor(ts*FPS); $('hudBR').textContent=`00:${String(Math.floor(ts)).padStart(2,'0')}:${String(f%FPS).padStart(2,'0')}`;
+}
+window.seek=async t=>{ if(!fitted){ await document.fonts.ready; fitAll(); } drawAt(t); await imagesReady(); await document.fonts.ready; drawAt(t); return true; };
+window.DURATION=IS_SHORT?SHORT_DUR:DURATION;
 if(!location.search.includes('render')){ document.fonts.ready.then(fitAll); const st=$('stage'); const fit=()=>{const s=Math.min(innerWidth/1080,innerHeight/1920); st.style.transform=`scale(${s})`;}; fit(); addEventListener('resize',fit);
-  const t0=performance.now(); const loop=()=>{ render(((performance.now()-t0)/1000)%DURATION); requestAnimationFrame(loop); }; loop(); }
+  const t0=performance.now(); const loop=()=>{ drawAt(((performance.now()-t0)/1000)%window.DURATION); requestAnimationFrame(loop); }; loop(); }
 </script>
 </body>
 </html>
