@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Casacraft x Scoop — promo 9:16</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root{
+    --cream:#F7F3EC; --ink:#17140F; --pista:#D7E4BE; --straw:#F5C3CD; --lemon:#F3E29A;
+    --blue:#C7CFF4; --apri:#F7CDAE; --muted:#6F675C;
+    --fr:'Clash Display','Satoshi',sans-serif; --body:'Satoshi',sans-serif; --ar:'Alexandria',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+  #stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:var(--body);color:var(--ink)}
+  .scene{position:absolute;inset:0;overflow:hidden;opacity:0}
+  .abs{position:absolute}
+  .fr{font-family:var(--fr);font-weight:700;letter-spacing:-0.02em;line-height:.92}
+  .ar{font-family:var(--ar);font-weight:800;direction:rtl;line-height:1.25}
+  .center{left:0;right:0;text-align:center}
+  .prod{position:absolute;filter:drop-shadow(0 30px 40px rgba(23,20,15,.18));will-change:transform}
+  .word{display:inline-block;will-change:transform}
+  .mask{overflow:hidden;display:block}
+  /* footage card */
+  .card{position:absolute;left:50%;top:430px;width:1080px;height:1920px;margin-left:-540px;transform-origin:50% 0;border-radius:72px;overflow:hidden;
+        box-shadow:0 60px 120px rgba(23,20,15,.28),0 0 0 6px rgba(23,20,15,.92);background:#fff}
+  .card img.seq{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+  .ring{position:absolute;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;border:16px solid var(--ink);opacity:0}
+  .dot{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:rgba(23,20,15,.28);opacity:0}
+  .title{position:absolute;left:60px;right:60px;top:272px;text-align:center;z-index:5}
+  .title .fr{font-size:64px;white-space:nowrap}
+  .title .ar{font-size:48px;margin-top:10px}
+  .giant{position:absolute;top:1480px;white-space:nowrap;font-family:var(--fr);font-weight:700;font-size:330px;letter-spacing:-.03em;color:rgba(23,20,15,.09);line-height:1}
+  .chip{display:inline-flex;align-items:center;gap:18px;background:var(--ink);color:var(--cream);border-radius:999px;padding:18px 34px;font-family:var(--body);font-weight:700;font-size:38px}
+  .bubble{position:absolute;left:120px;max-width:700px;background:#fff;border-radius:44px 44px 44px 12px;padding:26px 36px;font-size:44px;font-weight:500;box-shadow:0 14px 30px rgba(23,20,15,.10);display:flex;gap:22px;align-items:center;white-space:nowrap}
+  .bubble .av{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:28px}
+  .bubble small{font-size:26px;color:var(--muted);font-weight:500;margin-left:6px}
+  #wm{position:absolute;left:66px;top:176px;display:flex;align-items:center;gap:14px;z-index:50;color:#17140F}
+  #wm img{height:58px}
+  #wm span{font-family:var(--fr);font-weight:600;font-size:34px;letter-spacing:-.01em}
+  .url{font-family:var(--body);font-weight:700;font-size:30px;letter-spacing:.02em}
+  .stripes{position:absolute;inset:0;display:flex}
+  .stripes i{flex:1;height:100%;transform-origin:50% 0}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 HOOK 0-3 -->
+  <section class="scene" id="s1" style="background:var(--cream)">
+    <img class="prod" id="p1a" src="assets/products/corduroy-jacket.png" style="left:40px;top:230px;width:330px">
+    <img class="prod" id="p1b" src="assets/products/cable-crewneck.png" style="left:720px;top:250px;width:300px">
+    <img class="prod" id="p1c" src="assets/products/tweed-mini-skirt.png" style="left:60px;top:1150px;width:290px">
+    <img class="prod" id="p1d" src="assets/products/burgundy-loafer.png" style="left:600px;top:1260px;width:420px">
+    <img class="prod" id="p1e" src="assets/products/kitten-slingback.png" style="left:330px;top:1450px;width:330px">
+    <div class="abs center" style="top:640px">
+      <div class="fr" style="font-size:128px">
+        <span class="mask"><span class="word" id="h1w1">Tu vends</span></span>
+        <span class="mask"><span class="word" id="h1w2">des vêtements</span></span>
+        <span class="mask" style="padding-bottom:10px"><span class="word" id="h1w3" style="background:var(--lemon);border-radius:28px;padding:0 26px">en ligne ?</span></span>
+      </div>
+      <div class="ar" id="h1ar" style="font-size:92px;margin-top:26px">كتبيع الحوايج أونلاين؟</div>
+    </div>
+  </section>
+
+  <!-- S2 DM CHAOS 3-6 -->
+  <section class="scene" id="s2" style="background:#EDE6DA">
+    <div class="title" id="s2t">
+      <div class="fr">Mais tout se passe en DM…</div>
+      <div class="ar">ولكن كلشي كيدوز فالميساجات…</div>
+    </div>
+    <div id="bubbles">
+      <div class="bubble" id="b1" style="top:470px"><span class="av" style="background:var(--straw)">S</span>Prix ?<small>12:01</small></div>
+      <div class="bubble" id="b2" style="top:600px;left:260px"><span class="av" style="background:var(--lemon)">Y</span>Ch7al had la veste ?<small>12:01</small></div>
+      <div class="bubble" id="b3" style="top:730px;left:150px"><span class="av" style="background:var(--blue)">M</span>Dispo f taille M ?<small>12:02</small></div>
+      <div class="bubble" id="b4" style="top:860px;left:300px"><span class="av" style="background:var(--pista)">A</span>Livraison l Rabat ?<small>12:02</small></div>
+      <div class="bubble" id="b5" style="top:990px;left:130px"><span class="av" style="background:var(--apri)">K</span>Prix svp<small>12:03</small></div>
+      <div class="bubble" id="b6" style="top:1120px;left:240px"><span class="av" style="background:var(--straw)">N</span>Kayn f l'akhdar ?<small>12:03</small></div>
+      <div class="bubble" id="b7" style="top:1250px;left:160px"><span class="av" style="background:var(--lemon)">R</span>Prix ??<small>12:04</small></div>
+      <div class="bubble" id="b8" style="top:1380px;left:330px"><span class="av" style="background:var(--blue)">I</span>Allo ? Prix ???<small>12:05</small></div>
+    </div>
+    <div class="abs" id="badge" style="left:760px;top:440px;width:200px;height:200px;border-radius:50%;background:#E5483B;color:#fff;display:grid;place-items:center;font-family:var(--fr);font-weight:700;font-size:78px;box-shadow:0 20px 40px rgba(229,72,59,.35)"><span id="badgeN">12</span></div>
+  </section>
+
+  <!-- S3 TURN 6-8 -->
+  <section class="scene" id="s3" style="background:var(--ink);color:var(--cream)">
+    <div class="abs center" style="top:690px">
+      <div class="fr" style="font-size:132px">
+        <span class="mask"><span class="word" id="t3w1">Il te faut</span></span>
+        <span class="mask"><span class="word" id="t3w2">une vraie</span></span>
+        <span class="mask" style="padding-bottom:8px"><span class="word" id="t3w3" style="color:var(--ink);background:var(--pista);border-radius:26px;padding:0 24px">boutique.</span></span>
+      </div>
+      <div class="ar" id="t3ar" style="font-size:84px;margin-top:30px">خاصك متجر بصح.</div>
+    </div>
+    <div class="abs" id="iris" style="left:540px;top:960px;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:var(--pista);transform:scale(0)"></div>
+  </section>
+
+  <!-- S4 SHUFFLE 8-13 -->
+  <section class="scene" id="s4" style="background:var(--pista)">
+    <div class="giant" id="g4">SHUFFLE · SHUFFLE · SHUFFLE · SHUFFLE ·</div>
+    <div class="title" id="s4t">
+      <div class="fr">Un look complet. 1 tap.</div>
+      <div class="ar">لوك كامل فضغطة وحدة.</div>
+    </div>
+    <div class="card" id="c4">
+      <img class="seq" data-clip="shuffle" data-start="8" data-src0="0.6" data-rate="1.35" data-end="13">
+      <div class="dot" id="d4"></div><div class="ring" id="r4"></div>
+    </div>
+  </section>
+
+  <!-- S5 FLAVOURS 13-17 -->
+  <section class="scene" id="s5" style="background:var(--lemon)">
+    <div class="giant" id="g5">COULEURS · ألوان · COULEURS · ألوان ·</div>
+    <div class="title" id="s5t">
+      <div class="fr">Collections en couleurs.</div>
+      <div class="ar">كوليكسيونات بالألوان.</div>
+    </div>
+    <div class="card" id="c5">
+      <img class="seq" data-clip="counter" data-start="13" data-src0="4.2" data-rate="1.155" data-end="17">
+      <div class="dot" id="d5"></div><div class="ring" id="r5"></div>
+    </div>
+  </section>
+
+  <!-- S6 LOOKS 17-20 -->
+  <section class="scene" id="s6" style="background:var(--blue)">
+    <div class="giant" id="g6">SHOP THE LOOK · SHOP THE LOOK ·</div>
+    <div class="title" id="s6t">
+      <div class="fr">Fluide comme une app.</div>
+      <div class="ar">ساهلة بحال شي أبليكاسيون.</div>
+    </div>
+    <div class="card" id="c6">
+      <img class="seq" data-clip="looks" data-start="17" data-src0="0.3" data-rate="1.75" data-end="20">
+    </div>
+  </section>
+
+  <!-- S7 PRODUCT -> BAG 20-24.5 -->
+  <section class="scene" id="s7" style="background:var(--straw)">
+    <div class="giant" id="g7">AJOUTER · AJOUTER · AJOUTER ·</div>
+    <div class="title" id="s7t">
+      <div class="fr">Paiement à la livraison.</div>
+      <div class="ar">الخلاص عند الاستلام.</div>
+    </div>
+    <div class="card" id="c7">
+      <img class="seq" data-clip="product" data-start="20" data-src0="1.35" data-rate="1" data-end="24.5">
+      <div class="dot" id="d7"></div><div class="ring" id="r7"></div>
+      <div class="abs" id="hl7" style="left:44px;top:1712px;width:996px;height:120px;border-radius:999px;border:10px solid #E5483B;opacity:0"></div>
+    </div>
+  </section>
+
+  <!-- S8 PROOF 24.5-28 -->
+  <section class="scene" id="s8" style="background:var(--apri)">
+    <div class="giant" id="g8">★★★★★ · ★★★★★ · ★★★★★ ·</div>
+    <div class="title" id="s8t">
+      <div class="fr">Avis. Confiance. Ventes.</div>
+      <div class="ar">الثقة كتجيب البيع.</div>
+    </div>
+    <div class="card" id="c8">
+      <img class="seq" data-clip="reviews" data-start="24.5" data-src0="4.63" data-rate="0.68" data-end="28">
+    </div>
+  </section>
+
+  <!-- S9 PAYOFF 28-32 -->
+  <section class="scene" id="s9" style="background:var(--ink);color:var(--cream)">
+    <div class="title" id="s9t">
+      <div class="fr" style="color:var(--cream)">Mobile. Desktop. Partout.</div>
+      <div class="ar">فالتيليفون، فالبيسي، فكل بلاصة.</div>
+    </div>
+    <div class="abs" id="dk" style="left:90px;top:470px;width:900px;height:562px;border-radius:30px;overflow:hidden;box-shadow:0 0 0 6px #3a352d,0 40px 90px rgba(0,0,0,.5)">
+      <img class="seq" data-clip="desktop" data-start="28" data-src0="0.4" data-rate="1.1" data-end="32" style="width:900px;height:562px;display:block">
+    </div>
+    <div class="abs" id="mb" style="left:640px;top:760px;width:300px;height:533px;border-radius:40px;overflow:hidden;box-shadow:0 0 0 6px #3a352d,0 40px 90px rgba(0,0,0,.5)">
+      <img class="seq" data-clip="shuffle" data-start="28" data-src0="5.2" data-rate="0.8" data-end="32" style="width:300px;height:533px;display:block">
+    </div>
+    <div class="abs center" id="pay" style="top:1060px">
+      <div class="fr" style="font-size:118px;color:var(--cream)">
+        <span class="mask"><span class="word" id="p9w1">Ta marque</span></span>
+        <span class="mask" style="padding-bottom:8px"><span class="word" id="p9w2" style="color:var(--ink);background:var(--lemon);border-radius:24px;padding:0 22px">mérite ça.</span></span>
+      </div>
+      <div class="ar" id="p9ar" style="font-size:70px;margin-top:22px">البراند ديالك يستاهل هادشي.</div>
+    </div>
+    <img class="prod" id="p9a" src="assets/products/boucle-jacket.png" style="left:-40px;top:300px;width:330px">
+    <img class="prod" id="p9b" src="assets/products/suede-bomber.png" style="left:760px;top:330px;width:330px">
+    <img class="prod" id="p9c" src="assets/products/pleated-maxi-skirt.png" style="left:-20px;top:1430px;width:260px">
+    <img class="prod" id="p9d" src="assets/products/patent-loafer.png" style="left:660px;top:1500px;width:400px">
+    <div class="stripes" id="st9">
+      <i style="background:var(--pista)"></i><i style="background:var(--straw)"></i><i style="background:var(--lemon)"></i><i style="background:var(--blue)"></i><i style="background:var(--apri)"></i><i style="background:var(--cream)"></i>
+    </div>
+  </section>
+
+  <!-- S10 END CARD 32-38 -->
+  <section class="scene" id="s10" style="background:var(--cream)">
+    <div class="abs center" id="endblk" style="top:420px">
+      <svg id="mark" viewBox="0 0 100 120" width="230" height="276" fill="none" style="overflow:visible">
+        <defs><clipPath id="archClip"><path d="M18 108 L18 50 A32 32 0 0 1 82 50 L82 108 Z"/></clipPath></defs>
+        <g clip-path="url(#archClip)"><rect id="fillRise" x="0" y="108" width="100" height="0" fill="#F3E29A"/></g>
+        <path id="arch" d="M82 64 L82 50 A32 32 0 0 0 18 50 L18 108 L82 108 L82 90" stroke="#17140F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100"/>
+        <g id="star" transform="translate(50 74)"><g id="starIn" fill="#17140F"><rect x="-9" y="-9" width="18" height="18"/><rect x="-9" y="-9" width="18" height="18" transform="rotate(45)"/></g></g>
+      </svg>
+      <div class="mask" style="margin-top:28px"><div class="fr" id="wordmark" style="font-size:150px;font-weight:600;letter-spacing:-.035em">casacraft</div></div>
+      <div class="fr" id="tag1" style="font-size:60px;font-weight:600;margin-top:40px;line-height:1.05">Des boutiques en ligne<br>qui vendent.</div>
+      <div class="ar" id="tag2" style="font-size:52px;margin-top:18px;font-weight:600">متاجر أونلاين كتبيع.</div>
+      <div id="cta" style="display:inline-block;margin-top:64px;background:var(--ink);color:var(--cream);border-radius:999px;padding:34px 64px;position:relative">
+        <div style="font-family:var(--fr);font-weight:600;font-size:54px;letter-spacing:-.01em">Écris « BOUTIQUE » en DM</div>
+        <div class="ar" style="font-size:42px;font-weight:600;margin-top:4px;color:var(--lemon)">صيفط لينا «BOUTIQUE» فالخاص</div>
+      </div>
+      <div class="url" id="proj" style="margin-top:44px;color:var(--muted)">Projet livré : Scoop — Casablanca</div>
+    </div>
+    <div class="ring" id="r10" style="left:540px;top:1272px"></div>
+  </section>
+
+  <!-- persistent agency watermark (transparent logo) -->
+  <div id="wm"><svg viewBox="0 0 100 120" fill="none" style="height:58px;width:48px;overflow:visible"><path d="M82 64 L82 50 A32 32 0 0 0 18 50 L18 108 L82 108 L82 90" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(50 74)" fill="currentColor"><rect x="-9" y="-9" width="18" height="18"/><rect x="-9" y="-9" width="18" height="18" transform="rotate(45)"/></g></svg><span>casacraft</span></div>
+</div>
+
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+const BEAT = 0.5;
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+const show = (id, a, b) => { tl.set('#'+id, { opacity: 1 }, a); if (b !== undefined) tl.set('#'+id, { opacity: 0 }, b); };
+
+/* ---------- S1 HOOK ---------- */
+show('s1', 0, 3.0);
+// frame 0 already readable: words in place, products in place; motion on beats
+tl.fromTo('#h1w1', { yPercent: 0, scale: 1 }, { scale: 1.06, duration: .12, yoyo: true, repeat: 1, ease: 'power2.out' }, 0.0);
+tl.fromTo('#h1w2', { scale: 1 }, { scale: 1.06, duration: .12, yoyo: true, repeat: 1 }, 0.5);
+tl.fromTo('#h1w3', { scale: 1, rotate: 0 }, { scale: 1.12, rotate: -3, duration: .14, yoyo: true, repeat: 1, ease: 'back.out(3)' }, 1.0);
+tl.fromTo('#h1ar', { scale: 1 }, { scale: 1.07, duration: .14, yoyo: true, repeat: 1 }, 1.5);
+const p1 = [['#p1a', -8, -1], ['#p1b', 10, 1], ['#p1c', 7, -1], ['#p1d', -12, 1], ['#p1e', 4, -1]];
+p1.forEach(([s, r, d], i) => {
+  tl.fromTo(s, { rotate: r, y: 0, scale: 1 }, { rotate: r + 6 * d, y: -40 * d, duration: 3, ease: 'sine.inOut' }, 0);
+  tl.to(s, { scale: 1.12, duration: .1, yoyo: true, repeat: 1, ease: 'power2.out' }, 0.5 * i + 0.0);
+});
+// exit: everything flies up (cut on beat 6 = 3.0)
+tl.to('#s1 .prod', { y: '-=900', rotate: '+=25', duration: .45, ease: 'power3.in', stagger: .03 }, 2.5);
+tl.to(['#h1w1', '#h1w2', '#h1w3', '#h1ar'], { yPercent: -130, duration: .35, ease: 'power3.in', stagger: .04 }, 2.6);
+
+/* ---------- S2 DM CHAOS ---------- */
+show('s2', 3.0, 6.0);
+tl.from('#s2t', { y: 60, opacity: 0, duration: .4 }, 3.0);
+const bt = [3.15, 3.45, 3.7, 3.95, 4.2, 4.45, 4.65, 4.85];
+bt.forEach((t, i) => tl.from('#b' + (i + 1), { scale: .2, opacity: 0, transformOrigin: '0% 100%', duration: .32, ease: 'back.out(2.2)' }, t));
+tl.from('#badge', { scale: 0, duration: .35, ease: 'back.out(3)' }, 3.3);
+const badgeObj = { n: 12 };
+tl.to(badgeObj, { n: 99, duration: 2.0, ease: 'power1.in', onUpdate: () => { document.getElementById('badgeN').textContent = Math.round(badgeObj.n) >= 99 ? '99+' : Math.round(badgeObj.n); } }, 3.3);
+tl.to('#badge', { scale: 1.18, duration: .1, yoyo: true, repeat: 7, ease: 'power1.inOut' }, 3.8);
+// shake the stack as pressure rises
+tl.to('#bubbles', { x: 14, duration: .05, yoyo: true, repeat: 9, ease: 'none' }, 5.0);
+// suck everything into a point (cut at 6.0)
+tl.to('#bubbles .bubble', { x: (i) => 540 - 120 - 300 - (i % 2) * 120, y: (i) => 960 - (470 + i * 130), scale: 0, opacity: 0, duration: .4, ease: 'power3.in', stagger: .02 }, 5.55);
+tl.to(['#s2t', '#badge'], { scale: 0, opacity: 0, duration: .35, ease: 'power3.in' }, 5.6);
+
+/* ---------- S3 TURN ---------- */
+show('s3', 6.0, 8.0);
+tl.from('#t3w1', { yPercent: 110, duration: .3 }, 6.0);
+tl.from('#t3w2', { yPercent: 110, duration: .3 }, 6.25);
+tl.from('#t3w3', { yPercent: 110, rotate: 6, duration: .38, ease: 'back.out(2)' }, 6.5);
+tl.from('#t3ar', { y: 40, opacity: 0, duration: .35 }, 6.85);
+tl.to('#iris', { scale: 24, duration: .55, ease: 'power3.in' }, 7.45);
+
+/* ---------- footage scenes helper ---------- */
+function footage(sc, card, bgWord, t0, t1, cardScale) {
+  show(sc, t0, t1);
+  tl.fromTo('#' + card, { scale: cardScale * 1.25, y: 260, rotate: 0 }, { scale: cardScale, y: 0, duration: .55, ease: 'expo.out' }, t0);
+  tl.from('#' + sc + 't', { y: -50, opacity: 0, duration: .45 }, t0 + 0.1);
+  tl.fromTo('#' + bgWord, { x: 0 }, { x: -900, duration: t1 - t0, ease: 'none' }, t0);
+}
+function tap(ring, dot, x, y, t) {
+  tl.set('#' + ring, { left: x * 1080, top: y * 1920 }, t - 0.2);
+  tl.set('#' + dot, { left: x * 1080, top: y * 1920 }, t - 0.2);
+  tl.fromTo('#' + dot, { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, duration: .12, ease: 'power2.out', immediateRender: false }, t - 0.12);
+  tl.to('#' + dot, { scale: .6, opacity: 0, duration: .25 }, t + 0.05);
+  tl.fromTo('#' + ring, { scale: .3, opacity: 1 }, { scale: 1.6, opacity: 0, duration: .5, ease: 'power2.out', immediateRender: false }, t);
+}
+const CS = 0.58; // card scale -> 626 x 1114 px, top 430
+
+/* ---------- S4 SHUFFLE (clip rate 1.35 from src .6) ---------- */
+footage('s4', 'c4', 'g4', 8.0, 13.0, CS);
+const s4map = st => 8 + (st - 0.6) / 1.35;
+[[0.94, .168, .871], [2.29, .168, .871], [3.636, .168, .871], [5.006, .168, .871], [6.353, .592, .871]].forEach(([st, x, y]) => tap('r4', 'd4', x, y, s4map(st)));
+// on each shuffle, the ground flips flavour
+[['#s4', 'var(--straw)', s4map(0.94) + .15], ['#s4', 'var(--lemon)', s4map(2.29) + .15], ['#s4', 'var(--blue)', s4map(3.636) + .15], ['#s4', 'var(--apri)', s4map(5.006) + .15], ['#s4', 'var(--pista)', s4map(6.353) + .15]]
+  .forEach(([s, c, t]) => tl.set(s, { backgroundColor: c }, t));
+tl.to('#c4', { scale: CS * 1.03, duration: .08, yoyo: true, repeat: 1 }, s4map(0.94) + .05);
+tl.to('#c4', { scale: CS * 1.03, duration: .08, yoyo: true, repeat: 1 }, s4map(2.29) + .05);
+tl.to('#c4', { scale: CS * 1.03, duration: .08, yoyo: true, repeat: 1 }, s4map(3.636) + .05);
+tl.to('#c4', { scale: CS * 1.03, duration: .08, yoyo: true, repeat: 1 }, s4map(5.006) + .05);
+// exit: whip left
+tl.to('#c4', { x: -1300, rotate: -6, duration: .35, ease: 'power3.in' }, 12.65);
+tl.to('#s4t', { x: -900, duration: .35, ease: 'power3.in' }, 12.65);
+
+/* ---------- S5 FLAVOURS (counter clip) ---------- */
+footage('s5', 'c5', 'g5', 13.0, 17.0, CS);
+tl.fromTo('#c5', { x: 1300 }, { x: 0, duration: .45, ease: 'expo.out' }, 13.0);
+const s5map = st => 13 + (st - 4.2) / 1.155;
+[[4.778, .42, .57, 'var(--straw)'], [5.934, .67, .57, 'var(--lemon)'], [7.087, .91, .57, 'var(--blue)'], [8.243, .93, .57, 'var(--apri)']].forEach(([st, x, y, c]) => {
+  tap('r5', 'd5', x, y, s5map(st));
+  tl.set('#s5', { backgroundColor: c }, s5map(st) + .12);
+});
+// punch in on the look card after first tap
+tl.to('#c5', { scale: CS * 1.1, duration: .5, ease: 'power3.inOut' }, s5map(4.778) + .25);
+tl.to('#c5', { scale: 0.42, y: 120, opacity: 0, duration: .32, ease: 'power3.in' }, 16.68);
+tl.to('#s5t', { y: -60, opacity: 0, duration: .3, ease: 'power3.in' }, 16.7);
+
+/* ---------- S6 LOOKS ---------- */
+footage('s6', 'c6', 'g6', 17.0, 20.0, CS);
+tl.fromTo('#c6', { scale: 0.42, y: 120, opacity: 0 }, { scale: CS, y: 0, opacity: 1, duration: .5, ease: 'expo.out' }, 17.0);
+tl.to('#c6', { scale: CS * 1.05, duration: 2.3, ease: 'sine.inOut' }, 17.5);
+// exit: card zooms through (zoom transition into product)
+tl.to('#c6', { scale: 1.6, y: -500, opacity: 0, duration: .35, ease: 'power3.in' }, 19.65);
+tl.to('#s6t', { opacity: 0, duration: .2 }, 19.7);
+
+/* ---------- S7 PRODUCT -> BAG ---------- */
+footage('s7', 'c7', 'g7', 20.0, 24.5, CS);
+const s7map = st => 20 + (st - 1.35);
+tap('r7', 'd7', .36, .76, s7map(2.85));
+tap('r7', 'd7', .23, .91, s7map(3.699));
+tl.to('#c7', { scale: CS * 1.04, duration: .09, yoyo: true, repeat: 1 }, s7map(3.699) + .05);
+// drawer is open from ~22.7: punch in on "Checkout · cash on delivery"
+tl.to('#c7', { scale: 0.74, y: -650, duration: .6, ease: 'power3.inOut' }, 23.05);
+tl.fromTo('#hl7', { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)' }, 23.55);
+tl.to('#c7', { x: 1300, rotate: 6, duration: .35, ease: 'power3.in' }, 24.15);
+tl.to('#s7t', { x: 900, duration: .35, ease: 'power3.in' }, 24.15);
+
+/* ---------- S8 PROOF ---------- */
+footage('s8', 'c8', 'g8', 24.5, 28.0, CS);
+tl.fromTo('#c8', { x: -1300 }, { x: 0, duration: .45, ease: 'expo.out' }, 24.5);
+tl.to('#c8', { scale: CS * 1.07, duration: 3, ease: 'sine.inOut' }, 25.0);
+tl.to('#c8', { y: 1500, rotate: -4, duration: .38, ease: 'power3.in' }, 27.62);
+tl.to('#s8t', { opacity: 0, duration: .2 }, 27.7);
+
+/* ---------- S9 PAYOFF ---------- */
+show('s9', 28.0, 32.0);
+tl.from('#s9t', { y: -50, opacity: 0, duration: .4 }, 28.05);
+tl.from('#dk', { y: 900, duration: .55, ease: 'expo.out' }, 28.0);
+tl.from('#mb', { y: 1100, rotate: 8, duration: .6, ease: 'expo.out' }, 28.25);
+tl.to(['#dk', '#mb'], { y: -1400, duration: .45, ease: 'power3.in', stagger: .05 }, 29.85);
+tl.to('#s9t', { opacity: 0, duration: .2 }, 29.9);
+tl.set('#pay', { opacity: 0 }, 0);
+tl.set('#pay', { opacity: 1 }, 30.2);
+tl.from('#p9w1', { yPercent: 110, duration: .32 }, 30.25);
+tl.from('#p9w2', { yPercent: 110, rotate: 5, duration: .38, ease: 'back.out(2)' }, 30.5);
+tl.from('#p9ar', { y: 40, opacity: 0, duration: .35 }, 30.8);
+['#p9a', '#p9b', '#p9c', '#p9d'].forEach((s, i) => tl.from(s, { scale: 0, rotate: i % 2 ? 40 : -40, duration: .5, ease: 'back.out(1.8)' }, 30.3 + i * .12));
+tl.set('#s9 .prod', { opacity: 1 }, 0);
+// stripes curtain (the store's own striped curtain motif) wipes to the end card
+tl.set('#st9 i', { scaleY: 0 }, 0);
+tl.to('#st9 i', { scaleY: 1, duration: .38, ease: 'power3.in', stagger: .05 }, 31.45);
+
+/* ---------- S10 END CARD ---------- */
+show('s10', 32.0);
+/* small transparent agency logo stays on for the whole film; cream on the dark scenes */
+[[6.0, '#F7F3EC'], [8.0, '#17140F'], [28.0, '#F7F3EC'], [32.0, '#17140F']].forEach(([t, c]) => tl.set('#wm', { color: c }, t));
+tl.to('#arch', { attr: { 'stroke-dashoffset': 0 }, duration: .8, ease: 'power2.inOut' }, 32.1);
+tl.from('#starIn', { scale: 0, rotate: -180, transformOrigin: '50% 50%', duration: .55, ease: 'back.out(2.5)' }, 32.7);
+tl.to('#fillRise', { attr: { y: 0, height: 108 }, duration: .6, ease: 'power2.out' }, 32.95);
+tl.from('#wordmark', { yPercent: 105, duration: .5, ease: 'expo.out' }, 33.25);
+tl.from('#tag1', { y: 40, opacity: 0, duration: .45 }, 33.8);
+tl.from('#tag2', { y: 40, opacity: 0, duration: .45 }, 34.0);
+tl.from('#cta', { scale: .6, opacity: 0, duration: .5, ease: 'back.out(2)' }, 34.5);
+tl.from('#proj', { opacity: 0, duration: .5 }, 35.0);
+// CTA press
+tl.set('#r10', { borderColor: '#F3E29A' }, 0);
+tl.to('#cta', { scale: .94, duration: .1, yoyo: true, repeat: 1, ease: 'power2.out' }, 36.0);
+tl.fromTo('#r10', { scale: .3, opacity: 1 }, { scale: 2.2, opacity: 0, duration: .6, ease: 'power2.out', immediateRender: false }, 36.0);
+tl.fromTo('#endblk', { scale: 1 }, { scale: 1.035, duration: 6, ease: 'sine.inOut' }, 32.0);
+
+/* watermark visible from frame 0 */
+tl.set('#wm', { opacity: 1 }, 0);
+
+/* ---------- frame-accurate image sequences ---------- */
+const CLIPS = { shuffle: 261, home: 207, rail: 177, counter: 260, looks: 222, product: 136, reviews: 210, desktop: 138 };
+const seqs = [...document.querySelectorAll('img.seq')];
+function frameFor(img, t) {
+  const st = +img.dataset.start, s0 = +img.dataset.src0, r = +img.dataset.rate;
+  const src = s0 + Math.max(0, t - st) * r;
+  return Math.min(CLIPS[img.dataset.clip], Math.max(1, Math.floor(src * 30) + 1));
+}
+window.__duration = 38;
+window.__seek = async (t) => {
+  tl.seek(t + 1e-4, false);
+  const jobs = [];
+  for (const img of seqs) {
+    const st = +img.dataset.start, en = +img.dataset.end;
+    if (t < st - 0.6 || t > en + 0.1) continue;
+    const f = frameFor(img, t);
+    const url = `assets/clips/${img.dataset.clip}/${String(f).padStart(4, '0')}.jpg`;
+    if (img.dataset.cur !== url) { img.dataset.cur = url; img.src = url; jobs.push(img.decode().catch(() => {})); }
+  }
+  await Promise.all(jobs);
+};
+window.__ready = document.fonts.ready.then(() => Promise.all([...document.images].filter(i => i.src).map(i => i.decode().catch(() => {}))));
+// preview mode: ?t=12.3 or ?play
+const q = new URLSearchParams(location.search);
+if (q.has('t')) window.__ready.then(() => window.__seek(+q.get('t')));
+else window.__ready.then(() => window.__seek(0));
+</script>
+</body>
+</html>
