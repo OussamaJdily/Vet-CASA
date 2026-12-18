@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ombrine — Promo AW26 · CasaCraft</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root{
+    --cream:#EDE9E2; --cream2:#E4DED4; --ink:#151413; --ink2:#2A2724; --camel:#A8764A; --mute:#7C766E; --sky:#AEEBF8;
+    --serif:'Cormorant Garamond',serif; --sans:'Manrope',sans-serif; --ar:'Amiri',serif; --arsans:'IBM Plex Sans Arabic',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#000}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cream);color:var(--ink);font-family:var(--sans);transform-origin:0 0}
+  .layer{position:absolute;inset:0}
+  .scene{position:absolute;inset:0;display:none}
+  .abs{position:absolute}
+  .center-x{left:0;right:0;text-align:center}
+  .serif{font-family:var(--serif);font-weight:400}
+  .it{font-style:italic}
+  .ar{font-family:var(--ar);direction:rtl}
+  .arsans{font-family:var(--arsans);direction:rtl}
+  .label{font-family:var(--sans);font-weight:500;font-size:22px;letter-spacing:.32em;text-transform:uppercase}
+  .mask{display:block;overflow:hidden;padding:0 .08em .06em}
+  .mask>span{display:inline-block;will-change:transform}
+  img{display:block}
+  .cover{width:100%;height:100%;object-fit:cover}
+  /* browser card */
+  .browser{position:absolute;border-radius:22px;overflow:hidden;background:#F6F3EE;box-shadow:0 60px 120px -30px rgba(40,30,20,.45),0 18px 40px -12px rgba(40,30,20,.25),0 0 0 1px rgba(0,0,0,.06)}
+  .browser .bar{height:56px;display:flex;align-items:center;gap:12px;padding:0 22px;background:#F6F3EE;border-bottom:1px solid rgba(0,0,0,.06)}
+  .browser .dot{width:13px;height:13px;border-radius:50%;background:#D9D3CA}
+  .browser .pill{margin-left:18px;flex:1;height:32px;border-radius:9px;background:#ECE7E0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;color:#6f6961;letter-spacing:.02em}
+  .browser .view{position:relative;overflow:hidden}
+  /* phone */
+  .phone{position:absolute;border-radius:78px;background:#121212;padding:16px;box-shadow:0 70px 120px -30px rgba(30,20,10,.55),0 20px 40px -10px rgba(30,20,10,.3),inset 0 0 0 2px #2b2b2b}
+  .phone .screen{position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:var(--cream)}
+  .phone .island{position:absolute;top:18px;left:50%;width:150px;height:42px;margin-left:-75px;border-radius:30px;background:#0b0b0b;z-index:3}
+  .glass{position:absolute;border-radius:26px;background:rgba(250,247,242,.72);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px -18px rgba(40,28,16,.35),inset 0 0 0 1px rgba(255,255,255,.7);padding:22px 28px}
+  .chip-t{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1}
+  .chip-p{font-family:var(--sans);font-size:21px;color:var(--mute);margin-top:8px;letter-spacing:.04em}
+  .chip-ar{font-family:var(--arsans);font-size:22px;color:var(--ink2);direction:rtl;margin-top:6px}
+  .grain{position:absolute;inset:-50%;width:200%;height:200%;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+  .progress{position:absolute;top:34px;left:48px;right:48px;height:4px;display:flex;gap:8px;z-index:50}
+  .progress i{flex:1;border-radius:3px;background:rgba(20,20,20,.14);overflow:hidden;position:relative}
+  .progress i b{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%}
+  #wm{position:absolute;top:66px;right:44px;width:118px;z-index:60}
+  .trust-row{position:absolute;left:84px;right:84px;display:flex;align-items:center;gap:36px;padding:40px 0;border-top:1px solid rgba(237,233,226,.16)}
+  .icon{width:104px;height:104px;flex:none;border-radius:30px;border:1.5px solid rgba(237,233,226,.28);display:flex;align-items:center;justify-content:center}
+  .icon svg{width:52px;height:52px;stroke:#EDE9E2;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .cta-pill{display:inline-flex;align-items:center;gap:22px;padding:30px 54px;border-radius:100px;background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:500;font-size:34px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ============ S1 HOOK 0–4 ============ -->
+  <section class="scene" id="s1">
+    <div class="layer" id="s1bgwrap" style="overflow:hidden">
+      <img id="s1bg" class="abs" data-seq="d_hero" style="height:1920px;width:3072px;left:-996px;top:0;filter:blur(14px) saturate(.9)">
+      <div class="layer" style="background:linear-gradient(180deg,rgba(237,233,226,.55),rgba(237,233,226,.78) 60%,rgba(237,233,226,.92))"></div>
+    </div>
+    <div class="abs center-x label" id="s1lab" style="top:560px;color:var(--camel)">Automne — Hiver 2026</div>
+    <div class="abs center-x serif it" style="top:640px;font-size:206px;line-height:1;letter-spacing:-.02em">
+      <span class="mask"><span id="s1a">Casablanca</span></span>
+    </div>
+    <div class="abs center-x serif" style="top:866px;font-size:96px;line-height:1.05;letter-spacing:-.01em">
+      <span class="mask"><span id="s1b">s'habille autrement.</span></span>
+    </div>
+    <div class="abs" id="s1rule" style="top:1040px;left:440px;width:200px;height:1.5px;background:var(--ink);transform-origin:50% 50%"></div>
+    <div class="abs center-x ar" style="top:1088px;font-size:92px;line-height:1.45;font-weight:700">
+      <span class="mask"><span id="s1c">الدار البيضاء… بأناقة أخرى</span></span>
+    </div>
+  </section>
+
+  <!-- ============ S2 BRAND / HERO 4–9 ============ -->
+  <section class="scene" id="s2">
+    <div class="abs center-x serif it" id="s2big" style="top:250px;font-size:330px;line-height:1;letter-spacing:-.03em;color:var(--ink)">Ombrine</div>
+    <div class="abs center-x label" id="s2lab" style="top:214px;color:var(--camel)">Nouvelle collection · المجموعة الجديدة</div>
+    <div class="layer" style="perspective:2200px">
+      <div class="browser" id="s2card" style="left:60px;top:690px;width:960px">
+        <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+          <div class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a847b" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Ombrine — Casablanca</div></div>
+        <div class="view" style="width:960px;height:600px"><img data-seq="d_hero" style="width:960px;height:600px"></div>
+      </div>
+    </div>
+    <div class="abs center-x serif" style="top:1420px;font-size:64px;line-height:1.1">
+      <span class="mask"><span id="s2t1">24 looks pensés pour la ville.</span></span>
+    </div>
+    <div class="abs center-x ar" style="top:1508px;font-size:60px;line-height:1.5">
+      <span class="mask"><span id="s2t2">24 إطلالة صُمّمت لمدينتك</span></span>
+    </div>
+  </section>
+
+  <!-- ============ S3 MOBILE LOOKS 9–14 ============ -->
+  <section class="scene" id="s3">
+    <div class="abs center-x serif" style="top:170px;font-size:96px;line-height:1.02;letter-spacing:-.01em">
+      <span class="mask"><span id="s3a">Des looks complets,</span></span>
+      <span class="mask"><span id="s3b" class="it">prêts à porter.</span></span>
+    </div>
+    <div class="abs center-x ar" style="top:388px;font-size:58px;line-height:1.5">
+      <span class="mask"><span id="s3c">إطلالات كاملة، جاهزة للارتداء</span></span>
+    </div>
+    <div class="layer" style="perspective:2400px">
+      <div class="phone" id="s3phone" style="left:255px;top:560px;width:570px;height:1220px">
+        <div class="screen"><div class="island"></div><img data-seq="m_home" data-range="0,133" style="width:538px;height:1188px;object-fit:cover;object-position:top"></div>
+      </div>
+    </div>
+    <div class="glass" id="s3c1" style="left:40px;top:820px"><div class="chip-t">Camel Hour</div><div class="chip-p">48 600 DH · 3 pièces</div><div class="chip-ar">3 قطع</div></div>
+    <div class="glass" id="s3c2" style="right:40px;top:1110px;text-align:right"><div class="chip-t">Oxblood</div><div class="chip-p">30 900 DH · 3 pièces</div><div class="chip-ar">3 قطع</div></div>
+    <div class="glass" id="s3c3" style="left:60px;top:1400px"><div class="chip-t">Navy Hours</div><div class="chip-p">52 600 DH · 3 pièces</div><div class="chip-ar">3 قطع</div></div>
+  </section>
+
+  <!-- ============ S4 ANATOMY 14–20 ============ -->
+  <section class="scene" id="s4">
+    <div class="abs center-x label" id="s4lab" style="top:200px;color:var(--camel)">Anatomie d'un look · تشريح إطلالة</div>
+    <div class="abs center-x serif" style="top:262px;font-size:108px;line-height:1.02;letter-spacing:-.015em">
+      <span class="mask"><span id="s4a">Un look.</span></span>
+      <span class="mask"><span id="s4b" class="it">Trois pièces.</span></span>
+    </div>
+    <div class="abs" id="s4panel" style="left:90px;top:540px;width:900px;height:900px;border-radius:40px;overflow:hidden;box-shadow:0 60px 110px -30px rgba(40,30,20,.4);background:#E6E1D9">
+      <img data-seq="d_anat" data-range="0,112" style="position:absolute;height:1012px;width:1619px;left:-360px;top:-112px">
+    </div>
+    <div class="abs center-x serif" style="top:1490px;font-size:58px;line-height:1.1">
+      <span class="mask"><span id="s4c">Chaque pièce se vend aussi seule.</span></span>
+    </div>
+    <div class="abs center-x ar" style="top:1570px;font-size:56px;line-height:1.5">
+      <span class="mask"><span id="s4d">وكل قطعة تُباع بمفردها</span></span>
+    </div>
+  </section>
+
+  <!-- ============ S5 COLLECTION 20–25 ============ -->
+  <section class="scene" id="s5">
+    <div class="abs" style="left:84px;top:190px;width:912px;display:flex;justify-content:space-between;align-items:flex-end">
+      <div><div class="serif" style="font-size:236px;line-height:.9;letter-spacing:-.03em" id="s5n1">72</div><div class="label" style="margin-top:14px;font-size:21px">Pièces · <span class="arsans" style="letter-spacing:0;font-size:25px">قطعة</span></div></div>
+      <div class="serif it" style="font-size:92px;color:var(--camel);padding-bottom:70px" id="s5x">&amp;</div>
+      <div style="text-align:right"><div class="serif" style="font-size:236px;line-height:.9;letter-spacing:-.03em" id="s5n2">24</div><div class="label" style="margin-top:14px;font-size:21px">Looks · <span class="arsans" style="letter-spacing:0;font-size:25px">إطلالة</span></div></div>
+    </div>
+    <div class="layer" style="perspective:2200px">
+      <div class="browser" id="s5card" style="left:60px;top:600px;width:960px">
+        <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="pill">Ombrine — La collection</div></div>
+        <div class="view" style="width:960px;height:600px"><img data-seq="d_coll" style="width:960px;height:600px"></div>
+      </div>
+    </div>
+    <div class="abs center-x serif it" style="top:1360px;font-size:70px;line-height:1.1">
+      <span class="mask"><span id="s5a">Manteaux, maille, tailoring…</span></span>
+    </div>
+    <div class="abs center-x ar" style="top:1450px;font-size:58px;line-height:1.5">
+      <span class="mask"><span id="s5b">معاطف، تريكو، وتفصيل راقٍ</span></span>
+    </div>
+  </section>
+
+  <!-- ============ S6 TRUST (dark) 25–31 ============ -->
+  <section class="scene" id="s6" style="background:var(--ink);color:var(--cream)">
+    <div class="layer" id="s6glow" style="background:radial-gradient(60% 40% at 50% 20%,rgba(168,118,74,.28),transparent 70%)"></div>
+    <div class="abs center-x label" id="s6lab" style="top:250px;color:#C99A6E">Commandez l'esprit léger · اطلب براحة بال</div>
+    <div class="abs center-x serif" style="top:316px;font-size:104px;line-height:1.02;letter-spacing:-.015em">
+      <span class="mask"><span id="s6a">Vous essayez.</span></span>
+      <span class="mask"><span id="s6b" class="it">Vous payez après.</span></span>
+    </div>
+    <div class="trust-row" id="s6r1" style="top:640px">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div>
+      <div style="flex:1"><div class="serif" style="font-size:54px;line-height:1.05">Livraison offerte</div><div class="ar" style="font-size:44px;line-height:1.5;color:#D9D2C6">توصيل مجاني داخل الدار البيضاء</div><div style="font-size:22px;color:#9C958B;letter-spacing:.04em;margin-top:4px">Partout à Casablanca · 2 à 4 jours</div></div>
+    </div>
+    <div class="trust-row" id="s6r2" style="top:905px">
+      <div class="icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></div>
+      <div style="flex:1"><div class="serif" style="font-size:54px;line-height:1.05">Paiement à la livraison</div><div class="ar" style="font-size:44px;line-height:1.5;color:#D9D2C6">الدفع عند الاستلام</div><div style="font-size:22px;color:#9C958B;letter-spacing:.04em;margin-top:4px">Rien à payer en ligne</div></div>
+    </div>
+    <div class="trust-row" id="s6r3" style="top:1170px;border-bottom:1px solid rgba(237,233,226,.16)">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 8h11a5 5 0 0 1 0 10H8"/><path d="M8 4 4 8l4 4"/></svg></div>
+      <div style="flex:1"><div class="serif" style="font-size:54px;line-height:1.05">Retours sous 30 jours</div><div class="ar" style="font-size:44px;line-height:1.5;color:#D9D2C6">إرجاع مجاني خلال 30 يوماً</div><div style="font-size:22px;color:#9C958B;letter-spacing:.04em;margin-top:4px">Repris à votre porte, sans frais</div></div>
+    </div>
+  </section>
+
+  <!-- ============ S7 MONTAGE 31–36 ============ -->
+  <section class="scene" id="s7">
+    <div class="abs" id="s7frame" style="left:60px;top:300px;width:960px;height:1160px;border-radius:40px;overflow:hidden;background:#E6E1D9;box-shadow:0 60px 110px -30px rgba(40,30,20,.4)">
+      <div class="layer" id="s7m1"><img data-seq="d_look" data-range="0,24" style="position:absolute;height:1160px;width:1856px;left:-90px;top:0"></div>
+      <div class="layer" id="s7m2"><img data-seq="d_prod" style="position:absolute;height:1160px;width:1856px;left:-40px;top:0"></div>
+      <div class="layer" id="s7m3"><img data-seq="d_day" data-range="10,118" style="position:absolute;height:1220px;width:1952px;left:-496px;top:-40px"></div>
+      <div class="layer" id="s7m4"><img data-seq="d_atel" data-range="0,32" style="position:absolute;height:1160px;width:1856px;left:-560px;top:0"></div>
+    </div>
+    <div class="abs center-x label" style="top:200px;color:var(--camel)" id="s7lab">L'atelier · المشغل</div>
+    <div class="abs center-x serif" style="top:1500px;font-size:84px;line-height:1.05">
+      <span class="mask"><span id="s7a">Coupé avec soin.</span></span>
+      <span class="mask"><span id="s7b" class="it">Fait pour durer.</span></span>
+    </div>
+    <div class="abs center-x ar" style="top:1700px;font-size:52px;line-height:1.5">
+      <span class="mask"><span id="s7c">خياطة متقنة… صُنعت لتدوم</span></span>
+    </div>
+  </section>
+
+  <!-- ============ S8 CTA 36–40 ============ -->
+  <section class="scene" id="s8">
+    <div class="layer" style="overflow:hidden">
+      <img id="s8bg" class="abs" data-seq="d_hero" style="height:1920px;width:3072px;left:-996px;top:0;filter:blur(22px) saturate(.85);opacity:.55">
+      <div class="layer" style="background:radial-gradient(70% 50% at 50% 45%,rgba(237,233,226,.6),rgba(237,233,226,.94))"></div>
+    </div>
+    <div class="abs center-x label" style="top:470px;color:var(--camel)" id="s8lab">Automne — Hiver 2026</div>
+    <div class="abs center-x serif it" style="top:520px;font-size:270px;line-height:1.1;letter-spacing:-.03em">
+      <span class="mask"><span id="s8a">Ombrine</span></span>
+    </div>
+    <div class="abs center-x" style="top:880px" id="s8pillwrap"><span class="cta-pill" id="s8pill">Découvrir la collection <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <div class="abs center-x ar" style="top:1040px;font-size:62px;line-height:1.5">
+      <span class="mask"><span id="s8b">اكتشفوا المجموعة الآن</span></span>
+    </div>
+    <div class="abs center-x" style="top:1180px">
+      <span class="mask"><span id="s8c" style="font-family:var(--sans);font-weight:600;font-size:30px;letter-spacing:.26em;text-transform:uppercase">Lien en bio <span style="color:var(--camel)">·</span> <span class="arsans" style="letter-spacing:0;font-size:36px;font-weight:500">الرابط في البايو</span></span></span>
+    </div>
+    <div class="abs center-x" style="top:1290px;font-size:24px;color:var(--mute);letter-spacing:.06em" id="s8d">Essayage privé sur rendez-vous · <span class="arsans" style="letter-spacing:0;font-size:27px">قياس خاص بموعد</span></div>
+  </section>
+
+  <!-- ============ S9 END CARD 40–44 ============ -->
+  <section class="scene" id="s9">
+    <div class="abs center-x label" style="top:560px;color:var(--mute)" id="s9lab">Site conçu & réalisé par</div>
+    <img id="s9logo" src="assets/casacraft-logo.png" class="abs" style="left:290px;top:640px;width:500px">
+    <div class="abs center-x serif" style="top:1100px;font-size:76px;line-height:1.08">
+      <span class="mask"><span id="s9a">Votre marque mérite</span></span>
+      <span class="mask"><span id="s9b" class="it">ce niveau.</span></span>
+    </div>
+    <div class="abs center-x ar" style="top:1290px;font-size:58px;line-height:1.5">
+      <span class="mask"><span id="s9c">علامتك تستحق هذا المستوى</span></span>
+    </div>
+    <div class="abs center-x" style="top:1430px;font-size:24px;letter-spacing:.3em;text-transform:uppercase;font-weight:500" id="s9d">CasaCraft · Casablanca</div>
+  </section>
+
+  <!-- global overlays -->
+  <div class="progress" id="prog"></div>
+  <img id="wm" src="assets/casacraft-logo.png">
+  <img id="wmL" src="assets/casacraft-logo-light.png" style="position:absolute;top:66px;right:44px;width:118px;z-index:61;opacity:0">
+  <div class="grain" id="grain"></div>
+  <div class="layer" id="flash" style="background:var(--cream);opacity:0;z-index:70;pointer-events:none"></div>
+</div>
+
+<script>
+const FPS = 30, DURATION = 44;
+const SCENES = [['s1',0,4],['s2',4,9],['s3',9,14],['s4',14,20],['s5',20,25],['s6',25,31],['s7',31,36],['s8',36,40],['s9',40,44]];
+const SEQ = { d_hero:110, d_looks:120, d_anat:170, d_day:170, d_coll:120, d_look:90, d_prod:90, d_atel:110, m_home:200, m_anat:160, m_trust:90, m_prod:120, m_looks:120 };
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1) => Math.min(b,Math.max(a,x));
+const lerp = (a,b,t) => a+(b-a)*t;
+const p = (t,a,b) => clamp((t-a)/(b-a));
+const E = {
+  out3: x => 1-Math.pow(1-x,3), out4: x => 1-Math.pow(1-x,4), out5: x => 1-Math.pow(1-x,5),
+  inOut: x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2, in3: x => x*x*x,
+  expo: x => x===1?1:1-Math.pow(2,-10*x),
+  back: x => { const c=1.4; return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2); }
+};
+// progress segments
+const prog = $('prog'); SCENES.forEach(()=>{ const i=document.createElement('i'); i.appendChild(document.createElement('b')); prog.appendChild(i); });
+
+// line reveal: masked rise with slight blur
+function rise(el, t, t0, dur=.7, out=null){
+  let k = E.out4(p(t,t0,t0+dur));
+  let y = (1-k)*112, o = clamp(k*1.6), bl = (1-k)*6;
+  if (out){ const q = E.in3(p(t,out[0],out[0]+(out[1]||.45))); y -= q*112; o *= 1-q; bl += q*6; }
+  el.style.transform = `translate3d(0,${y}%,0)`; el.style.opacity = o; el.style.filter = bl>.05?`blur(${bl}px)`:'none';
+}
+function fade(el, t, t0, dur=.6, dy=30, out=null){
+  let k = E.out3(p(t,t0,t0+dur)); let o=k, y=(1-k)*dy;
+  if (out){ const q=E.in3(p(t,out[0],out[0]+(out[1]||.4))); o*=1-q; y-=q*dy; }
+  el.style.opacity=o; el.style.transform=`translate3d(0,${y}px,0)`;
+}
+function seqFrame(img, k){
+  const name = img.dataset.seq; let [a,b] = (img.dataset.range||`0,${SEQ[name]-1}`).split(',').map(Number);
+  const idx = Math.round(lerp(a,b,clamp(k)));
+  const src = `cap/frames/${name}/${String(idx).padStart(4,'0')}.jpg`;
+  if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+}
+function seqIn(scene, k){ scene.querySelectorAll('img[data-seq]').forEach(img => seqFrame(img,k)); }
+
+function render(t){
+  // scenes visibility
+  SCENES.forEach(([id,a,b],i) => {
+    $(id).style.display = (t>=a && t<b) || (i===SCENES.length-1 && t>=a) ? 'block' : 'none';
+    prog.children[i].firstChild.style.transform = `scaleX(${p(t,a,b)})`;
+  });
+  const dark = t>=25 && t<31;
+  prog.style.filter = dark ? 'invert(1)' : 'none';
+  $('wm').style.opacity = dark || t>=40 ? 0 : .95;
+  $('wmL').style.opacity = dark ? .95 : 0;
+  $('grain').style.transform = `translate(${(Math.floor(t*FPS)*37)%120-60}px,${(Math.floor(t*FPS)*53)%120-60}px)`;
+  // cut flash (soft) on scene boundaries
+  let fl = 0; for (const [,a] of SCENES) if (a>0) fl = Math.max(fl, 1-clamp(Math.abs(t-a)/.12));
+  $('flash').style.opacity = fl*.35;
+
+  // ---- S1
+  if (t<4){ const s=$('s1'); const k=t/4;
+    seqIn(s, k*.5);
+    $('s1bg').style.transform = `scale(${1.05+k*.08})`;
+    fade($('s1lab'),t,.15,.6,20,[3.55,.35]);
+    rise($('s1a'),t,.25,.8,[3.5,.4]);
+    rise($('s1b'),t,.75,.7,[3.58,.36]);
+    $('s1rule').style.transform = `scaleX(${E.out4(p(t,1.2,2))*(1-E.in3(p(t,3.6,3.95)))})`;
+    rise($('s1c'),t,1.45,.8,[3.62,.34]);
+    const z = 1+E.in3(p(t,3.5,4))*.12; s.style.transform=`scale(${z})`;
+  }
+  // ---- S2
+  if (t>=4 && t<9){ const s=$('s2'); const lt=t-4, k=lt/5;
+    seqIn(s, .2+k*.8);
+    const ci = E.out5(p(lt,0,1.3));
+    const card=$('s2card');
+    card.style.transform = `translate3d(0,${(1-ci)*900}px,0) rotateX(${lerp(26,6,ci)-k*4}deg) rotateY(${lerp(-10,0,ci)+Math.sin(k*3)*2}deg) rotateZ(${lerp(-4,0,ci)}deg) scale(${lerp(.9,1,ci)+k*.04})`;
+    const big=$('s2big'); const bk=E.out4(p(lt,.1,1.2));
+    big.style.opacity=bk; big.style.transform=`translate3d(0,${(1-bk)*80 - k*40}px,0) scale(${lerp(1.18,1,bk)})`; big.style.letterSpacing = `${lerp(.08,-.03,bk)}em`;
+    fade($('s2lab'),lt,.4,.6,16,[4.6,.35]);
+    rise($('s2t1'),lt,1.1,.7,[4.55,.4]); rise($('s2t2'),lt,1.5,.7,[4.6,.38]);
+    s.style.transform=`translate3d(0,${-E.in3(p(lt,4.6,5))*120}px,0)`; s.style.opacity = 1-E.in3(p(lt,4.7,5));
+  }
+  // ---- S3
+  if (t>=9 && t<14){ const s=$('s3'); const lt=t-9, k=lt/5;
+    seqIn(s, E.inOut(p(lt,.6,4.8)));
+    const ph=$('s3phone'); const pk=E.out5(p(lt,0,1.2));
+    ph.style.transform=`translate3d(0,${(1-pk)*1300}px,0) rotateY(${lerp(18,-6,pk)+k*4}deg) rotateZ(${lerp(6,-1.5,pk)+k*1}deg)`;
+    rise($('s3a'),lt,.15,.7,[4.55,.4]); rise($('s3b'),lt,.4,.7,[4.6,.4]); rise($('s3c'),lt,.8,.7,[4.62,.36]);
+    [['s3c1',1.3,-1],['s3c2',2.2,1],['s3c3',3.1,-1]].forEach(([id,a,d])=>{
+      const e=$(id); const q=E.back(p(lt,a,a+.6)); const o=E.out3(p(lt,a,a+.4))*(1-E.in3(p(lt,4.6,4.95)));
+      e.style.opacity=o; e.style.transform=`translate3d(${(1-q)*d*140}px,${-k*30}px,0) scale(${lerp(.86,1,clamp(q,0,1.2))})`;
+    });
+    s.style.opacity = 1-E.in3(p(lt,4.75,5));
+  }
+  // ---- S4
+  if (t>=14 && t<20){ const s=$('s4'); const lt=t-14, k=lt/6;
+    seqIn(s, E.inOut(p(lt,.5,5.4)));
+    const pn=$('s4panel'); const q=E.out5(p(lt,0,1.1));
+    pn.style.clipPath=`inset(${(1-q)*50}% ${(1-q)*20}% ${(1-q)*50}% ${(1-q)*20}% round 40px)`;
+    pn.style.transform=`scale(${lerp(1.08,1,q)+k*.03})`;
+    fade($('s4lab'),lt,.1,.6,16,[5.55,.35]);
+    rise($('s4a'),lt,.2,.7,[5.5,.4]); rise($('s4b'),lt,.45,.7,[5.55,.4]);
+    rise($('s4c'),lt,2.0,.7,[5.55,.4]); rise($('s4d'),lt,2.4,.7,[5.6,.38]);
+    s.style.transform=`scale(${1+E.in3(p(lt,5.6,6))*.06})`; s.style.opacity=1-E.in3(p(lt,5.75,6));
+  }
+  // ---- S5
+  if (t>=20 && t<25){ const s=$('s5'); const lt=t-20, k=lt/5;
+    seqIn(s, E.inOut(p(lt,.7,4.8)));
+    const c1 = Math.round(72*E.out4(p(lt,.1,1.6))), c2 = Math.round(24*E.out4(p(lt,.3,1.8)));
+    $('s5n1').textContent=c1; $('s5n2').textContent=c2;
+    [['s5n1',.1],['s5x',.4],['s5n2',.3]].forEach(([id,a])=>fade($(id),lt,a,.6,40,[4.6,.35]));
+    const card=$('s5card'); const ci=E.out5(p(lt,.2,1.4));
+    card.style.transform=`translate3d(${(1-ci)*1100}px,0,0) rotateY(${lerp(-28,-7,ci)+k*7}deg) rotateX(${4}deg) scale(${.97+k*.04})`;
+    rise($('s5a'),lt,1.4,.7,[4.55,.4]); rise($('s5b'),lt,1.75,.7,[4.6,.38]);
+    s.style.opacity=1-E.in3(p(lt,4.75,5));
+  }
+  // ---- S6
+  if (t>=25 && t<31){ const s=$('s6'); const lt=t-25;
+    $('s6glow').style.transform=`scale(${1+lt*.03}) translateY(${lt*10}px)`;
+    fade($('s6lab'),lt,.1,.6,16,[5.55,.35]);
+    rise($('s6a'),lt,.15,.7,[5.5,.4]); rise($('s6b'),lt,.5,.7,[5.55,.4]);
+    [['s6r1',1.2],['s6r2',2.0],['s6r3',2.8]].forEach(([id,a])=>{ const e=$(id); const q=E.out4(p(lt,a,a+.7));
+      e.style.opacity=q*(1-E.in3(p(lt,5.55,5.9))); e.style.transform=`translate3d(${(1-q)*-80}px,0,0)`;
+      const ic=e.querySelector('.icon'); const iq=E.back(p(lt,a+.1,a+.7)); ic.style.transform=`scale(${clamp(iq,0,1.3)}) rotate(${(1-clamp(iq))*-20}deg)`;
+      const pulse = Math.max(0, 1-Math.abs(lt-(a+.9))/.5); ic.style.background=`rgba(201,154,110,${pulse*.25})`;
+    });
+  }
+  // ---- S7 montage (4 cuts × 1.25s)
+  if (t>=31 && t<36){ const s=$('s7'); const lt=t-31;
+    const fr=$('s7frame'); const q=E.out5(p(lt,0,1));
+    fr.style.clipPath=`inset(${(1-q)*45}% 0 ${(1-q)*45}% 0 round 40px)`;
+    ['s7m1','s7m2','s7m3','s7m4'].forEach((id,i)=>{ const a=i*1.25, e=$(id);
+      const vis = lt>=a-.3 && lt<a+1.25+.01; e.style.visibility = vis?'visible':'hidden';
+      const w = i===0?1:E.inOut(p(lt,a-.3,a+.15)); e.style.clipPath=`inset(0 0 0 ${(1-w)*100}%)`;
+      const lk=p(lt,a-.3,a+1.25); e.style.transform=`scale(${1.12-lk*.1})`; e.style.zIndex=i;
+      e.querySelectorAll('img[data-seq]').forEach(img=>seqFrame(img, i===2?lk:lk*.9));
+    });
+    fade($('s7lab'),lt,.2,.6,16,[4.6,.35]);
+    rise($('s7a'),lt,.5,.7,[4.55,.4]); rise($('s7b'),lt,.8,.7,[4.6,.4]); rise($('s7c'),lt,1.2,.7,[4.62,.36]);
+    s.style.opacity=1-E.in3(p(lt,4.75,5));
+  }
+  // ---- S8 CTA
+  if (t>=36 && t<40){ const s=$('s8'); const lt=t-36;
+    seqIn(s, .5+lt/8);
+    $('s8bg').style.transform=`scale(${1.1-lt*.02})`;
+    fade($('s8lab'),lt,.1,.6,16,[3.6,.35]);
+    rise($('s8a'),lt,.15,.9,[3.55,.4]);
+    const pw=$('s8pillwrap'); const pq=E.back(p(lt,.7,1.3)); pw.style.opacity=E.out3(p(lt,.7,1.1))*(1-E.in3(p(lt,3.6,3.95)));
+    const beat = lt>1.3 ? Math.pow(1-((lt-1.3)%1)/1,6)*.035 : 0;
+    pw.style.transform=`scale(${lerp(.8,1,clamp(pq,0,1.2))+beat})`;
+    rise($('s8b'),lt,1.1,.7,[3.6,.36]); rise($('s8c'),lt,1.5,.7,[3.62,.35]);
+    fade($('s8d'),lt,1.9,.6,16,[3.62,.33]);
+  }
+  // ---- S9 END
+  if (t>=40){ const s=$('s9'); const lt=t-40;
+    const lq=E.out5(p(lt,0,1.1)); const lg=$('s9logo');
+    lg.style.opacity=lq; lg.style.transform=`translate3d(0,${(1-lq)*-60}px,0) scale(${lerp(.82,1,lq)+lt*.012}) rotate(${(1-lq)*-6}deg)`;
+    lg.style.filter=`blur(${(1-lq)*10}px) drop-shadow(0 ${30*lq}px 40px rgba(40,30,20,${.18*lq}))`;
+    fade($('s9lab'),lt,.3,.6,16);
+    rise($('s9a'),lt,.9,.7); rise($('s9b'),lt,1.15,.7); rise($('s9c'),lt,1.5,.7);
+    fade($('s9d'),lt,1.9,.6,16);
+    s.style.opacity = 1-E.in3(p(lt,3.55,4))*.0;
+  }
+}
+
+function imagesReady(){
+  const imgs=[...document.querySelectorAll('#stage img[src]')];
+  return Promise.all(imgs.map(i => i.complete ? (i.decode ? i.decode().catch(()=>{}) : null) : new Promise(r => { i.onload = i.onerror = r; })));
+}
+window.seek = async (t) => { render(t); await imagesReady(); await document.fonts.ready; return true; };
+window.DURATION = DURATION; window.FPS = FPS;
+
+if (!location.search.includes('render')) {
+  // preview: autoplay loop, scaled to window
+  const st=$('stage'); const fit=()=>{ const s=Math.min(innerWidth/1080,innerHeight/1920); st.style.transform=`scale(${s})`; }; fit(); addEventListener('resize',fit);
+  const t0=performance.now(); const loop=()=>{ render(((performance.now()-t0)/1000)%DURATION); requestAnimationFrame(loop); }; loop();
+}
+</script>
+</body>
+</html>
