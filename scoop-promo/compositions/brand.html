@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "Clash Display"; src: url("assets/fonts/clash-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Clash Display"; src: url("assets/fonts/clash-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-500.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-arabic.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-latin.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0000-00FF, U+2000-206F; }
+    .hook-fr, .fl-fr, .fl-big, .fl-tv, #sh-fr, #sh-big, #sh-total, #cta-fr, #st-name, #brand-word { word-spacing: 0.16em; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #D5E5BE; }
+    #brand-word { position: absolute; left: 128px; top: 540px; text-align: left; font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 240px; line-height: 0.9; letter-spacing: -0.045em; color: #17140F; white-space: nowrap; }
+    #brand-word span { display: inline-block; }
+    #brand-word .o1 { color: #D9677D; }
+    #brand-word .o2 { color: #6F86D6; }
+    #brand-sub { position: absolute; left: 120px; top: 790px; width: 660px; text-align: left; }
+    #brand-fr { font-family: "Satoshi", sans-serif; font-weight: 700; font-size: 46px; color: #17140F; letter-spacing: -0.01em; }
+    #brand-ar { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 42px; color: #17140F; margin-top: 10px; text-align: left; }
+    #brand-chip { position: absolute; left: 120px; top: 960px; width: 560px; height: 72px; border-radius: 36px; background: #17140F; color: #F7F3EC; display: flex; align-items: center; justify-content: center; gap: 18px; font-family: "Satoshi", sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.16em; }
+    #brand-chip .ar { font-family: "Alexandria", sans-serif; letter-spacing: 0; font-size: 30px; }
+    .brand-item { position: absolute; filter: drop-shadow(0 26px 30px rgba(23,20,15,0.18)); }
+    #brand-i1 { left: 690px; top: 250px; width: 250px; }
+    #brand-i2 { left: 790px; top: 930px; width: 250px; }
+    #brand-i3 { left: 90px; top: 1190px; width: 230px; }
+    #brand-i4 { left: 560px; top: 1400px; width: 300px; }
+  </style>
+  <div id="root" data-composition-id="brand" data-width="1080" data-height="1920">
+    <img id="brand-i1" class="brand-item" src="assets/img/cashmere-cardigan.png" alt="" data-layout-ignore />
+    <img id="brand-i2" class="brand-item" src="assets/img/tweed-mini-skirt.png" alt="" data-layout-ignore />
+    <img id="brand-i3" class="brand-item" src="assets/img/suede-bomber.png" alt="" data-layout-ignore />
+    <img id="brand-i4" class="brand-item" src="assets/img/penny-loafer.png" alt="" data-layout-ignore />
+    <div id="brand-word" data-layout-allow-overflow><span>s</span><span>c</span><span class="o1">o</span><span class="o2">o</span><span>p</span></div>
+    <div id="brand-sub">
+      <div id="brand-fr">La mode en couleurs gelato.</div>
+      <div id="brand-ar" dir="rtl" lang="ar">الموضة بألوان الگلاص.</div>
+    </div>
+    <div id="brand-chip"><span>CASABLANCA</span><span>·</span><span class="ar" dir="rtl" lang="ar">الدار البيضاء</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Letters drop in like scoops, a frame and a half apart, with a premium spring.
+    tl.fromTo("#brand-word span", { y: -520, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: "back.out(1.5)" }, 0.05);
+    // The pieces land around the mark.
+    tl.fromTo("#brand-i1", { scale: 0.2, rotation: -24, opacity: 0 }, { scale: 1, rotation: -8, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, 0.5);
+    tl.fromTo("#brand-i2", { scale: 0.2, rotation: 20, opacity: 0 }, { scale: 1, rotation: 7, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, 0.6);
+    tl.fromTo("#brand-i3", { scale: 0.2, rotation: 18, opacity: 0 }, { scale: 1, rotation: 6, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, 0.7);
+    tl.fromTo("#brand-i4", { scale: 0.2, rotation: -18, opacity: 0 }, { scale: 1, rotation: -6, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, 0.8);
+    tl.fromTo("#brand-fr", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.75);
+    tl.fromTo("#brand-ar", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.85);
+    tl.fromTo("#brand-chip", { scaleX: 0.3, opacity: 0, transformOrigin: "0% 50%" }, { scaleX: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, 1.0);
+    // Whip out upward; the pistachio ground stays for the first flavour.
+    tl.to(["#brand-i1", "#brand-i2", "#brand-word", "#brand-sub", "#brand-chip", "#brand-i3", "#brand-i4"], { y: -1300, filter: "blur(14px)", duration: 0.34, stagger: 0.025, ease: "power3.in" }, 2.62);
+    window.__timelines["brand"] = tl;
+  </script>
+</template>

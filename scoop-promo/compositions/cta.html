@@ -1,0 +1,82 @@
+<template>
+  <style>
+    @font-face { font-family: "Clash Display"; src: url("assets/fonts/clash-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Clash Display"; src: url("assets/fonts/clash-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-500.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-arabic.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-latin.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0000-00FF, U+2000-206F; }
+    .hook-fr, .fl-fr, .fl-big, .fl-tv, #sh-fr, #sh-big, #sh-total, #cta-fr, #st-name, #brand-word { word-spacing: 0.16em; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F7F3EC; }
+    #cta-cam { position: absolute; inset: 0; overflow: hidden; }
+    #cta-photo { position: absolute; left: -1849px; top: 0; width: 3413px; height: 1920px; }
+    #cta-wrap { position: absolute; inset: 0; filter: drop-shadow(0 28px 40px rgba(23,20,15,0.22)); }
+    #cta-card { position: absolute; left: 120px; top: 680px; width: 660px; height: 560px; border-radius: 44px; background: rgba(247,243,236,0.97); overflow: hidden; }
+    .cta-pane { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    #cta-p1 { top: 280px; height: 280px; justify-content: center; gap: 14px; }
+    #cta-fr { font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: -0.03em; color: #17140F; }
+    #cta-fr em { font-style: normal; color: #C9A21C; }
+    #cta-ar { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 50px; color: #17140F; }
+    #cta-p2 { height: 560px; padding-top: 40px; opacity: 0; }
+    #cta-word { font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 132px; line-height: 0.95; letter-spacing: -0.045em; color: #17140F; }
+    #cta-word span { display: inline-block; }
+    #cta-word .o1 { color: #D9677D; }
+    #cta-word .o2 { color: #6F86D6; }
+    #cta-sub { font-family: "Satoshi", sans-serif; font-weight: 700; font-size: 32px; color: rgba(23,20,15,0.75); margin-top: 14px; display: flex; gap: 14px; align-items: center; }
+    #cta-sub .ar { font-family: "Alexandria", sans-serif; font-weight: 600; font-size: 32px; }
+    #cta-btn { margin-top: 30px; width: 580px; height: 112px; border-radius: 56px; background: #17140F; color: #F7F3EC; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 44px; box-shadow: 0 18px 36px rgba(23,20,15,0.25); }
+    #cta-btn-t { display: flex; gap: 16px; align-items: center; font-family: "Satoshi", sans-serif; font-weight: 700; font-size: 36px; white-space: nowrap; }
+    #cta-btn-t .ar { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 36px; }
+    #cta-arrow { width: 80px; height: 80px; border-radius: 40px; background: #F5E7A6; display: flex; align-items: center; justify-content: center; }
+    #cta-url { margin-top: 26px; font-family: "Satoshi", sans-serif; font-weight: 700; font-size: 32px; color: #17140F; letter-spacing: -0.005em; display: flex; align-items: center; gap: 12px; }
+    #cta-addr { margin-top: 10px; font-family: "Satoshi", sans-serif; font-weight: 500; font-size: 28px; color: rgba(23,20,15,0.6); }
+    #cta-cursor { position: absolute; left: 0; top: 0; width: 66px; height: 66px; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="cta-cam"><img id="cta-photo" src="assets/img/counter.png" alt="" /></div>
+    <div id="cta-wrap">
+    <div id="cta-card">
+      <div id="cta-p1" class="cta-pane">
+        <div id="cta-fr">Choisissez votre<br /><em>parfum.</em></div>
+        <div id="cta-ar" dir="rtl" lang="ar">ختار النكهة ديالك.</div>
+      </div>
+      <div id="cta-p2" class="cta-pane">
+        <div id="cta-word"><span>s</span><span>c</span><span class="o1">o</span><span class="o2">o</span><span>p</span></div>
+        <div id="cta-sub"><span>Nouvelle collection</span><span>·</span><span class="ar" dir="rtl" lang="ar">تشكيلة جديدة</span></div>
+        <div id="cta-btn">
+          <div id="cta-btn-t"><span>Commander</span><span>·</span><span class="ar" dir="rtl" lang="ar">اطلب دابا</span></div>
+          <div id="cta-arrow"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#17140F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></div>
+        </div>
+        <div id="cta-url"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#17140F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3z"/></svg>scoop-casablanca.vercel.app</div>
+        <div id="cta-addr">Boulevard d’Anfa · Casablanca</div>
+      </div>
+    </div>
+    </div>
+    <svg id="cta-cursor" viewBox="0 0 32 32" data-layout-ignore><path d="M6 3 L6 25 L11.5 19.8 L15.4 28.4 L19.2 26.7 L15.4 18.3 L23 18.3 Z" fill="#17140F" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // The photo rises in, continuing the upward whip of the previous scene.
+    tl.fromTo("#cta-cam", { y: 1500, filter: "blur(16px)" }, { y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0);
+    tl.fromTo("#cta-photo", { scale: 1.14 }, { scale: 1, duration: 1.4, ease: "power3.out", transformOrigin: "2389px 500px" }, 0);
+    tl.set("#cta-card", { clipPath: "inset(280px 0px 0px 0px round 44px)" }, 0);
+    tl.fromTo("#cta-wrap", { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.3);
+    tl.fromTo("#cta-fr", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.42);
+    tl.fromTo("#cta-ar", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.55);
+    // The line card morphs into the store card.
+    tl.to("#cta-p1", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 2.2);
+    tl.to("#cta-card", { clipPath: "inset(0px 0px 0px 0px round 44px)", duration: 0.42, ease: "power3.inOut" }, 2.22);
+    tl.fromTo("#cta-p2", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.5);
+    tl.fromTo("#cta-word span", { y: -160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.04, ease: "back.out(1.6)" }, 2.5);
+    tl.fromTo(["#cta-sub", "#cta-btn", "#cta-url", "#cta-addr"], { y: 40, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.4, stagger: 0.08, ease: "power4.out" }, 2.75);
+    // Cursor presses the order button.
+    tl.fromTo("#cta-cursor", { x: 1040, y: 1720 }, { x: 640, y: 1000, duration: 0.6, ease: "power3.inOut" }, 3.35);
+    tl.to("#cta-cursor", { scale: 0.82, duration: 0.07, ease: "power2.in", transformOrigin: "20% 10%" }, 3.98);
+    tl.to("#cta-cursor", { scale: 1, duration: 0.18, ease: "power2.out" }, 4.05);
+    tl.to("#cta-btn", { scale: 0.95, duration: 0.07, ease: "power2.in" }, 3.98);
+    tl.to("#cta-btn", { scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 4.05);
+    tl.fromTo("#cta-arrow", { rotation: 0 }, { rotation: 45, duration: 0.35, ease: "back.out(2)" }, 4.05);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

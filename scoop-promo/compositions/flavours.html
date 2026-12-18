@@ -1,0 +1,120 @@
+<template>
+  <style>
+    @font-face { font-family: "Clash Display"; src: url("assets/fonts/clash-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Clash Display"; src: url("assets/fonts/clash-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-500.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-arabic.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-latin.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0000-00FF, U+2000-206F; }
+    .hook-fr, .fl-fr, .fl-big, .fl-tv, #sh-fr, #sh-big, #sh-total, #cta-fr, #st-name, #brand-word { word-spacing: 0.16em; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #fl-ground { position: absolute; inset: 0; background: #D5E5BE; }
+    .fl-group { position: absolute; inset: 0; }
+    .fl-big { position: absolute; left: -120px; top: 720px; font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 380px; line-height: 1; letter-spacing: -0.05em; color: rgba(23,20,15,0.07); white-space: nowrap; opacity: 0; }
+    .fl-fr { position: absolute; left: 120px; top: 300px; font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 104px; line-height: 1; letter-spacing: -0.035em; color: #17140F; opacity: 0; }
+    .fl-ar { position: absolute; right: 200px; top: 296px; font-family: "Alexandria", sans-serif; font-weight: 800; font-size: 80px; line-height: 1.3; color: #17140F; opacity: 0; }
+    .fl-card { position: absolute; left: 120px; top: 430px; width: 440px; height: 550px; border-radius: 40px; overflow: hidden; box-shadow: 0 30px 70px rgba(23,20,15,0.18); }
+    .fl-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fl-chip { position: absolute; left: 500px; width: 380px; height: 128px; border-radius: 30px; background: rgba(255,255,255,0.94); box-shadow: 0 16px 40px rgba(23,20,15,0.12); display: flex; align-items: center; gap: 16px; padding: 0 18px 0 14px; opacity: 0; }
+    .fl-thumb { width: 98px; height: 98px; flex: 0 0 98px; border-radius: 22px; display: flex; align-items: center; justify-content: center; }
+    .fl-thumb img { max-width: 82px; max-height: 82px; object-fit: contain; }
+    .fl-ctext { display: flex; flex-direction: column; gap: 4px; }
+    .fl-name { font-family: "Satoshi", sans-serif; font-weight: 700; font-size: 28px; line-height: 1.05; letter-spacing: -0.01em; color: #17140F; }
+    .fl-price { font-family: "Satoshi", sans-serif; font-weight: 500; font-size: 28px; color: rgba(23,20,15,0.7); }
+    .fl-total { position: absolute; left: 120px; top: 1010px; width: 660px; height: 104px; border-radius: 52px; background: #17140F; color: #F7F3EC; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; opacity: 0; }
+    .fl-tl { font-family: "Satoshi", sans-serif; font-weight: 500; font-size: 30px; }
+    .fl-tv { font-family: "Clash Display", sans-serif; font-weight: 600; font-size: 42px; letter-spacing: -0.01em; }
+  </style>
+  <div id="root" data-composition-id="flavours" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="fl-ground"></div>
+    <div id="fl-g0" class="fl-group" data-layout-allow-overflow>
+      <div id="fl-big0" class="fl-big" data-layout-ignore>Pistache</div>
+      <div id="fl-fr0" class="fl-fr">Pistache</div>
+      <div id="fl-ar0" class="fl-ar" dir="rtl" lang="ar">فستق</div>
+      <div id="fl-card0" class="fl-card"><img id="fl-photo0" src="assets/img/look-pistachio.png" alt="" /></div>
+        <div class="fl-chip fl-chip0" style="top:430px"><div class="fl-thumb" style="background:#E4EFD3"><img src="assets/img/corduroy-jacket.png" alt="" /></div><div class="fl-ctext"><div class="fl-name">Corduroy jacket</div><div class="fl-price">2 860 DH</div></div></div>
+        <div class="fl-chip fl-chip0" style="top:570px"><div class="fl-thumb" style="background:#E4EFD3"><img src="assets/img/fluid-wide-trousers.png" alt="" /></div><div class="fl-ctext"><div class="fl-name">Fluid wide trousers</div><div class="fl-price">2 310 DH</div></div></div>
+        <div class="fl-chip fl-chip0" style="top:710px"><div class="fl-thumb" style="background:#E4EFD3"><img src="assets/img/burgundy-loafer.png" alt="" /></div><div class="fl-ctext"><div class="fl-name">Burgundy loafer</div><div class="fl-price">1 980 DH</div></div></div>
+      <div id="fl-total0" class="fl-total"><span class="fl-tl">Le look</span><span class="fl-tv">7 150 DH</span></div>
+    </div>
+    <div id="fl-g1" class="fl-group" data-layout-allow-overflow>
+      <div id="fl-big1" class="fl-big" data-layout-ignore>Fraise</div>
+      <div id="fl-fr1" class="fl-fr">Fraise</div>
+      <div id="fl-ar1" class="fl-ar" dir="rtl" lang="ar">فريز</div>
+      <div id="fl-card1" class="fl-card"><img id="fl-photo1" src="assets/img/look-strawberry.png" alt="" /></div>
+        <div class="fl-chip fl-chip1" style="top:430px"><div class="fl-thumb" style="background:#FAE0E3"><img src="assets/img/boucle-jacket.png" alt="" /></div><div class="fl-ctext"><div class="fl-name">Bouclé jacket</div><div class="fl-price">2 640 DH</div></div></div>
+        <div class="fl-chip fl-chip1" style="top:570px"><div class="fl-thumb" style="background:#FAE0E3"><img src="assets/img/tweed-mini-skirt.png" alt="" /></div><div class="fl-ctext"><div class="fl-name">Tweed mini skirt</div><div class="fl-price">2 640 DH</div></div></div>
+        <div class="fl-chip fl-chip1" style="top:710px"><div class="fl-thumb" style="background:#FAE0E3"><img src="assets/img/bow-ballet-flat.png" alt="" /></div><div class="fl-ctext"><div class="fl-name">Bow ballet flat</div><div class="fl-price">2 860 DH</div></div></div>
+      <div id="fl-total1" class="fl-total"><span class="fl-tl">Le look</span><span class="fl-tv">8 140 DH</span></div>
+    </div>
+    <div id="fl-g2" class="fl-group" data-layout-allow-overflow>
+      <div id="fl-big2" class="fl-big" data-layout-ignore>Citron</div>
+      <div id="fl-fr2" class="fl-fr">Citron</div>
+      <div id="fl-ar2" class="fl-ar" dir="rtl" lang="ar">ليمون</div>
+      <div id="fl-card2" class="fl-card"><img id="fl-photo2" src="assets/img/look-lemon.png" alt="" /></div>
+        <div class="fl-chip fl-chip2" style="top:430px"><div class="fl-thumb" style="background:#FAF0C3"><img src="assets/img/cable-crewneck.png" alt="" /></div><div class="fl-ctext"><div class="fl-name">Cable crewneck</div><div class="fl-price">2 640 DH</div></div></div>
+        <div class="fl-chip fl-chip2" style="top:570px"><div class="fl-thumb" style="background:#FAF0C3"><img src="assets/img/ecru-wide-trousers.png" alt="" /></div><div class="fl-ctext"><div class="fl-name">Ecru wide trousers</div><div class="fl-price">1 760 DH</div></div></div>
+        <div class="fl-chip fl-chip2" style="top:710px"><div class="fl-thumb" style="background:#FAF0C3"><img src="assets/img/patent-loafer.png" alt="" /></div><div class="fl-ctext"><div class="fl-name">Patent loafer</div><div class="fl-price">1 980 DH</div></div></div>
+      <div id="fl-total2" class="fl-total"><span class="fl-tl">Le look</span><span class="fl-tv">6 380 DH</span></div>
+    </div>
+    <div id="fl-g3" class="fl-group" data-layout-allow-overflow>
+      <div id="fl-big3" class="fl-big" data-layout-ignore>Myrtille</div>
+      <div id="fl-fr3" class="fl-fr">Myrtille</div>
+      <div id="fl-ar3" class="fl-ar" dir="rtl" lang="ar">توت</div>
+      <div id="fl-card3" class="fl-card"><img id="fl-photo3" src="assets/img/look-blueberry.png" alt="" /></div>
+        <div class="fl-chip fl-chip3" style="top:430px"><div class="fl-thumb" style="background:#DDE2F8"><img src="assets/img/tailored-blazer.png" alt="" /></div><div class="fl-ctext"><div class="fl-name">Tailored blazer</div><div class="fl-price">2 640 DH</div></div></div>
+        <div class="fl-chip fl-chip3" style="top:570px"><div class="fl-thumb" style="background:#DDE2F8"><img src="assets/img/silk-wide-trousers.png" alt="" /></div><div class="fl-ctext"><div class="fl-name">Silk wide trousers</div><div class="fl-price">1 980 DH</div></div></div>
+        <div class="fl-chip fl-chip3" style="top:710px"><div class="fl-thumb" style="background:#DDE2F8"><img src="assets/img/polished-derby.png" alt="" /></div><div class="fl-ctext"><div class="fl-name">Polished derby</div><div class="fl-price">2 860 DH</div></div></div>
+      <div id="fl-total3" class="fl-total"><span class="fl-tl">Le look</span><span class="fl-tv">7 480 DH</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fl-big0", { x: 220 }, { x: -220, duration: 2.5, ease: "none" }, 0.00);
+    tl.fromTo("#fl-big0", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.00);
+    tl.fromTo("#fl-card0", { y: 1600, filter: "blur(16px)" }, { y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 0.00);
+    tl.fromTo("#fl-photo0", { scale: 1.18 }, { scale: 1, duration: 1.1, ease: "power3.out" }, 0.00);
+    tl.fromTo("#fl-fr0", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.08);
+    tl.fromTo("#fl-ar0", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.16);
+    tl.fromTo(".fl-chip0", { x: 90, opacity: 0, filter: "blur(8px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.38, stagger: 0.09, ease: "power4.out" }, 0.36);
+    tl.fromTo("#fl-total0", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }, 0.80);
+    tl.to(["#fl-fr0", "#fl-ar0", "#fl-card0", ".fl-chip0", "#fl-total0"], { y: -1400, filter: "blur(14px)", duration: 0.3, stagger: 0.02, ease: "power3.in" }, 2.17);
+    tl.fromTo("#fl-big0", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power2.in", immediateRender: false }, 2.25);
+    tl.to("#fl-ground", { backgroundColor: "#F6C9CF", duration: 0.4, ease: "power2.inOut" }, 2.30);
+    tl.fromTo("#fl-big1", { x: 220 }, { x: -220, duration: 2.5, ease: "none" }, 2.50);
+    tl.fromTo("#fl-big1", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 2.50);
+    tl.fromTo("#fl-card1", { y: 1600, filter: "blur(16px)" }, { y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 2.50);
+    tl.fromTo("#fl-photo1", { scale: 1.18 }, { scale: 1, duration: 1.1, ease: "power3.out" }, 2.50);
+    tl.fromTo("#fl-fr1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 2.58);
+    tl.fromTo("#fl-ar1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 2.66);
+    tl.fromTo(".fl-chip1", { x: 90, opacity: 0, filter: "blur(8px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.38, stagger: 0.09, ease: "power4.out" }, 2.86);
+    tl.fromTo("#fl-total1", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }, 3.30);
+    tl.to(["#fl-fr1", "#fl-ar1", "#fl-card1", ".fl-chip1", "#fl-total1"], { y: -1400, filter: "blur(14px)", duration: 0.3, stagger: 0.02, ease: "power3.in" }, 4.67);
+    tl.fromTo("#fl-big1", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power2.in", immediateRender: false }, 4.75);
+    tl.to("#fl-ground", { backgroundColor: "#F5E7A6", duration: 0.4, ease: "power2.inOut" }, 4.80);
+    tl.fromTo("#fl-big2", { x: 220 }, { x: -220, duration: 2.5, ease: "none" }, 5.00);
+    tl.fromTo("#fl-big2", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 5.00);
+    tl.fromTo("#fl-card2", { y: 1600, filter: "blur(16px)" }, { y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 5.00);
+    tl.fromTo("#fl-photo2", { scale: 1.18 }, { scale: 1, duration: 1.1, ease: "power3.out" }, 5.00);
+    tl.fromTo("#fl-fr2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 5.08);
+    tl.fromTo("#fl-ar2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 5.16);
+    tl.fromTo(".fl-chip2", { x: 90, opacity: 0, filter: "blur(8px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.38, stagger: 0.09, ease: "power4.out" }, 5.36);
+    tl.fromTo("#fl-total2", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }, 5.80);
+    tl.to(["#fl-fr2", "#fl-ar2", "#fl-card2", ".fl-chip2", "#fl-total2"], { y: -1400, filter: "blur(14px)", duration: 0.3, stagger: 0.02, ease: "power3.in" }, 7.17);
+    tl.fromTo("#fl-big2", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power2.in", immediateRender: false }, 7.25);
+    tl.to("#fl-ground", { backgroundColor: "#C9D2F2", duration: 0.4, ease: "power2.inOut" }, 7.30);
+    tl.fromTo("#fl-big3", { x: 220 }, { x: -220, duration: 2.5, ease: "none" }, 7.50);
+    tl.fromTo("#fl-big3", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 7.50);
+    tl.fromTo("#fl-card3", { y: 1600, filter: "blur(16px)" }, { y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 7.50);
+    tl.fromTo("#fl-photo3", { scale: 1.18 }, { scale: 1, duration: 1.1, ease: "power3.out" }, 7.50);
+    tl.fromTo("#fl-fr3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 7.58);
+    tl.fromTo("#fl-ar3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 7.66);
+    tl.fromTo(".fl-chip3", { x: 90, opacity: 0, filter: "blur(8px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.38, stagger: 0.09, ease: "power4.out" }, 7.86);
+    tl.fromTo("#fl-total3", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }, 8.30);
+    tl.to(["#fl-fr3", "#fl-ar3", "#fl-card3", ".fl-chip3", "#fl-total3"], { y: -1400, filter: "blur(14px)", duration: 0.3, stagger: 0.02, ease: "power3.in" }, 9.67);
+    tl.fromTo("#fl-big3", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power2.in", immediateRender: false }, 9.75);
+    tl.to("#fl-ground", { backgroundColor: "#F6C9CF", duration: 0.4, ease: "power2.inOut" }, 9.6);
+    window.__timelines["flavours"] = tl;
+  </script>
+</template>

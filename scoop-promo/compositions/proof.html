@@ -1,0 +1,79 @@
+<template>
+  <style>
+    @font-face { font-family: "Clash Display"; src: url("assets/fonts/clash-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Clash Display"; src: url("assets/fonts/clash-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-500.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-arabic.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-latin.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0000-00FF, U+2000-206F; }
+    .hook-fr, .fl-fr, .fl-big, .fl-tv, #sh-fr, #sh-big, #sh-total, #cta-fr, #st-name, #brand-word { word-spacing: 0.16em; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F7F3EC; }
+    #pr-card { position: absolute; left: 120px; top: 300px; width: 760px; height: 470px; border-radius: 40px; background: #FFFFFF; box-shadow: 0 30px 70px rgba(23,20,15,0.12); padding: 40px 48px; }
+    #pr-head { display: flex; justify-content: space-between; align-items: baseline; }
+    #pr-logo { font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 48px; letter-spacing: -0.04em; color: #17140F; }
+    #pr-order { font-family: "Satoshi", sans-serif; font-weight: 500; font-size: 28px; color: rgba(23,20,15,0.55); }
+    #pr-rule { height: 0; border-top: 3px dashed rgba(23,20,15,0.14); margin: 26px 0 24px; }
+    #pr-stars { display: flex; gap: 8px; }
+    #pr-stars svg { width: 42px; height: 42px; }
+    #pr-quote { font-family: "Satoshi", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.22; letter-spacing: -0.015em; color: #17140F; margin-top: 20px; }
+    #pr-who { font-family: "Satoshi", sans-serif; font-weight: 500; font-size: 30px; color: rgba(23,20,15,0.6); margin-top: 18px; }
+    .pr-row { position: absolute; left: 120px; width: 660px; height: 96px; display: flex; align-items: center; gap: 24px; opacity: 0; }
+    .pr-ico { width: 84px; height: 84px; flex: 0 0 84px; border-radius: 42px; display: flex; align-items: center; justify-content: center; }
+    .pr-ico svg { width: 42px; height: 42px; }
+    .pr-txt { display: flex; flex-direction: column; gap: 2px; }
+    .pr-fr { font-family: "Satoshi", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.01em; color: #17140F; white-space: nowrap; }
+    .pr-ar { font-family: "Alexandria", sans-serif; font-weight: 600; font-size: 30px; color: rgba(23,20,15,0.72); }
+    #pr-band { position: absolute; left: 0; top: 1440px; width: 1080px; height: 480px; overflow: hidden; border-radius: 56px 56px 0 0; }
+    #pr-band img { position: absolute; left: -700px; top: -870px; width: 2400px; height: 1350px; }
+  </style>
+  <div id="root" data-composition-id="proof" data-width="1080" data-height="1920">
+    <div id="pr-band" data-layout-ignore><img id="pr-band-img" src="assets/img/counter.png" alt="" /></div>
+    <div id="pr-card">
+      <div id="pr-head"><div id="pr-logo">scoop</div><div id="pr-order">Commande MA-2190</div></div>
+      <div id="pr-rule"></div>
+      <div id="pr-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="#F0B93A"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="#F0B93A"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="#F0B93A"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="#F0B93A"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="#F0B93A"/></svg>
+      </div>
+      <div id="pr-quote">« Livré à Marrakech en trois jours, emballé comme un cadeau. »</div>
+      <div id="pr-who">Salma, Marrakech</div>
+    </div>
+
+    <div id="pr-r1" class="pr-row" style="top:820px">
+      <div class="pr-ico" style="background:#D5E5BE"><svg viewBox="0 0 24 24" fill="none" stroke="#17140F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div>
+      <div class="pr-txt"><div class="pr-fr">Livraison offerte dès 1 500 DH</div><div class="pr-ar" dir="rtl" lang="ar">التوصيل فابور من 1500 درهم</div></div>
+    </div>
+    <div id="pr-r2" class="pr-row" style="top:926px">
+      <div class="pr-ico" style="background:#F6C9CF"><svg viewBox="0 0 24 24" fill="none" stroke="#17140F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></div>
+      <div class="pr-txt"><div class="pr-fr">Paiement à la livraison</div><div class="pr-ar" dir="rtl" lang="ar">الخلاص عند الاستلام</div></div>
+    </div>
+    <div id="pr-r3" class="pr-row" style="top:1032px">
+      <div class="pr-ico" style="background:#F5E7A6"><svg viewBox="0 0 24 24" fill="none" stroke="#17140F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 0 1 14.5-3.5L20 7"/><path d="M20 3v4h-4"/><path d="M20 15a8 8 0 0 1-14.5 3.5L4 17"/><path d="M4 21v-4h4"/></svg></div>
+      <div class="pr-txt"><div class="pr-fr">Échange facile sous 7 jours</div><div class="pr-ar" dir="rtl" lang="ar">التبديل ساهل في 7 أيام</div></div>
+    </div>
+    <div id="pr-r4" class="pr-row" style="top:1138px">
+      <div class="pr-ico" style="background:#C9D2F2"><svg viewBox="0 0 24 24" fill="none" stroke="#17140F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+      <div class="pr-txt"><div class="pr-fr">Made in Morocco</div><div class="pr-ar" dir="rtl" lang="ar">صنع في المغرب</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // The receipt prints in from its top edge.
+    tl.fromTo("#pr-card", { clipPath: "inset(0% 0% 100% 0% round 40px)", y: -40 }, { clipPath: "inset(0% 0% 0% 0% round 40px)", y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+    tl.fromTo("#pr-stars svg", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.32, stagger: 0.06, ease: "back.out(2)" }, 0.45);
+    tl.fromTo("#pr-quote", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.6);
+    tl.fromTo("#pr-who", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.8);
+    // Guarantees stack in under it.
+    tl.fromTo(".pr-row", { opacity: 0, x: -60, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, stagger: 0.16, ease: "power4.out" }, 1.6);
+    tl.fromTo(".pr-ico", { scale: 0.4 }, { scale: 1, duration: 0.45, stagger: 0.16, ease: "back.out(2)" }, 1.6);
+    tl.fromTo("#pr-band", { y: 520 }, { y: 0, duration: 0.7, ease: "expo.out" }, 0.2);
+    tl.fromTo("#pr-band-img", { x: 0 }, { x: -260, duration: 4.4, ease: "none" }, 0.2);
+    // Exit.
+    tl.to(["#pr-card", "#pr-r1", "#pr-r2", "#pr-r3", "#pr-r4", "#pr-band"], { y: -1500, filter: "blur(14px)", duration: 0.32, stagger: 0.02, ease: "power3.in" }, 4.25);
+    window.__timelines["proof"] = tl;
+  </script>
+</template>

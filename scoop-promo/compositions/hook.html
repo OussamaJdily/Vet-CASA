@@ -1,0 +1,60 @@
+<template>
+  <style>
+    @font-face { font-family: "Clash Display"; src: url("assets/fonts/clash-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Clash Display"; src: url("assets/fonts/clash-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-500.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-arabic.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-latin.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0000-00FF, U+2000-206F; }
+    .hook-fr, .fl-fr, .fl-big, .fl-tv, #sh-fr, #sh-big, #sh-total, #cta-fr, #st-name, #brand-word { word-spacing: 0.16em; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F7F3EC; }
+    #hook-cam { position: absolute; inset: 0; }
+    #hook-photo { position: absolute; left: 0; top: 600px; width: 1080px; height: 720px; }
+    #hook-card {
+      position: absolute; left: 110px; top: 300px; width: 860px; height: 270px;
+      border-radius: 44px; background: rgba(247, 243, 236, 0.95);
+      box-shadow: 0 24px 60px rgba(23, 20, 15, 0.12);
+    }
+    .hook-line { position: absolute; inset: 0; opacity: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+    .hook-fr { font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 66px; line-height: 0.98; letter-spacing: -0.02em; color: #17140F; }
+    .hook-ar { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 50px; line-height: 1.2; color: #17140F; }
+    .hook-fr em { font-style: normal; color: #C4566A; }
+    #hook-scoop { position: absolute; left: 480px; top: 900px; width: 120px; height: 120px; border-radius: 50%; background: #D5E5BE; opacity: 0; }
+    #hook-foot { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; font-family: "Satoshi", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.24em; color: rgba(23,20,15,0.55); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-cam">
+      <img id="hook-photo" src="assets/img/shop-hero.png" alt="" />
+    </div>
+    <div id="hook-foot" data-layout-ignore>SCOOP · CASABLANCA</div>
+    <div id="hook-card" data-layout-allow-overlap>
+      <div id="hook-l1" class="hook-line">
+        <div class="hook-fr">Ceci n’est pas<br />une <em>glace.</em></div>
+        <div class="hook-ar" dir="rtl" lang="ar">هادي ماشي گلاص.</div>
+      </div>
+      <div id="hook-l2" class="hook-line" style="opacity:0">
+        <div class="hook-fr">C’est votre<br />prochaine <em>tenue.</em></div>
+        <div class="hook-ar" dir="rtl" lang="ar">هادي هي اللبسة الجاية ديالك.</div>
+      </div>
+    </div>
+    <div id="hook-scoop"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 is the thumbnail: tight on a tub of folded knit with the line already up.
+    tl.set("#hook-cam", { transformOrigin: "211px 966px", scale: 2.8 }, 0);
+    // Pull out: the "gelato" is a freezer of sweaters with scoops.
+    tl.fromTo("#hook-cam", { scale: 2.8 }, { scale: 1, duration: 1.5, ease: "power3.inOut" }, 0.4);
+    tl.fromTo("#hook-foot", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.6);
+    // Line swap on the same card (blur swap).
+    tl.to("#hook-l1 > *", { opacity: 0, filter: "blur(8px)", duration: 0.18, stagger: 0.04, ease: "power2.in" }, 1.95);
+    tl.fromTo("#hook-l2", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.12);
+    tl.fromTo("#hook-l2 > *", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power4.out" }, 2.12);
+    // A pistachio scoop rises out of the freezer and becomes the next world.
+    tl.fromTo("#hook-scoop", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 3.45);
+    tl.to("#hook-scoop", { scale: 22, duration: 0.34, ease: "power3.in" }, 3.66);
+    tl.to("#hook-card", { y: -120, opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in" }, 3.6);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
