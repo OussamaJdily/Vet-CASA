@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>QUEUE — 6 détails UX · CasaCraft</title>
+<link rel="stylesheet" href="assets/fonts4.css">
+<style>
+:root{--ink:#0E0E0E;--con:#D9DBDD;--or:#FF4D1A;--pap:#F2EFE7;
+  --A:'Anton',sans-serif;--M:'JetBrains Mono',monospace;--D:'Doto',monospace;--K:'Noto Kufi Arabic',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;color:var(--ink);font-family:var(--M);transform-origin:0 0;
+  background:#D9DBDD radial-gradient(circle,#B9BCBF 3px,transparent 3.6px) 0 0/48px 48px}
+.abs{position:absolute}
+#world{position:absolute;inset:0}
+#railWrap{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#track{position:absolute;left:0;top:0;height:1920px;will-change:transform}
+#rail{position:absolute;top:318px;height:26px;border-radius:13px;background:linear-gradient(180deg,#f4f5f6 0%,#b9bcc0 45%,#8d9094 60%,#e2e4e6 100%);box-shadow:0 14px 22px rgba(0,0,0,.18)}
+.hang{position:absolute;top:0;width:800px;height:1920px;transform-origin:50% 331px}
+.hang svg.hk{position:absolute;left:0;top:0}
+.card{position:absolute;left:50px;top:440px;width:700px;height:1244px;border-radius:46px;overflow:hidden;border:9px solid var(--ink);background:#fff;box-shadow:0 40px 70px rgba(0,0,0,.28)}
+.card>img{position:absolute;left:0;top:0;width:100%;height:100%}
+.tag{position:absolute;right:58px;top:398px;z-index:3;background:var(--pap);border:4px solid var(--ink);padding:12px 18px 10px;font:800 26px/1 var(--M);letter-spacing:.14em;transform-origin:50% 0}
+.tag b{color:var(--or)}
+/* labels */
+#lab{position:absolute;left:0;right:0;top:1716px;text-align:center;z-index:20}
+#lab .row{display:flex;justify-content:center;align-items:center;gap:22px}
+#lab .n{font:900 86px/1 var(--D);color:var(--or)}
+#lab .fr{display:inline-block;background:var(--ink);color:#fff;font:400 84px/1 var(--A);padding:12px 24px 6px;white-space:nowrap}
+#lab .ar{display:inline-block;margin-top:12px;background:var(--or);color:var(--ink);font:900 50px/1.5 var(--K);padding:0 24px 6px;direction:rtl;white-space:nowrap}
+#hdr{position:absolute;left:44px;right:44px;top:200px;display:flex;justify-content:space-between;align-items:center;z-index:20;font:800 27px/1 var(--M);letter-spacing:.16em}
+#hdr .c{font:900 54px/1 var(--D);color:var(--ink)}
+#hdr .c b{color:var(--or)}
+/* tap */
+#tapSvg{position:absolute;left:0;top:0;z-index:25;overflow:visible}
+/* hook (LED intro) */
+#intro{position:absolute;inset:0;z-index:60;overflow:hidden}
+#shut{position:absolute;left:0;top:0;width:1080px;height:1920px;background:repeating-linear-gradient(180deg,#1b1b1b 0 34px,#262626 34px 40px,#121212 40px 46px)}
+#shut:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,77,26,.2),transparent 62%),linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.5))}
+#shut .handle{position:absolute;left:440px;bottom:40px;width:200px;height:26px;border-radius:13px;background:#3a3a3a;box-shadow:inset 0 3px 0 #555}
+.led{position:absolute;left:60px;width:960px;border-radius:28px;background:#140805;border:12px solid #1f1f1f;box-shadow:0 0 0 3px #333,0 30px 80px rgba(0,0,0,.6);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.led:before{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,77,26,.13) 2.6px,transparent 3.2px) 0 0/15px 15px}
+.led .tx{position:relative;font:900 150px/1.1 var(--D);color:var(--or);text-shadow:0 0 18px rgba(255,77,26,.85),0 0 60px rgba(255,77,26,.45);white-space:nowrap}
+.ledl{position:absolute;left:0;right:0;text-align:center;font:800 34px/1 var(--M);letter-spacing:.32em;color:#fff}
+.ledl b{color:var(--or)}
+.cap{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ln{display:block;overflow:hidden;background:var(--ink);color:#fff;font:400 118px/1 var(--A);padding:14px 28px 6px;white-space:nowrap;transform-origin:0 50%}
+.ln.o{background:var(--or);color:var(--ink)}
+.ln.w{background:#fff;color:var(--ink)}
+.ln>span{display:inline-block}
+.arl{display:block;overflow:hidden;background:var(--or);color:var(--ink);font:900 62px/1.55 var(--K);padding:0 26px 6px;direction:rtl;white-space:nowrap;margin-top:6px}
+/* CTA ticket card */
+.tkc{position:absolute;inset:0;background:var(--pap);display:flex;flex-direction:column;align-items:center;padding-top:60px}
+.logo{position:absolute;left:488px;top:40px;width:104px;z-index:100}
+#prog{position:absolute;left:0;top:0;height:8px;width:1080px;background:var(--or);transform-origin:0 50%;z-index:100}
+#flash{position:absolute;inset:0;background:#fff;z-index:95;opacity:0;pointer-events:none}
+#blur{position:absolute;width:0;height:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur id="mbs" stdDeviation="0 0"/></filter></svg>
+<div id="stage"><div id="world">
+  <div id="hdr"><span id="hdrT">CASACRAFT × QUEUE · 6 DÉTAILS UX</span><span class="c" id="cnt"><b>01</b>/06</span></div>
+  <div id="railWrap"><div id="track"><div id="rail"></div></div></div>
+  <svg id="tapSvg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div id="lab"><div class="row"><span class="n" id="lN">01</span><span class="fr" id="lF"></span></div><span class="ar" id="lA"></span></div>
+  <div id="intro">
+    <div id="shut"><div class="handle"></div>
+      <div class="ledl" id="iL" style="top:520px">NOW SERVING <b>·</b> QUEUE</div>
+      <div class="led" id="iP" style="top:580px;height:440px"><div class="tx" id="iT1">6 DÉTAILS</div><div class="tx" id="iT2">EN 15 SEC</div></div>
+      <div class="cap" id="iC" style="top:1110px"></div>
+    </div>
+  </div>
+</div>
+  <div id="prog"></div>
+  <img class="logo" id="lgD" src="assets/casacraft-logo.png">
+  <img class="logo" id="lgL" src="assets/casacraft-logo-light.png" style="filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))">
+  <div id="flash"></div>
+</div>
+<script>
+const FPS=30, DURATION=17;
+const $=id=>document.getElementById(id);
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t, P=(t,a,b)=>C((t-a)/(b-a));
+const E={o3:x=>1-Math.pow(1-x,3),o4:x=>1-Math.pow(1-x,4),o5:x=>1-Math.pow(1-x,5),i3:x=>x*x*x,
+  io3:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,io4:x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2};
+const pad=(n,l=4)=>String(n).padStart(l,'0');
+const N={q_hero:150,q_grid:150,q_pick:150,q_tags:120,q_menu:55,q_prod:120,q_order:190,q_size:120,q_lb:120};
+const fsrc=(seq,i)=>`cap/queue/${seq}/${pad(C(Math.round(i),0,N[seq]-1))}.jpg`;
+function rnd(i){ const x=Math.sin(i*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+const K=1080/390;
+// cards: [seq,f0,speed,fr,ar,tag]
+const CARDS=[['q_hero',0,1,'LE DROP, VENDREDI 10:00','الدروب كيبدا الجمعة 10:00','DROP LIVE'],
+  ['q_menu',0,1,'UN MENU XXL, LISIBLE','مينيو كبير وواضح','MENU'],
+  ['q_grid',50,1.2,'STOCK LIMITÉ, PRIX EN DH','ستوك محدود، الثمن بالدرهم','LOW STOCK'],
+  ['q_prod',0,1.7,'FICHE PRODUIT ZÉRO DOUTE','صفحة المنتوج واضحة','PRODUIT'],
+  ['q_size',4,1.6,'GUIDE DES TAILLES EN CM','القياسات بالسنتيم','TAILLES'],
+  ['q_order',30,2.3,'COMMANDE CASH, 30 SEC','الخلاص عند الاستلام','CASH'],
+  [null,0,0,'TA MARQUE, LE PROCHAIN DROP','ماركتك هي الدروب الجاي','À TOI']];
+const SP=800, X0=540; // card spacing, first card center
+const ARR=[2.0]; for(let i=1;i<CARDS.length;i++) ARR.push(2.0+i*2.15);
+const PAN=.42;
+const INTRO_UP=1.5, DROP=1.55;
+// build
+const tr=$('track'); $('rail').style.left='-400px'; $('rail').style.width=(SP*CARDS.length+800)+'px';
+function barcode(seed,w,h){ let x=0,s='',i=0; while(x<w){ const bw=1+Math.floor(rnd(seed*31+i)*4)*2, g=2+Math.floor(rnd(seed*17+i)*3)*2; if(x+bw>w) break; s+=`<rect x="${x}" y="0" width="${bw}" height="${h}"/>`; x+=bw+g; i++; } return `<svg width="${w}" height="${h}" fill="#0E0E0E">${s}</svg>`; }
+CARDS.forEach((c,i)=>{ const x=X0+i*SP-400;
+  const hk=`<svg class="hk" width="800" height="520" viewBox="0 0 800 520"><g fill="none" stroke="#7d8186" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400,372 L400,358 C400,342 422,340 422,326 C422,306 400,298 386,306"/>
+    <path d="M400,372 L70,448 L730,448 Z" stroke-width="12"/></g>
+    <g fill="none" stroke="#c9ccd0" stroke-width="4" stroke-linecap="round"><path d="M400,372 L400,358 C400,342 422,340 422,326"/><path d="M402,374 L728,446"/></g></svg>`;
+  const inner=c[0]?`<img id="ci${i}">`:`<div class="tkc"><img src="assets/casacraft-logo.png" style="width:190px;height:auto;margin-top:6px">
+      <div style="font:800 24px/1 var(--M);letter-spacing:.2em;margin-top:26px">TICKET N° 007 · TON TOUR</div>
+      <div style="width:520px;height:6px;background:var(--ink);margin-top:26px"></div>
+      <div style="font:400 120px/1 var(--A);margin-top:44px">COMMENTE</div>
+      <div id="ctS" style="font:400 170px/1 var(--A);color:var(--or);margin-top:6px">« SITE »</div>
+      <div style="margin-top:20px;background:var(--ink);color:#fff;font:900 46px/1.6 var(--K);padding:0 26px 8px;direction:rtl">كتب SITE فالكومونتير</div>
+      <div style="font:800 28px/1.5 var(--M);letter-spacing:.14em;text-align:center;margin-top:40px">TON SITE = LE PROCHAIN DROP<br><span style="color:var(--or)">ON T'ENVOIE TOUT EN DM</span></div>
+      <div style="position:absolute;left:0;right:0;top:1000px;border-top:6px dashed var(--ink)"></div>
+      <div style="position:absolute;left:60px;right:60px;top:1050px;display:flex;justify-content:space-between;align-items:center">${barcode(7,300,90)}<span style="font:900 120px/1 var(--D)">07</span></div></div>`;
+  tr.insertAdjacentHTML('beforeend',`<div class="hang" id="hg${i}" style="left:${x}px">${hk}<div class="card" id="cd${i}">${inner}</div>
+    <div class="tag" id="tg${i}"><b>■</b> ${pad(i+1,2)} · ${c[5]}</div></div>`); });
+function capHTML(lines,ar,emph){ return lines.map((l,j)=>`<span class="ln ${j===emph?'o':''}"><span>${l}</span></span>`).join('')+(ar?`<span class="arl">${ar}</span>`:''); }
+$('iC').innerHTML=capHTML(['CE SITE FAIT','FAIRE LA QUEUE.'],'سيت كيخلي الناس يديرو الصف',1);
+$('tapSvg').innerHTML='<g id="tp" style="display:none" fill="none" stroke="#FF4D1A" stroke-width="8" stroke-linecap="square"><path id="tpp"/><circle id="tpc" r="10" fill="#FF4D1A" stroke="none"/></g>';
+
+function setSrc(img,src){ if(img.getAttribute('src')!==src) img.setAttribute('src',src); }
+function ledFlicker(a){ return a<0?0:(a<.05?.9:a<.08?.2:a<.12?1:a<.14?.4:1); }
+function animCap(el,t,t0){ const lns=[...el.querySelectorAll('.ln')], ar=el.querySelector('.arl');
+  lns.forEach((ln,j)=>{ const a=t-t0-j*.12; const k=E.o4(P(a,0,.16)), k2=E.o5(P(a,.05,.28)); ln.style.transform=`scaleX(${k})`; ln.firstChild.style.transform=`translate3d(0,${(1-k2)*105}%,0)`; ln.style.opacity=a>=0?1:0; });
+  if(ar){ const a=t-t0-lns.length*.12-.06; const k=E.o4(P(a,0,.3)); ar.style.opacity=a>=0?1:0; ar.style.clipPath=`inset(0 0 0 ${(1-k)*100}%)`; } }
+
+function render(t){
+  // which card / pan
+  let pos=0, panV=0, dir=1, last=0;
+  for(let i=1;i<CARDS.length;i++){ const s=ARR[i]-PAN; if(t>=s){ const k=E.io4(P(t,s,ARR[i])); pos=i-1+k; const d=.001; panV=(E.io4(P(t+d,s,ARR[i]))-E.io4(P(t-d,s,ARR[i])))/(2*d); last=i-1+(k>.5?1:0); } }
+  const active=Math.round(pos);
+  // rail drop-in
+  const kd=P(t,DROP,DROP+.45); const dropY=t<DROP+.45?lerp(-1500,0,E.o3(kd)):0;
+  tr.style.transform=`translate3d(${-pos*SP}px,${dropY}px,0)`;
+  // motion blur
+  const bl=Math.min(26,Math.abs(panV)*SP*.012); $('mbs').setAttribute('stdDeviation',`${bl.toFixed(1)} 0`); tr.style.filter=bl>.4?'url(#mb)':'none';
+  // swing per card: impulse at each pan start + drop
+  CARDS.forEach((c,i)=>{ let th=0;
+    const ad=t-(DROP+.45); if(ad>=0) th+=7*Math.sin(ad*7.5)*Math.exp(-ad*2.6)*(i%2?-1:1);
+    for(let j=1;j<CARDS.length;j++){ const s=ARR[j]-PAN; const a=t-s; if(a>=0) th+=-5.5*Math.sin(a*7.2)*Math.exp(-a*2.4)*(i===j?1.15:.8); }
+    const d=Math.abs(i-pos); const sc=lerp(1,.86,C(d));
+    $('hg'+i).style.transform=`rotate(${th}deg) scale(${sc})`;
+    $('cd'+i).style.filter=`brightness(${lerp(1,.82,C(d))})`;
+    const tg=$('tg'+i); tg.style.transform=`rotate(${th*1.8+ (i%2?4:-4)}deg)`;
+    if(c[0]){ const img=$('ci'+i); const start=i===0?DROP:ARR[i]-PAN; let f=c[1];
+      if(t>=start&&i<=active+0) f=c[1]+(t-start)*FPS*c[2]; if(i<active) f=c[1]+(ARR[i+1]-PAN-(i===0?DROP:ARR[i]-PAN))*FPS*c[2];
+      setSrc(img,fsrc(c[0],f)); } });
+  // CTA pulse
+  if(t>=ARR[6]){ const a=t-ARR[6]; const pu=1+Math.pow(Math.max(0,Math.sin(a*Math.PI*1.5)),8)*.06; $('ctS').style.transform=`scale(${pu})`; }
+  // tap on menu card (tap at capture frame 8)
+  const ta=t-(ARR[1]-PAN)-8/30+.05; const tp=$('tp'); const on=ta>=0&&ta<.7&&active===1; tp.style.display=on?'block':'none';
+  if(on){ const cx=X0-360+50+9+(352*K)*(602/1080) + (1*SP - pos*SP) - 0; // card inner left + scaled x
+    const X=X0+(1-pos)*SP-350+9+352*K*682/1080, Y=440+9+32*K*1226/1920;
+    const k=E.o4(P(ta,0,.25)); const h=lerp(90,44,k), L=18; let d=''; for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]) d+=`M${X+a*h},${Y+b*(h-L)}V${Y+b*h}H${X+a*(h-L)}`;
+    $('tpp').setAttribute('d',d); $('tpc').setAttribute('cx',X); $('tpc').setAttribute('cy',Y); tp.style.opacity=1-E.i3(P(ta,.4,.7)); }
+  // labels
+  const li=t<ARR[0]?0:active; const c=CARDS[li]; const la=t-(li===0?ARR[0]:ARR[li]-PAN*.5);
+  $('lN').textContent=li<6?pad(li+1,2):'07'; $('lN').style.opacity=ledFlicker(la);
+  $('lF').textContent=c[3]; $('lA').textContent=c[4];
+  const kf=E.o4(P(la,.04,.2)), kt=E.o5(P(la,.08,.3)); $('lF').style.transform=`scaleX(${kf})`; $('lF').style.transformOrigin='0 50%';
+  $('lF').style.clipPath=`inset(${(1-kt)*100}% 0 0 0)`;
+  const ka=E.o4(P(la,.22,.5)); $('lA').style.clipPath=`inset(0 0 0 ${(1-ka)*100}%)`;
+  // label exit just before next pan
+  const nxt=li+1<CARDS.length?ARR[li+1]-PAN:99; const q=E.i3(P(t,nxt-.16,nxt-.02)); $('lab').style.opacity=t<DROP+.2?0:1-q; $('lab').style.transform=`translate3d(${-q*80}px,0,0)`;
+  // header counter
+  $('cnt').innerHTML=li<6?`<b>${pad(li+1,2)}</b>/06`:'<b>TON</b> TOUR';
+  $('hdr').style.opacity=C(P(t,DROP+.2,DROP+.5));
+  // intro
+  const it=$('intro'); const ia=t; it.style.display=t<INTRO_UP+.5?'block':'none';
+  if(t<INTRO_UP+.5){ const ku=E.io3(P(t,INTRO_UP,INTRO_UP+.45)); $('shut').style.transform=`translate3d(0,${-ku*1950}px,0)`;
+    const L='NOW SERVING · QUEUE'; $('iL').innerHTML=L.slice(0,Math.round(P(t,-.1,.2)*L.length)).replace('·','<b>·</b>');
+    $('iP').style.opacity=t<.02?1:ledFlicker(t-.02+.12);
+    const k1=1, k2=P(t,.1,.35); $('iT1').style.clipPath=`inset(0 ${(1-k1)*100}% 0 0)`; $('iT2').style.clipPath=`inset(0 ${(1-k2)*100}% 0 0)`;
+    animCap($('iC'),t,.3); }
+  // flash on drop
+  let fl=0; const fa=t-(INTRO_UP+.42); if(fa>=0&&fa<.08) fl=.3*(1-fa/.08); $('flash').style.opacity=fl;
+  // chrome
+  $('prog').style.transform=`scaleX(${t/DURATION})`;
+  const dark=t>=INTRO_UP+.25; $('lgD').style.opacity=dark?1:0; $('lgL').style.opacity=dark?0:1;
+  // hide header logo collision? keep
+}
+function imagesReady(){ const imgs=[...document.querySelectorAll('#stage img[src]')];
+  return Promise.all(imgs.map(i=>i.complete?(i.decode?i.decode().catch(()=>{}):null):new Promise(r=>{i.onload=i.onerror=r;}))); }
+function fit(){ document.querySelectorAll('.ln').forEach(el=>{ let fs=118; el.style.fontSize=fs+'px'; while(el.offsetWidth>1000&&fs>50){fs-=3; el.style.fontSize=fs+'px';} }); }
+let fitted=false;
+function fitLab(){ const el=$('lF'); let fs=92; el.style.fontSize=fs+'px'; el.style.transform='none'; while(el.offsetWidth>880&&fs>40){fs-=2; el.style.fontSize=fs+'px';} }
+window.seek=async t=>{ await document.fonts.ready; if(!fitted){ fit(); fitted=true; } render(t); fitLab(); render(t); await imagesReady(); render(t); return true; };
+window.DURATION=DURATION;
+if(!location.search.includes('render')){ const st=$('stage'); const f=()=>{const s=Math.min(innerWidth/1080,innerHeight/1920); st.style.transform=`scale(${s})`;}; f(); addEventListener('resize',f);
+  document.fonts.ready.then(()=>{ fit(); fitted=true; const t0=performance.now(); const loop=()=>{ const t=((performance.now()-t0)/1000)%DURATION; render(t); fitLab(); render(t); requestAnimationFrame(loop); }; loop(); }); }
+</script>
+</body>
+</html>
