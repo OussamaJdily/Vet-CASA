@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BARBOR — Mirror Lights · CasaCraft</title>
+<link rel="stylesheet" href="assets/fonts7.css">
+<style>
+:root{--coal:#121110;--peach:#F2A96A;--cream:#F4EEE6;--B:'Big Shoulders Display',sans-serif;--R:'Archivo',sans-serif;--A:'Reem Kufi',sans-serif;--S:'Instrument Serif',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;color:var(--cream);font-family:var(--R);
+  background:radial-gradient(ellipse 900px 700px at 50% 0%,rgba(242,169,106,.16),transparent 70%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 96px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 192px),#121110}
+.abs{position:absolute}
+#frame{position:absolute;left:54px;top:234px;width:972px;height:1392px;border-radius:62px 62px 30px 30px;
+  background:linear-gradient(135deg,#E9E4DC 0%,#8C877F 18%,#F6F2EC 32%,#6E6A64 52%,#D8D3CB 70%,#7B766F 86%,#EDE8E0 100%);box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px rgba(0,0,0,.5)}
+#mir{position:absolute;left:70px;top:250px;width:940px;height:1360px;border-radius:46px 46px 16px 16px;overflow:hidden;background:#0c0c0c;isolation:isolate}
+#mir img.ft{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#sheen{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.08) 42%,rgba(255,255,255,0) 52%);z-index:20;pointer-events:none}
+#fog{position:absolute;inset:0;z-index:8;display:none}
+#fog img{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;filter:blur(20px) brightness(1.35) saturate(.6)}
+#fogW{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(246,240,232,.62),rgba(226,220,212,.5))}
+.cw{position:absolute;left:0;right:0;text-align:center;font:900 250px/1.2 var(--B);letter-spacing:-.01em;text-transform:uppercase;color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;white-space:nowrap}
+.cwg{position:absolute;left:0;right:0;text-align:center;font:900 250px/1.2 var(--B);letter-spacing:-.01em;text-transform:uppercase;color:rgba(255,255,255,.55);filter:blur(6px);white-space:nowrap}
+#chN{position:absolute;left:0;right:0;font:800 26px/1 var(--R);letter-spacing:.4em;color:#3A2A1E;text-align:center}
+.bulb{position:absolute;width:40px;height:40px;border-radius:50%;margin:-20px 0 0 -20px;z-index:6;
+  background:radial-gradient(circle at 42% 38%,#FFFDF5 0%,#FFE9C4 35%,#F7B977 70%,#B8743A 100%)}
+.bulb i{position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,150,.55),rgba(255,180,110,0) 70%)}
+.bulb.off{background:radial-gradient(circle at 42% 38%,#6b625a,#3b3530 70%,#221e1b)}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;top:1652px;height:250px;z-index:30}
+.cl{position:relative;display:block;text-align:center;white-space:nowrap}
+.cl span.t{display:inline-block;position:relative;font:900 86px/.98 var(--B);text-transform:uppercase;letter-spacing:.005em;color:var(--cream)}
+.cl em{font-style:normal;color:var(--peach)}
+.cl .bl{position:absolute;top:-4px;bottom:-4px;width:12px;background:var(--peach);border-radius:3px;box-shadow:0 0 18px rgba(242,169,106,.7)}
+.ca{display:block;text-align:center;margin-top:10px;font:700 50px/1.4 var(--A);color:var(--peach);direction:rtl;white-space:nowrap}
+.tag{position:absolute;z-index:25;display:flex;align-items:center;gap:12px;padding:20px 30px 19px;border-radius:16px;background:var(--peach);color:#17120E;font:800 38px/1 var(--R);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;box-shadow:0 16px 34px rgba(0,0,0,.45);transform-origin:50% 100%}
+.tag:before{content:'';width:12px;height:12px;border-radius:50%;background:#17120E;box-shadow:0 0 0 4px rgba(23,18,14,.18)}
+#tg{position:absolute;left:0;top:0;z-index:24;overflow:visible;pointer-events:none}
+#meta{position:absolute;left:60px;right:60px;top:150px;display:flex;justify-content:space-between;font:700 20px/1 var(--R);letter-spacing:.26em;color:rgba(244,238,230,.6);z-index:40}
+.logo{position:absolute;left:494px;top:40px;width:92px;z-index:60;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
+#prog{position:absolute;left:70px;top:1624px;height:4px;width:940px;background:var(--peach);transform-origin:0 50%;z-index:12;opacity:.9}
+#cta{position:absolute;inset:0;z-index:15;display:none;text-align:center}
+#flash{position:absolute;inset:0;background:#FFF3E2;z-index:90;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="meta"><span>BARBOR — MAÂRIF</span><span>CASABLANCA</span></div>
+  <div id="frame"></div>
+  <div id="mir">
+    <img class="ft" id="fN">
+    <img class="ft" id="oA"><img class="ft" id="oB">
+    <svg class="abs" id="slash" width="940" height="1360" style="left:0;top:0;z-index:12;overflow:visible"><line id="sl" stroke="#FFF7EA" stroke-width="5" stroke-linecap="round"/><line id="sl2" stroke="#F2A96A" stroke-width="22" stroke-linecap="round" opacity=".35" style="filter:blur(6px)"/></svg>
+    <div id="fog"><img id="fogI"><div id="fogW"></div>
+      <div id="chN" style="top:430px"></div>
+      <div class="cwg" id="cwg" style="top:462px"></div>
+      <div class="cw" id="cw" style="top:462px"></div>
+      <svg class="abs" id="drips" width="940" height="1360" style="left:0;top:0;overflow:visible"></svg>
+    </div>
+    <div id="cta">
+      <div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 35%,#2A2019,#0B0A09 70%)"></div>
+      <img id="cL" src="assets/casacraft-logo-light.png" class="abs" style="left:345px;top:170px;width:250px">
+      <div class="abs" id="c0" style="left:0;right:0;top:390px;font:700 22px/1 var(--R);letter-spacing:.4em;color:rgba(244,238,230,.6)">CASACRAFT · STUDIO WEB</div>
+      <div class="abs" id="c1" style="left:0;right:0;top:450px;font:900 150px/.92 var(--B);text-transform:uppercase;color:var(--cream)">Ton barber<br><span style="color:var(--peach)">mérite ça.</span></div>
+      <div class="abs" id="c2" style="left:0;right:0;top:760px;font:700 60px/1.4 var(--A);color:var(--peach);direction:rtl">الحلاق ديالك يستاهل هادشي</div>
+      <div class="abs" id="c3" style="left:0;right:0;top:900px"><span id="c3b" style="display:inline-flex;align-items:center;gap:20px;padding:34px 54px;border-radius:999px;background:var(--peach);color:#17120E;font:800 60px/1 var(--R);box-shadow:0 0 0 6px rgba(242,169,106,.18),0 20px 50px rgba(242,169,106,.3)"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>COMMENTE « SITE »</span></div>
+      <div class="abs" id="c4" style="left:0;right:0;top:1090px;font:800 34px/1 var(--R);letter-spacing:.08em;color:var(--cream)">ON T'ENVOIE TOUT EN DM</div>
+      <div class="abs" id="c5" style="left:0;right:0;top:1150px;font:700 48px/1.4 var(--A);color:rgba(244,238,230,.8);direction:rtl">كتب «SITE» ونصيفطو ليك كلشي</div>
+    </div>
+    <div id="sheen"></div>
+  </div>
+  <div id="bulbs"></div>
+  <div id="prog"></div>
+  <svg id="tg" width="1080" height="1920"></svg>
+  <div id="tags"></div>
+  <div id="cap"></div>
+  <img class="logo" src="assets/casacraft-logo-light.png">
+  <div id="flash"></div>
+</div>
+<script>
+const FPS=30, DURATION=43;
+const $=id=>document.getElementById(id);
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t, P=(t,a,b)=>C((t-a)/(b-a));
+const E={o2:x=>1-(1-x)*(1-x),o3:x=>1-Math.pow(1-x,3),o4:x=>1-Math.pow(1-x,4),i2:x=>x*x,i3:x=>x*x*x,io2:x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,io3:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+  ob:x=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}};
+const pad=(n,l=4)=>String(n).padStart(l,'0');
+const N={b_hero:150,b_nav:70,b_about:180,b_serv:150,b_team:150,b_price:150,b_gallery:150,b_book:200,b_faq:110,b_blog:120,b_cta:150,b_svc:150,b_why:150};
+const fsrc=(seq,i)=>`cap/barbor/${seq}/${pad(C(Math.round(i),0,N[seq]-1))}.jpg`;
+function rnd(i){ const x=Math.sin(i*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+const K=1080/390, ss=t=>t*t*t*(t*(6*t-15)+10);
+const SCR={b_about:[[0,179,600,2900]],b_serv:[[0,149,2960,4560]],b_team:[[0,149,4650,7150]],b_price:[[0,149,7300,8850]],
+  b_book:[[0,20,11000,11560],[20,130,11560,11560],[130,150,11560,11900],[150,199,11900,11900]],b_faq:[[0,10,12800,12900],[10,109,12900,12900]]};
+const yAt=(seq,f)=>{ const sc=SCR[seq]; if(!sc) return 0; f=C(f,0,N[seq]-1); for(const [a,b,y0,y1] of sc) if(f>=a&&f<=b) return y0+(y1-y0)*ss(b>a?(f-a)/(b-a):1); return sc[sc.length-1][3]; };
+const MX=70,MY=250,MW=940,MH=1360;
+
+// ---------- timeline
+// footage segments [t0,t1,seq,f0,speed]
+const FOOT=[[0,1.1,'b_hero',0,1],[1.1,1.75,'b_team',22,0],[1.75,2.4,'b_gallery',92,0],[2.4,3.2,'b_price',60,0],[3.2,6.6,'b_about',0,1.2],
+  [6.6,10.6,'b_serv',0,.95],[10.6,12.0,'b_svc',30,1.6],[12.0,17.0,'b_team',0,1],[17.0,22.0,'b_price',0,1],[22.0,26.2,'b_gallery',0,1],
+  [26.2,32.9,'b_book',0,1],[32.9,34.9,'b_faq',20,1],[34.9,36.6,'b_blog',0,1.3],[36.6,39.6,'b_cta',0,1],[39.6,43,'b_cta',90,0]];
+const CUTS=[1.1,1.75,2.4,3.2,10.6,32.9,34.9,36.6,39.6]; // razor slashes
+const CH=[[6.6,'01','Services'],[12.0,'02','Équipe'],[17.0,'03','Prix'],[22.0,'04','Galerie'],[26.2,'05','Réserver']];
+const CHD=1.55;
+// camera keys [t,s,cx,cy,dur]
+const CAM=[[-1,1.18,540,870,.01],[0,1.18,540,870,.01],[.01,1.08,540,930,1.1],[1.1,1.1,560,640,.01],[1.11,1.2,560,640,.64],[1.75,1.04,540,1050,.01],[1.76,1.12,540,1050,.64],[2.4,1.1,380,1150,.01],[2.41,1.2,380,1160,.79],
+  [3.2,1,540,900,.01],[6.6,1,540,960,.01],[8.2,1.06,560,900,.6],[10.6,1,540,960,.01],[12.0,1,540,900,.01],[13.8,1.05,520,880,.6],[17.0,1,540,960,.01],
+  [22.0,1,540,980,.01],[26.2,1,540,960,.01],[27.6,1.06,540,900,.6],[30.4,1.06,540,1200,.6],[32.9,1,540,1000,.01],[34.9,1,540,960,.01],[36.6,1,540,960,.01]];
+// captions [t0,t1,[lines],ar]
+const CAP=[[-.7,1.62,['Ton fauteuil','est <em>vide ?</em>'],'الكرسي ديالك خاوي؟'],
+  [1.7,3.15,['Voilà le site','qui le <em>remplit.</em>'],'هادا هو السيت لي كيعمرو'],
+  [3.45,6.5,['Un site aussi','<em>net qu\'un fade.</em>'],'سيت نقي بحال الديكراديه'],
+  [8.0,10.5,['Chaque service,','<em>son prix.</em>'],'كل خدمة بالثمن ديالها'],
+  [10.7,11.95,['Et sa propre','<em>page détaillée.</em>'],'وكل خدمة عندها صفحة'],
+  [13.45,16.9,['Choisis ton barber','<em>avant d\'arriver.</em>'],'ختار الحلاق ديالك قبل ما تجي'],
+  [18.45,21.9,['Des formules claires.','<em>Zéro surprise.</em>'],'أثمنة واضحة بلا مفاجآت'],
+  [23.6,26.1,['Le travail parle','<em>avant toi.</em>'],'الخدمة ديالك كتهضر عليك'],
+  [27.65,30.2,['Réservé en','<em>20 secondes.</em>'],'حجز ف عشرين ثانية'],
+  [30.3,32.8,['Même à 2h','<em>du matin.</em>'],'حتى ف الليل الكرسي كيتحجز'],
+  [33.0,34.8,['La FAQ répond','<em>à ta place.</em>'],'الأسئلة كيتجاوبو بوحدهم'],
+  [35.0,36.5,['Le blog ramène','<em>les clients.</em>'],'البلوك كيجيب ليك الكليان'],
+  [36.8,39.5,['Ton barbershop','<em>mérite ce niveau.</em>'],'صالون الحلاقة ديالك يستاهل هاد المستوى'],
+  [40.6,43.5,['CasaCraft','<em>studio web.</em>'],'كنصاوبو سيتات كتبيع']];
+// tags [t0,t1,seq,fRef,x,y,label,dx,dy]  (x,y in cam coords at fRef)
+const TAGS=[[8.25,10.4,null,0,100,1380,'Dès 80 DH',0,0],[8.6,10.4,null,0,100,1488,'Skin fade · 100 DH',0,0],
+  [10.75,11.95,null,0,100,1488,'1 page / service',0,0],
+  [13.5,16.9,null,0,100,1380,'6 barbers',0,0],[14.1,16.9,null,0,100,1488,'Profil + spécialité',0,0],
+  [18.55,21.9,null,0,100,1380,'Royal · 250 DH',0,0],[19.2,21.9,null,0,100,1488,'1 clic → RDV',0,0],
+  [28.9,30.7,'b_book',110,550,1350,'Service + prix',0,-150],[29.6,31.2,'b_book',110,550,1617,'Ton barber',0,-150],[32.2,32.9,'b_book',199,471,1609,'Sans appel',120,-150]];
+const TAPS=[[26.2+24/30,'b_book',24,540,535],[26.2+50/30,'b_book',50,540,806],[26.2+80/30,'b_book',80,540,1348],[26.2+98/30,'b_book',98,540,1616],[26.2+154/30,'b_book',154,540,1316],
+  [32.9+10/30,'b_faq',30,540,895],[32.9+50/30,'b_faq',70,540,1676]];
+
+// ---------- build
+const NS='http://www.w3.org/2000/svg';
+// bulbs
+const BUL=[]; for(let i=0;i<9;i++) BUL.push([110+i*107.5,204]); for(let i=0;i<11;i++){ BUL.push([1046,300+i*126]); } for(let i=10;i>=0;i--) BUL.push([34,300+i*126]);
+BUL.forEach(([x,y],i)=>$('bulbs').insertAdjacentHTML('beforeend',`<div class="bulb" id="bu${i}" style="left:${x}px;top:${y}px"><i></i></div>`));
+// captions
+function capHTML(c,i){ return `<div id="cp${i}" style="display:none">${c[2].map((l,j)=>`<span class="cl"><span class="t" id="ct${i}_${j}">${l}<span class="bl" id="cb${i}_${j}"></span></span></span>`).join('')}<span class="ca" id="ca${i}">${c[3]}</span></div>`; }
+CAP.forEach((c,i)=>$('cap').insertAdjacentHTML('beforeend',capHTML(c,i)));
+// tags
+TAGS.forEach((g,i)=>{ $('tags').insertAdjacentHTML('beforeend',`<div class="tag" id="tag${i}" style="display:none">${g[6]}</div>`);
+  $('tg').insertAdjacentHTML('beforeend',`<g id="tgl${i}" style="display:none"><line id="tln${i}" stroke="#F2A96A" stroke-width="3"/><circle id="tr${i}" r="30" fill="none" stroke="#F2A96A" stroke-width="4"/><circle id="td${i}" r="11" fill="#F2A96A"/></g>`); });
+TAPS.forEach((tp,i)=>$('tg').insertAdjacentHTML('beforeend',`<g id="tp${i}" style="display:none"><circle id="tpa${i}" fill="none" stroke="#FFF3E2" stroke-width="5"/><circle id="tpb${i}" fill="rgba(242,169,106,.55)"/></g>`));
+// drips
+(function(){ let h=''; for(let i=0;i<6;i++) h+=`<line id="dr${i}" stroke="rgba(255,255,255,.55)" stroke-width="${4+rnd(i)*4}" stroke-linecap="round"/>`; $('drips').innerHTML=h; })();
+
+// ---------- helpers
+function setSrc(img,src){ if(img.getAttribute('src')!==src) img.setAttribute('src',src); }
+function segAt(t){ for(const f of FOOT) if(t>=f[0]&&t<f[1]) return f; return FOOT[FOOT.length-1]; }
+function frameOf(seg,t){ return seg[3]+(seg[4]?(t-seg[0])*FPS*seg[4]:0); }
+function camAt(t){ let prev=[1,540,960]; let out=prev;
+  for(const [t0,sc,x,y,d] of CAM){ if(t<t0) break; const k=E.io3(P(t,t0,t0+d)); out=[lerp(prev[0],sc,k),lerp(prev[1],x,k),lerp(prev[2],y,k)]; prev=out; }
+  return out; }
+function camT(t){ const [s,cx,cy]=camAt(t); const S=MW/1080*s; let tx=MW/2-cx*S, ty=MH/2-cy*S; tx=C(tx,MW-1080*S,0); ty=C(ty,MH-1920*S,0); return [S,tx,ty]; }
+function applyCam(img,S,tx,ty,extra=''){ img.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${S})${extra}`; }
+// cam coords -> stage coords
+const toStage=(x,y,S,tx,ty)=>[MX+tx+x*S, MY+ty+y*S];
+function track(seq,fRef,y,f){ return seq?y-(yAt(seq,f)-yAt(seq,fRef))*K:y; }
+
+// ---------- render
+function render(t){
+  const fr=Math.floor(t*FPS);
+  const seg=segAt(t); const f=frameOf(seg,t);
+  const [S,tx,ty]=camT(t);
+  // razor slash
+  let cut=null; for(const c of CUTS){ if(t>=c-.2&&t<c+.45){ cut=c; break; } }
+  const fN=$('fN'); setSrc(fN,fsrc(seg[2],f)); let nz=1;
+  const oA=$('oA'), oB=$('oB'), sl=$('sl'), sl2=$('sl2');
+  oA.style.display=oB.style.display='none'; sl.style.display=sl2.style.display='none';
+  if(cut!==null){ const a=t-cut; const L0=[-40,MH*.68], L1=[MW+40,MH*.30];
+    if(a<0){ const k=E.io2(P(a,-.2,0)); sl.style.display=sl2.style.display='block';
+      [sl,sl2].forEach(l=>{ l.setAttribute('x1',L0[0]); l.setAttribute('y1',L0[1]); l.setAttribute('x2',lerp(L0[0],L1[0],k)); l.setAttribute('y2',lerp(L0[1],L1[1],k)); }); }
+    else { const prev=FOOT.find(q=>q[1]===cut); const k=E.io3(P(a,0,.42));
+      if(prev){ const [So,txo,tyo]=camT(cut-.001); [oA,oB].forEach(o=>{ o.style.display='block'; setSrc(o,fsrc(prev[2],frameOf(prev,cut-.001))); });
+        oA.style.clipPath=`polygon(${-tx}px ${-ty}px,0 0,0 0)`; // placeholder replaced below
+        const pa=`polygon(0 0,${MW}px 0,${MW}px ${MH*.30}px,0 ${MH*.68}px)`, pb=`polygon(0 ${MH*.68}px,${MW}px ${MH*.30}px,${MW}px ${MH}px,0 ${MH}px)`;
+        // clip paths are in element (pre-transform) space, so wrap via counter transform: apply clip on mirror-space using CSS on img is tricky -> use inverse mapping
+        const inv=(x,y)=>`${((x-txo)/So).toFixed(1)}px ${((y-tyo)/So).toFixed(1)}px`;
+        oA.style.clipPath=`polygon(${inv(0,0)},${inv(MW,0)},${inv(MW,MH*.30)},${inv(0,MH*.68)})`;
+        oB.style.clipPath=`polygon(${inv(0,MH*.68)},${inv(MW,MH*.30)},${inv(MW,MH)},${inv(0,MH)})`;
+        const d=k*980; applyCam(oA,So,txo-d*.38,tyo-d); applyCam(oB,So,txo+d*.38,tyo+d);
+        oA.style.zIndex=oB.style.zIndex=5; }
+      nz=lerp(1.1,1,E.o3(P(a,0,.5)));
+      if(a<.12){ sl.style.display='block'; sl.setAttribute('x1',L0[0]); sl.setAttribute('y1',L0[1]); sl.setAttribute('x2',L1[0]); sl.setAttribute('y2',L1[1]); sl.style.opacity=1-a/.12; } } }
+  sl.style.opacity=sl.style.opacity||1;
+  const cxm=MW/2, cym=MH/2; applyCam(fN,S*nz,cxm-(cxm-tx)*nz,cym-(cym-ty)*nz);
+  // fog chapters
+  const fog=$('fog'); let ch=null; for(const c of CH){ if(t>=c[0]&&t<c[0]+CHD){ ch=c; break; } }
+  fog.style.display=ch?'block':'none';
+  if(ch){ const a=t-ch[0]; const kin=E.o3(P(a,0,.35)), kout=E.i2(P(a,CHD-.4,CHD)); fog.style.opacity=kin*(1-kout);
+    const fi=$('fogI'); setSrc(fi,fsrc(seg[2],f)); applyCam(fi,S,tx,ty);
+    $('chN').textContent=`CHAPITRE ${ch[1]} / 05`; $('chN').style.opacity=E.o2(P(a,.25,.5));
+    const cw=$('cw'), cg=$('cwg'); if(cw.textContent!==ch[2]){ cw.textContent=ch[2]; cg.textContent=ch[2]; cw.style.fontSize=cg.style.fontSize=''; const r=document.createRange(); r.selectNodeContents(cw); const w=r.getBoundingClientRect().width; if(w>860){ const fs=250*860/w; cw.style.fontSize=cg.style.fontSize=fs+'px'; } }
+    cw.style.backgroundImage=`url(${fsrc(seg[2],f)})`; cw.style.backgroundSize=`${1080*S}px ${1920*S}px`; cw.style.backgroundPosition=`${tx}px ${ty-462}px`;
+    const kw=E.io2(P(a,.3,.85)); const clip=`inset(-30% ${(1-kw)*100}% -30% 0)`; cw.style.clipPath=clip; cg.style.clipPath=clip;
+    // drips
+    for(let i=0;i<6;i++){ const d=$('dr'+i); const x=140+rnd(i*3.3)*660, y0=500+200+rnd(i)*20; const kd=E.o2(P(a,.6+i*.08,1.3+i*.06)); d.setAttribute('x1',x); d.setAttribute('x2',x); d.setAttribute('y1',y0); d.setAttribute('y2',y0+kd*(60+rnd(i*7)*140)); d.style.opacity=P(a,.6,.7); } }
+  // bulbs
+  const flick=t<.5; let flash=0; for(const c of CUTS){ const d=t-c; if(d>=0&&d<.15) flash=1-d/.15; }
+  const ctaOn=t>=39.6;
+  BUL.forEach((b,i)=>{ const el=$('bu'+i); let on=1;
+    if(flick){ on=rnd(i*13+Math.floor(t*20))>(.5-t)?1:.25; }
+    if(ctaOn){ const ph=((i-(t-39.6)*14)%6+6)%6; on=ph<2?1:.35; }
+    el.style.opacity=lerp(.35,1,on); el.firstChild.style.opacity=on*(.75+flash*.25+.05*Math.sin(t*9+i)); });
+  // captions (clipper reveal)
+  CAP.forEach((c,i)=>{ const el=$('cp'+i); const on=t>=c[0]&&t<c[1]; el.style.display=on?'block':'none'; if(!on) return;
+    c[2].forEach((_,j)=>{ const tt=$(`ct${i}_${j}`), bl=$(`cb${i}_${j}`); const a=t-c[0]-j*.16; const k=E.io2(P(a,0,.45)); const ko=E.i2(P(t,c[1]-.25,c[1]));
+      tt.style.clipPath=`inset(-20% ${(1-k)*100}% -20% ${ko*100}%)`; bl.style.left=`calc(${k*100}% - 6px)`; bl.style.opacity=k>0&&k<1?1:0; });
+    const ar=$('ca'+i); const ka=E.io2(P(t-c[0]-c[2].length*.16,0,.45)); const ko=E.i2(P(t,c[1]-.25,c[1])); ar.style.clipPath=`inset(-20% 0 -20% ${(1-ka)*100}%)`; ar.style.opacity=1-ko; });
+  // tags
+  TAGS.forEach((g,i)=>{ const el=$('tag'+i), gl=$('tgl'+i); const on=t>=g[0]&&t<g[1]&&!ch; el.style.display=gl.style.display=on?'block':'none'; if(!on) return;
+    const a=t-g[0]; const [X,Y]=g[2]?toStage(g[4],track(g[2],g[3],g[5],f),S,tx,ty):[MX+MW/2+g[4]-540,MY+g[5]];
+    const ki=E.ob(P(a,0,.4)), ko=E.i2(P(t,g[1]-.2,g[1])); const bx=X+g[7], by=Y+g[8];
+    const w=el.offsetWidth, h=el.offsetHeight; let L=C(bx-w/2,90,990-w), T=by-h/2;
+    if(!g[2]){ L=g[4]; T=g[5]-h/2; const ks=E.o4(P(a,0,.45)); el.style.left=L+'px'; el.style.top=T+'px'; el.style.transformOrigin='0 50%';
+      el.style.transform=`translate3d(${(1-ks)*-60 - ko*40}px,0,0) rotate(${-2.5*(1-ks)}deg)`; el.style.opacity=ks*(1-ko); }
+    else { el.style.left=L+'px'; el.style.top=T+'px'; el.style.transform=`scale(${C(ki,0,1.2)*(1-ko)})`; }
+    const hasT=!!g[2]; gl.style.opacity=hasT?1-ko:0;
+    if(hasT){ const kl=E.o3(P(a,.05,.35)); $('tln'+i).setAttribute('x1',X); $('tln'+i).setAttribute('y1',Y); $('tln'+i).setAttribute('x2',lerp(X,L+w/2,kl)); $('tln'+i).setAttribute('y2',lerp(Y,T+h/2,kl));
+      $('td'+i).setAttribute('cx',X); $('td'+i).setAttribute('cy',Y); const pr=(a*1.2)%1; $('tr'+i).setAttribute('cx',X); $('tr'+i).setAttribute('cy',Y); $('tr'+i).setAttribute('r',14+pr*36); $('tr'+i).style.opacity=1-pr; } });
+  // taps
+  TAPS.forEach(([tt,seq,fr0,x,y],i)=>{ const g=$('tp'+i); const a=t-tt+.04; const on=a>=0&&a<.7; g.style.display=on?'block':'none'; if(!on) return;
+    const [X,Y]=toStage(x,track(seq,fr0,y,f),S,tx,ty); const k=E.o3(P(a,0,.6)); $('tpa'+i).setAttribute('cx',X); $('tpa'+i).setAttribute('cy',Y); $('tpa'+i).setAttribute('r',16+k*70); $('tpa'+i).style.opacity=1-k;
+    $('tpb'+i).setAttribute('cx',X); $('tpb'+i).setAttribute('cy',Y); $('tpb'+i).setAttribute('r',24*(1-E.i3(P(a,.1,.45)))); });
+  // CTA inside mirror
+  const cta=$('cta'); cta.style.display=t>=39.6?'block':'none';
+  if(t>=39.6){ const a=t-39.6; const fu=(id,a0,a1,dy=30)=>{ const k=E.o3(P(a,a0,a1)); $(id).style.opacity=k; $(id).style.transform=`translate3d(0,${(1-k)*dy}px,0)`; };
+    cta.style.opacity=E.o2(P(a,0,.25)); fu('cL',.15,.55); fu('c0',.3,.65); fu('c1',.4,.8,50); fu('c2',.65,1.0); const kb=E.ob(P(a,.9,1.3)); $('c3').style.opacity=C(kb*1.4);
+    const pu=a>1.6?1+Math.pow(Math.max(0,Math.sin((a-1.6)*Math.PI*1.4)),8)*.05:1; $('c3b').style.transform=`scale(${C(kb,0,1.2)*pu})`; fu('c4',1.15,1.5); fu('c5',1.3,1.65); }
+  $('flash').style.opacity=flash*.18;
+  $('prog').style.transform=`scaleX(${t/DURATION})`;
+}
+function imagesReady(){ const imgs=[...document.querySelectorAll('#stage img[src]')];
+  return Promise.all(imgs.map(i=>i.complete?(i.decode?i.decode().catch(()=>{}):null):new Promise(r=>{i.onload=i.onerror=r;}))); }
+let fl=false; async function loadF(){ if(fl) return; await Promise.all(['900 100px "Big Shoulders Display"','800 30px Archivo','700 30px Archivo','700 50px "Reem Kufi"'].map(f=>document.fonts.load(f,'Aé ا'))); fl=true; }
+window.seek=async t=>{ await loadF(); await document.fonts.ready; render(t); await imagesReady(); render(t); return true; };
+window.DURATION=DURATION;
+if(!location.search.includes('render')){ const st=$('stage'); const fit=()=>{const s=Math.min(innerWidth/1080,innerHeight/1920); st.style.transform=`scale(${s})`;}; fit(); addEventListener('resize',fit);
+  loadF().then(()=>{ const t0=performance.now(); const loop=()=>{ render(((performance.now()-t0)/1000)%DURATION); requestAnimationFrame(loop); }; loop(); }); }
+</script>
+</body>
+</html>

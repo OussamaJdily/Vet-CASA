@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BARBOR — Barber Pole 17s · CasaCraft</title>
+<link rel="stylesheet" href="assets/fonts7.css">
+<style>
+:root{--coal:#121110;--peach:#F2A96A;--cream:#F4EEE6;--B:'Big Shoulders Display',sans-serif;--R:'Archivo',sans-serif;--A:'Reem Kufi',sans-serif;--S:'Instrument Serif',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;color:var(--cream);font-family:var(--R);
+  background:radial-gradient(ellipse 1100px 900px at 60% 40%,rgba(242,169,106,.10),transparent 70%),
+  repeating-linear-gradient(135deg,rgba(242,169,106,.03) 0 26px,transparent 26px 92px),#121110}
+.abs{position:absolute}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55));pointer-events:none;z-index:2}
+/* pole */
+#pole{position:absolute;left:52px;top:236px;width:116px;height:1400px;z-index:5}
+#tube{position:absolute;left:8px;top:40px;width:100px;height:1320px;border-radius:50px;overflow:hidden;background:#1B1816;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),inset 14px 0 30px rgba(0,0,0,.7),inset -10px 0 24px rgba(0,0,0,.6)}
+#stripes{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(150deg,#F2A96A 0 34px,#F4EEE6 34px 68px,#2A211B 68px 102px);background-size:100% 204px}
+#fillTop{position:absolute;left:0;right:0;height:4px;background:#FFF6EA;box-shadow:0 0 18px 6px rgba(255,214,170,.65)}
+#glass{position:absolute;inset:0;border-radius:50px;background:linear-gradient(90deg,rgba(0,0,0,.45) 0%,rgba(255,255,255,.0) 18%,rgba(255,255,255,.42) 30%,rgba(255,255,255,.06) 42%,rgba(0,0,0,0) 70%,rgba(0,0,0,.5) 100%)}
+.cap{position:absolute;left:0;width:116px;height:46px;border-radius:14px;background:linear-gradient(90deg,#6E6A64,#F2EEE8 30%,#9C978F 55%,#E4DFD7 75%,#5E5A55);box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.knob{position:absolute;left:30px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FFFFFF,#D9D4CC 35%,#7E7973 75%,#4E4A46)}
+#poleGlow{position:absolute;left:-60px;top:0;width:236px;height:1400px;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(242,169,106,.28),transparent 70%);opacity:0;z-index:-1}
+.tk{position:absolute;left:-4px;width:8px;height:2px;background:rgba(244,238,230,.35)}
+/* card */
+#scene{position:absolute;left:210px;top:200px;width:820px;height:1458px;perspective:2400px;z-index:6}
+#card{position:absolute;inset:0;border-radius:40px;overflow:hidden;background:#0c0c0c;transform-style:preserve-3d;box-shadow:0 50px 100px rgba(0,0,0,.65),0 0 0 2px rgba(255,255,255,.08);will-change:transform}
+#card img.ft{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.0),rgba(10,9,8,.0));pointer-events:none}
+#spinShade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
+#hook{position:absolute;left:0;right:0;top:0;bottom:0;z-index:8;display:flex;flex-direction:column;justify-content:center;padding:0 56px}
+.hl{display:block;font:800 106px/1 var(--R);text-transform:uppercase;letter-spacing:-.03em;color:var(--cream);white-space:nowrap}
+.hl i,.ft2 i{font:italic 400 1.16em/0.8 var(--S);text-transform:none;letter-spacing:-.01em;color:var(--peach)}
+.hw{display:inline-block;transform-origin:50% 70%}
+#cta{position:absolute;inset:0;z-index:8;display:none;text-align:center;background:radial-gradient(ellipse at 50% 30%,#2E2219,#0D0B0A 72%)}
+#gl{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.12) 50%,rgba(255,255,255,0) 60%);z-index:10;pointer-events:none}
+#tp{position:absolute;left:0;top:0;z-index:9;overflow:visible;pointer-events:none}
+/* bottom text */
+#txt{position:absolute;left:52px;right:50px;top:1686px;height:220px;z-index:7}
+.fb{position:absolute;left:0;right:0;top:0;height:220px;display:none}
+.num{position:absolute;left:0;top:4px;width:150px;text-align:center;font:900 150px/1 var(--B);color:transparent;-webkit-text-stroke:3px var(--peach);overflow:hidden;height:150px}
+.num span{display:block}
+.ft2{position:absolute;left:190px;right:0;top:6px;font:800 70px/1 var(--R);text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
+.ar{position:absolute;left:190px;right:0;top:98px;font:700 50px/1.45 var(--A);color:var(--peach);direction:rtl;text-align:left;white-space:nowrap}
+.arc{position:absolute;left:0;right:0;top:20px;font:700 66px/1.45 var(--A);color:var(--peach);direction:rtl;text-align:center;white-space:nowrap}
+#meta{position:absolute;left:60px;right:60px;top:138px;display:flex;justify-content:space-between;align-items:center;font:700 22px/1 var(--R);letter-spacing:.24em;color:rgba(244,238,230,.62);z-index:8}
+#cnt{font:900 34px/1 var(--B);letter-spacing:.06em;color:var(--cream)}
+#cnt b{color:var(--peach)}
+.logo{position:absolute;left:490px;top:36px;width:100px;z-index:20;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
+#flash{position:absolute;inset:0;background:#FFF1DE;z-index:30;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="meta"><span>BARBOR — CASABLANCA</span><span id="cnt"></span></div>
+  <div id="pole">
+    <div id="poleGlow"></div>
+    <div class="knob" style="top:-34px"></div>
+    <div class="cap" style="top:0"></div>
+    <div id="tube"><div id="stripes"><div id="fillTop"></div></div><div id="glass"></div></div>
+    <div class="cap" style="top:1354px"></div>
+    <div class="knob" style="top:1386px;transform:scaleY(.7)"></div>
+  </div>
+  <div id="scene"><div id="card">
+    <img class="ft" id="ft">
+    <div id="shade"></div>
+    <div id="hook"></div>
+    <div id="cta">
+      <img id="cL" src="assets/casacraft-logo-light.png" class="abs" style="left:300px;top:150px;width:220px">
+      <div class="abs" id="c0" style="left:0;right:0;top:350px;font:700 22px/1 var(--R);letter-spacing:.4em;color:rgba(244,238,230,.6)">CASACRAFT · STUDIO WEB</div>
+      <div class="abs" id="c1" style="left:0;right:0;top:420px;font:800 118px/1 var(--R);text-transform:uppercase;letter-spacing:-.03em;color:var(--cream)">Ton barber<br>mérite <i style="font:italic 400 1.2em/0.8 var(--S);text-transform:none;color:var(--peach)">ça.</i></div>
+      <div class="abs" id="c2" style="left:0;right:0;top:700px;font:700 58px/1.4 var(--A);color:var(--peach);direction:rtl">الحلاق ديالك يستاهل هادشي</div>
+      <div class="abs" id="c3" style="left:0;right:0;top:850px"><span id="c3b" style="display:inline-flex;align-items:center;gap:18px;padding:32px 50px;border-radius:999px;background:var(--peach);color:#17120E;font:800 56px/1 var(--R);box-shadow:0 0 0 6px rgba(242,169,106,.18),0 20px 50px rgba(242,169,106,.3)"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>COMMENTE « SITE »</span></div>
+      <div class="abs" id="c4" style="left:0;right:0;top:1030px;font:800 32px/1 var(--R);letter-spacing:.08em;color:var(--cream)">ON T'ENVOIE TOUT EN DM</div>
+      <div class="abs" id="c5" style="left:0;right:0;top:1086px;font:700 46px/1.4 var(--A);color:rgba(244,238,230,.8);direction:rtl">كتب «SITE» ونصيفطو ليك كلشي</div>
+    </div>
+    <svg id="tp" width="820" height="1458"></svg>
+    <div id="spinShade"></div>
+    <div id="gl"></div>
+  </div></div>
+  <div id="txt"></div>
+  <div id="vig"></div>
+  <img class="logo" src="assets/casacraft-logo-light.png">
+  <div id="flash"></div>
+</div>
+<script>
+const FPS=30, DURATION=17;
+const $=id=>document.getElementById(id);
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t, P=(t,a,b)=>C((t-a)/(b-a));
+const E={o2:x=>1-(1-x)*(1-x),o3:x=>1-Math.pow(1-x,3),o4:x=>1-Math.pow(1-x,4),i2:x=>x*x,i3:x=>x*x*x,io2:x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,io3:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+  ob:x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}};
+const pad=(n,l=4)=>String(n).padStart(l,'0');
+const N={b_hero:150,b_serv:150,b_team:150,b_price:150,b_gallery:150,b_book:200,b_faq:110,b_cta:150};
+const fsrc=(seq,i)=>`cap/barbor/${seq}/${pad(C(Math.round(i),0,N[seq]-1))}.jpg`;
+const CW=820, CHh=1458, BS=CW/1080;
+
+// [t0,t1,seq,f0,speed, s0,s1, cx,cy]
+const FOOT=[[0,2,'b_hero',0,1, 1.14,1.06, 540,900],
+  [2,4,'b_hero',30,1, 1.0,1.08, 540,1000],
+  [4,6,'b_serv',10,1.25, 1.0,1.05, 540,960],
+  [6,8,'b_team',8,1.2, 1.0,1.05, 540,960],
+  [8,10,'b_price',30,1.25, 1.0,1.05, 540,960],
+  [10,12,'b_book',20,1.5, 1.0,1.0, 540,960],
+  [12,14,'b_faq',16,1.05, 1.0,1.05, 540,960],
+  [14,17,'b_cta',0,0, 1,1, 540,960]];
+const TR=[2,4,6,8,10,12,14];
+// features: [t0,t1,num,title,ar]
+const FE=[[2,4,'01','Une vitrine <i>qui claque.</i>','أول نظرة كتقنع الكليان'],
+  [4,6,'02','Chaque prix <i>affiché.</i>','كل خدمة بالثمن ديالها'],
+  [6,8,'03','Choisis <i>ton barber.</i>','ختار الحلاق ديالك'],
+  [8,10,'04','80 → 250 <i>DH.</i>','عروض لكل ميزانية'],
+  [10,12,'05','RDV en <i>20 sec.</i>','حجز ف عشرين ثانية'],
+  [12,14,'06','La FAQ <i>répond.</i>','كيجاوب ليل ونهار']];
+const HOOK=[[-.4,1.15,['Arrête de','perdre des','<i>clients.</i>'],'حبس ما تضيع الكليان'],[1.15,2.0,['Ton site','peut les','<i>ramener.</i>'],'السيت كيرجعهم ليك']];
+const TAPS=[[10+4/45,'b_book',540,535],[10+30/45,'b_book',540,806],[10+60/45,'b_book',540,1348]];
+
+// build
+HOOK.forEach((h,i)=>$('hook').insertAdjacentHTML('beforeend',`<div id="hk${i}" style="display:none">${h[2].map((l,j)=>`<span class="hl"><span class="hw" id="hw${i}_${j}">${l}</span></span>`).join('')}</div>`));
+HOOK.forEach((h,i)=>$('txt').insertAdjacentHTML('beforeend',`<div class="fb" id="hb${i}"><div class="arc" id="hba${i}">${h[3]}</div></div>`));
+FE.forEach((f,i)=>$('txt').insertAdjacentHTML('beforeend',`<div class="fb" id="fb${i}"><div class="num"><span id="fn${i}">${f[2]}</span></div><div class="ft2" id="ft${i}">${f[3]}</div><div class="ar" id="fa${i}">${f[4]}</div></div>`));
+$('txt').insertAdjacentHTML('beforeend',`<div class="fb" id="fbC"><div class="ft2" id="ftC" style="left:0;text-align:center;font-size:46px">Sites qui <i>remplissent</i> les fauteuils.</div><div class="ar" id="faC" style="left:0;text-align:center;direction:rtl">كنصاوبو سيتات كتعمر الكراسي</div></div>`);
+TAPS.forEach((tp,i)=>$('tp').insertAdjacentHTML('beforeend',`<g id="tpg${i}" style="display:none"><circle id="tpa${i}" fill="none" stroke="#FFF3E2" stroke-width="5"/><circle id="tpb${i}" fill="rgba(242,169,106,.6)"/></g>`));
+(function(){ let h=''; for(let i=0;i<=7;i++) h+=`<div class="tk" style="top:${40+1320*(1-i/7)}px"></div>`; $('pole').insertAdjacentHTML('beforeend',h); })();
+
+function setSrc(img,src){ if(img.getAttribute('src')!==src) img.setAttribute('src',src); }
+function segAt(t){ for(const f of FOOT) if(t>=f[0]&&t<f[1]) return f; return FOOT[FOOT.length-1]; }
+function camT(seg,t){ const k=E.io2(P(t,seg[0],seg[1])); const s=lerp(seg[5],seg[6],k); const S=BS*s; let tx=CW/2-seg[7]*S, ty=CHh/2-seg[8]*S; tx=C(tx,CW-1080*S,0); ty=C(ty,CHh-1920*S,0); return [S,tx,ty]; }
+// spin speed integral for pole
+function poleOffset(t){ // base 70px/s plus bursts at transitions
+  let o=t*70; for(const c of TR){ const a=C(t-(c-.3),0,.8); // burst area: smooth bump integrated
+    o+= 520*(a - Math.sin(a/.8*2*Math.PI)*.8/(2*Math.PI)); }
+  return o; }
+function fillAt(t){ let k=0; for(let i=0;i<TR.length;i++){ k+=E.io3(P(t,TR[i]-.25,TR[i]+.35)); } return lerp(.06,1,k/7); }
+
+function render(t){
+  const seg=segAt(t); const f=seg[3]+(t-seg[0])*FPS*seg[4];
+  const img=$('ft'); setSrc(img,fsrc(seg[2],f)); const [S,tx,ty]=camT(seg,t);
+  img.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${S})`;
+  // chair spin flip
+  let ang=0, sh=0, lift=0; for(const c of TR){ if(t>=c-.2&&t<c){ const k=E.i2(P(t,c-.2,c)); ang=90*k; sh=k*.6; lift=k; } else if(t>=c&&t<c+.3){ const k=E.o3(P(t,c,c+.3)); ang=-90*(1-k); sh=(1-k)*.6; lift=1-k; } }
+  $('card').style.transform=`translateZ(${-lift*160}px) rotateY(${ang}deg)`; $('spinShade').style.opacity=sh;
+  // hook
+  const hookOn=t<2.0; $('hook').style.display=hookOn?'flex':'none';
+  img.style.filter=hookOn?'blur(14px) brightness(.75)':'none';
+  $('shade').style.background=hookOn?'linear-gradient(180deg,rgba(10,9,8,.8),rgba(10,9,8,.92))':'linear-gradient(180deg,rgba(10,9,8,0) 70%,rgba(10,9,8,.25))';
+  HOOK.forEach((h,i)=>{ const on=t>=h[0]&&t<h[1]; $('hk'+i).style.display=on?'block':'none'; $('hb'+i).style.display=on?'block':'none'; if(!on) return;
+    h[2].forEach((_,j)=>{ const w=$(`hw${i}_${j}`); const a=t-h[0]-(i?0.0:.4)-j*.09; const k=C(a/.28); const kk=i===0&&t<.02?1:k;
+      w.style.opacity=C(kk*1.6); w.style.transform=`translate3d(0,${(1-E.o3(kk))*40}px,0) scale(${lerp(1.25,1,E.o4(kk))})`; });
+    const ka=i===0?1:E.o3(P(t,h[0],h[0]+.35)); $('hba'+i).style.clipPath=`inset(-20% 0 -20% ${(1-ka)*100}%)`; });
+  // feature text
+  FE.forEach((fe,i)=>{ const el=$('fb'+i); const on=t>=fe[0]-.05&&t<fe[1]-.02; el.style.display=on?'block':'none'; if(!on) return;
+    const a=t-fe[0]; const kn=E.o4(P(a,0,.4)); $('fn'+i).style.transform=`translate3d(0,${(1-kn)*150}px,0)`;
+    const kt=E.io2(P(a,.08,.45)); const ko=E.i2(P(t,fe[1]-.22,fe[1]-.02)); $('ft'+i).style.clipPath=`inset(-20% ${(1-kt)*100}% -20% 0)`; $('ft'+i).style.opacity=1-ko;
+    const ka=E.io2(P(a,.25,.6)); $('fa'+i).style.clipPath=`inset(-20% 0 -20% ${(1-ka)*100}%)`; $('fa'+i).style.opacity=1-ko;
+    $('fn'+i).style.opacity=1-ko; el.style.transform=`translate3d(0,${-ko*30}px,0)`; });
+  const ctaOn=t>=14; $('fbC').style.display=ctaOn?'block':'none';
+  if(ctaOn){ const a=t-14; const k=E.io2(P(a,.9,1.3)); $('ftC').style.clipPath=`inset(-20% ${(1-k)*100}% -20% 0)`; const k2=E.io2(P(a,1.1,1.5)); $('faC').style.clipPath=`inset(-20% 0 -20% ${(1-k2)*100}%)`; }
+  // counter
+  const idx=FE.findIndex(fe=>t>=fe[0]&&t<fe[1]);
+  $('cnt').innerHTML= idx>=0?`<b>${FE[idx][2]}</b> / 06`:(t<2?'6 RAISONS':'<b>CASACRAFT</b>');
+  // pole
+  const fl=fillAt(t); const H=1320; $('stripes').style.height=(fl*H)+'px'; $('stripes').style.backgroundPosition=`0 ${-poleOffset(t)}px`;
+  $('fillTop').style.top='0px';
+  let burst=0; for(const c of TR){ burst=Math.max(burst,1-Math.abs(t-c)/.45); } burst=C(burst);
+  $('poleGlow').style.opacity=C(.25+burst*.6+(ctaOn?.5+.2*Math.sin((t-14)*6):0),0,1);
+  // taps
+  TAPS.forEach(([tt,seq,x,y],i)=>{ const g=$('tpg'+i); const a=t-tt+.04; const on=a>=0&&a<.6; g.style.display=on?'block':'none'; if(!on) return;
+    const X=tx+x*S, Y=ty+y*S; const k=E.o3(P(a,0,.55)); $('tpa'+i).setAttribute('cx',X); $('tpa'+i).setAttribute('cy',Y); $('tpa'+i).setAttribute('r',14+k*64); $('tpa'+i).style.opacity=1-k;
+    $('tpb'+i).setAttribute('cx',X); $('tpb'+i).setAttribute('cy',Y); $('tpb'+i).setAttribute('r',22*(1-E.i3(P(a,.1,.4)))); });
+  // CTA face
+  $('cta').style.display=ctaOn?'block':'none';
+  if(ctaOn){ const a=t-14; const fu=(id,a0,a1,dy=34)=>{ const k=E.o3(P(a,a0,a1)); $(id).style.opacity=k; $(id).style.transform=`translate3d(0,${(1-k)*dy}px,0)`; };
+    fu('cL',.15,.5); fu('c0',.25,.6); fu('c1',.32,.72,50); fu('c2',.55,.9); const kb=E.ob(P(a,.75,1.15)); $('c3').style.opacity=C(kb*1.4);
+    const pu=a>1.4?1+Math.pow(Math.max(0,Math.sin((a-1.4)*Math.PI*1.5)),8)*.05:1; $('c3b').style.transform=`scale(${C(kb,0,1.2)*pu})`; fu('c4',1.0,1.35); fu('c5',1.15,1.5); }
+  // glint sweep on each new face
+  let gl=-1; for(const c of [0,...TR]){ if(t>=c+.15&&t<c+.85) gl=(t-c-.15)/.7; } $('gl').style.transform=`translate3d(${lerp(-900,900,gl<0?1:E.io2(gl))}px,0,0)`; $('gl').style.opacity=gl<0?0:1;
+  let fla=0; for(const c of TR){ const d=t-c; if(d>=0&&d<.12) fla=1-d/.12; } $('flash').style.opacity=fla*.12;
+}
+function imagesReady(){ const imgs=[...document.querySelectorAll('#stage img[src]')];
+  return Promise.all(imgs.map(i=>i.complete?(i.decode?i.decode().catch(()=>{}):null):new Promise(r=>{i.onload=i.onerror=r;}))); }
+let fl=false; async function loadF(){ if(fl) return; await Promise.all(['900 100px "Big Shoulders Display"','800 30px Archivo','700 30px Archivo','italic 400 50px "Instrument Serif"','700 50px "Reem Kufi"'].map(f=>document.fonts.load(f,'Aé ا'))); fl=true; }
+window.seek=async t=>{ await loadF(); await document.fonts.ready; render(t); await imagesReady(); render(t); return true; };
+window.DURATION=DURATION;
+if(!location.search.includes('render')){ const st=$('stage'); const fit=()=>{const s=Math.min(innerWidth/1080,innerHeight/1920); st.style.transform=`scale(${s})`;}; fit(); addEventListener('resize',fit);
+  loadF().then(()=>{ const t0=performance.now(); const loop=()=>{ render(((performance.now()-t0)/1000)%DURATION); requestAnimationFrame(loop); }; loop(); }); }
+</script>
+</body>
+</html>
