@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Casacraft — Case study Scoop (9:16)</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root{ --bg:#070708; --ice:#AEEDFA; --white:#F5F5F2; --dim:rgba(245,245,242,.62);
+         --disp:'Cabinet Grotesk','Satoshi',sans-serif; --body:'Satoshi',sans-serif; --ar:'Alexandria',sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+  #stage{position:absolute;inset:0;overflow:hidden;background:var(--bg);color:var(--white);font-family:var(--body)}
+  .scene{position:absolute;inset:0;overflow:hidden;opacity:0}
+  .abs{position:absolute}
+  .center{left:0;right:0;text-align:center}
+  .disp{font-family:var(--disp);font-weight:800;letter-spacing:-.035em;line-height:.9}
+  .ar{font-family:var(--ar);font-weight:700;direction:rtl;line-height:1.3}
+  .mask{display:block;overflow:hidden;padding-bottom:.06em}
+  .w{display:inline-block;will-change:transform}
+  .ice{color:var(--ice)}
+  /* studio light */
+  .glow{position:absolute;border-radius:50%;pointer-events:none}
+  .floor{position:absolute;left:90px;width:900px;height:140px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,0));}
+  /* titles in device scenes */
+  .head{position:absolute;left:70px;right:70px;top:292px;text-align:center;z-index:20}
+  .head::before{content:'';position:absolute;left:-90px;right:-90px;top:-150px;bottom:-70px;z-index:-1;background:linear-gradient(180deg,rgba(7,7,8,.96) 0%,rgba(7,7,8,.88) 62%,rgba(7,7,8,0) 100%)}
+  .head .lab{font-family:var(--body);font-weight:700;font-size:26px;letter-spacing:.26em;color:var(--ice);text-transform:uppercase}
+  .head .fr{font-family:var(--disp);font-weight:800;font-size:66px;letter-spacing:-.03em;line-height:1;margin-top:16px;white-space:nowrap}
+  .head .ar{font-size:44px;color:var(--dim);margin-top:10px;font-weight:600}
+  /* ---------- phone ---------- */
+  .dev{position:absolute;z-index:2;will-change:transform}
+  .phone{width:421px;height:880px;border-radius:70px;padding:14px;
+    background:linear-gradient(140deg,#5d5e63 0%,#1b1b1e 18%,#0c0c0e 50%,#27272b 82%,#6a6b70 100%);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.16),inset 0 0 0 5px #050506,0 50px 90px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.8)}
+  .phone .btn{position:absolute;width:5px;border-radius:3px;background:linear-gradient(90deg,#2a2a2e,#77787d,#2a2a2e)}
+  .phone .scr{position:relative;width:393px;height:852px;border-radius:56px;overflow:hidden;background:#F4F0E8}
+  .phone .stat{position:absolute;left:0;top:0;width:393px;height:54px;background:#F4F0E8;color:#111;font:600 17px var(--body)}
+  .phone .stat .tm{position:absolute;left:48px;top:18px}
+  .phone .stat svg{position:absolute;right:30px;top:20px}
+  .phone .pg{position:absolute;left:0;top:54px;width:393px;height:716px;overflow:hidden;background:#F4F0E8}
+  .phone .pg img{width:393px;height:716px;display:block}
+  .phone .bar{position:absolute;left:0;top:770px;width:393px;height:82px;background:#F4F0E8;border-top:1px solid rgba(0,0,0,.06)}
+  .phone .url{position:absolute;left:22px;right:22px;top:10px;height:40px;border-radius:13px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);
+    font:500 15px var(--body);color:#222;display:flex;align-items:center;justify-content:center;gap:6px}
+  .phone .home{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111}
+  .phone .island{position:absolute;left:50%;top:25px;width:122px;height:36px;margin-left:-61px;border-radius:20px;background:#000;z-index:3}
+  .glass{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 46%);z-index:4}
+  .touch{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(17,17,17,.55),0 4px 14px rgba(0,0,0,.3);opacity:0;z-index:5}
+  /* ---------- laptop ---------- */
+  .laptop{width:1560px;height:966px}
+  .laptop .lid{position:absolute;left:32px;top:0;width:1496px;height:936px;border-radius:30px 30px 10px 10px;padding:28px 28px 42px;background:#0b0b0c;
+    box-shadow:inset 0 0 0 3px #4a4b50,inset 0 0 0 4px #111,0 0 0 2px #8e9095,0 40px 80px rgba(0,0,0,.55)}
+  .laptop .cam{position:absolute;left:50%;top:11px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#1d2a33;box-shadow:inset 0 0 2px #4b6b80}
+  .laptop .ls{position:relative;width:1440px;height:866px;overflow:hidden;background:#fff;border-radius:4px}
+  .laptop .chrome{position:absolute;left:0;top:0;width:1440px;height:56px;background:#ECEBE8;border-bottom:1px solid #d8d6d2}
+  .laptop .chrome i{position:absolute;top:20px;width:14px;height:14px;border-radius:50%}
+  .laptop .chrome .addr{position:absolute;left:470px;top:12px;width:500px;height:32px;border-radius:9px;background:#fff;font:500 15px var(--body);color:#333;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .laptop .chrome .nav{position:absolute;left:112px;top:17px;font:600 20px var(--body);color:#9a9893;letter-spacing:10px}
+  .laptop .lp{position:absolute;left:0;top:56px;width:1440px;height:810px;overflow:hidden}
+  .laptop .lp img{width:1440px;height:810px;display:block}
+  .laptop .base{position:absolute;left:0;top:930px;width:1560px;height:32px;clip-path:polygon(0 0,100% 0,98.4% 100%,1.6% 100%);
+    background:linear-gradient(180deg,#e6e7ea 0%,#c4c6ca 35%,#8f9196 100%);border-radius:0 0 18px 18px}
+  .laptop .notch{position:absolute;left:50%;top:930px;width:250px;height:11px;margin-left:-125px;border-radius:0 0 12px 12px;background:linear-gradient(180deg,#9fa1a6,#c9cbcf)}
+  .cursor{position:absolute;left:0;top:0;width:36px;height:52px;z-index:6;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+  .click{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:5px solid rgba(23,20,15,.75);opacity:0;z-index:5}
+  /* ---------- misc ---------- */
+  #wm{position:absolute;left:58px;top:150px;width:150px;z-index:60}
+  #grain{position:absolute;inset:0;z-index:70;mix-blend-mode:overlay;opacity:.10;background-size:512px 512px;pointer-events:none}
+  #vig{position:absolute;inset:0;z-index:65;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+  .kin{position:absolute;left:60px;right:60px;top:760px;text-align:center}
+  .kin .disp{font-size:150px}
+  .kin .ar{font-size:64px;margin-top:24px;color:var(--dim)}
+  .chipx{display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border-radius:999px;background:rgba(245,245,242,.08);border:1.5px solid rgba(245,245,242,.18);font:600 30px var(--body);color:var(--white);backdrop-filter:blur(8px)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- A · HOOK 0–3 -->
+  <section class="scene" id="sA">
+    <div class="glow" style="left:90px;top:520px;width:900px;height:900px;background:radial-gradient(closest-side,rgba(174,237,250,.22),rgba(174,237,250,0))"></div>
+    <div class="floor" style="top:1500px"></div>
+    <div id="phA" class="dev" style="left:329px;top:600px" data-clip="m_shuffle" data-start="0" data-src0="0" data-rate="1" data-end="3.2"></div>
+    <div class="abs center" style="top:300px;z-index:20">
+      <div class="disp" style="font-size:112px"><span class="mask"><span class="w" id="a1">Ton Instagram</span></span><span class="mask"><span class="w ice" id="a2">ne suffit plus.</span></span></div>
+      <div class="ar" id="a3" style="font-size:56px;margin-top:18px;color:var(--dim)">الإنستغرام وحدو ما بقاش كافي.</div>
+    </div>
+  </section>
+
+  <!-- B · PROBLEM 3–5 -->
+  <section class="scene" id="sB">
+    <div class="kin" id="b1"><div class="disp">DMs<br>sans fin.</div><div class="ar">ميساجات بلا نهاية.</div></div>
+    <div class="kin" id="b2" style="opacity:0"><div class="disp ice">« Prix ? »</div><div class="ar">«شحال؟» «شحال؟» «شحال؟»</div></div>
+    <div class="kin" id="b3" style="opacity:0"><div class="disp">Ventes<br>perdues.</div><div class="ar">بيعات كتضيع.</div></div>
+    <div class="kin" id="b4" style="opacity:0"><div class="disp">Clients<br>partis.</div><div class="ar">كليان مشاو.</div></div>
+  </section>
+
+  <!-- C · ANSWER 5–7 -->
+  <section class="scene" id="sC">
+    <div class="glow" style="left:140px;top:300px;width:800px;height:800px;background:radial-gradient(closest-side,rgba(174,237,250,.18),rgba(174,237,250,0))"></div>
+    <div class="abs" id="cLogo" style="left:310px;top:380px;width:460px;height:341px">
+      <img id="cBase" src="assets/brand/layer-base.png" style="position:absolute;left:0;top:0;width:460px">
+      <img id="cPlate" src="assets/brand/layer-plate-white.png" style="position:absolute;left:0;top:0;width:460px">
+    </div>
+    <div class="abs center" style="top:830px">
+      <div class="disp" style="font-size:96px"><span class="mask"><span class="w" id="c1">On construit des</span></span><span class="mask"><span class="w" id="c2">boutiques</span></span><span class="mask"><span class="w ice" id="c3">qui vendent.</span></span></div>
+      <div class="ar" id="c4" style="font-size:54px;margin-top:22px;color:var(--dim)">كنبنيو متاجر أونلاين كتبيع.</div>
+    </div>
+    <img id="cWipe" src="assets/brand/layer-plate-white.png" style="position:absolute;left:340px;top:820px;width:400px;opacity:0;z-index:30">
+  </section>
+
+  <!-- D · CASE TITLE 7–9 -->
+  <section class="scene" id="sD" style="background:var(--white);color:#0b0b0c">
+    <div class="abs center" style="top:330px">
+      <div id="d0" style="font:700 28px var(--body);letter-spacing:.32em;color:#6b6b66">CASE STUDY</div>
+      <div class="disp" style="font-size:300px;margin-top:20px;letter-spacing:-.05em"><span class="mask"><span class="w" id="d1">Scoop</span></span></div>
+      <div id="d2" style="font:600 40px var(--body);margin-top:10px">Boutique de mode · Casablanca</div>
+      <div class="ar" id="d3" style="font-size:40px;margin-top:6px;color:#5d5d58">متجر ديال الموضة · كازا</div>
+    </div>
+    <div class="floor" style="top:1540px;opacity:.25"></div>
+    <div id="lpD" class="dev" style="left:-240px;top:830px" data-clip="d_hero" data-start="7" data-src0="0" data-rate="1" data-end="9.2"></div>
+  </section>
+
+  <!-- E · LAPTOP HERO 9–15 -->
+  <section class="scene" id="sE">
+    <div class="glow" style="left:-100px;top:420px;width:1280px;height:1100px;background:radial-gradient(closest-side,rgba(174,237,250,.16),rgba(174,237,250,0))"></div>
+    <div class="floor" style="top:1300px"></div>
+    <div class="head" id="hE1"><div class="lab">01 — Look Shuffle</div><div class="fr">Un look complet. Un clic.</div><div class="ar">لوك كامل فكليكة وحدة.</div></div>
+    <div class="head" id="hE2" style="opacity:0"><div class="lab">02 — Add the look</div><div class="fr">Tout le look au panier.</div><div class="ar">اللوك كامل فالسلة.</div></div>
+    <div id="lpE" class="dev" style="left:-240px;top:520px" data-clip="d_hero" data-start="9" data-src0="1.4" data-rate="1.2" data-end="15.2"></div>
+  </section>
+
+  <!-- F · LAPTOP SCROLL 15–19 -->
+  <section class="scene" id="sF">
+    <div class="glow" style="left:-100px;top:420px;width:1280px;height:1100px;background:radial-gradient(closest-side,rgba(174,237,250,.14),rgba(174,237,250,0))"></div>
+    <div class="head" id="hF"><div class="lab">03 — Scroll storytelling</div><div class="fr">Une navigation qui donne envie.</div><div class="ar">تصفح كيحمّس الكليان.</div></div>
+    <div id="lpF" class="dev" style="left:-240px;top:520px" data-clip="d_scroll" data-start="15" data-src0="0.4" data-rate="1.35" data-end="19.2"></div>
+  </section>
+
+  <!-- G · PHONE COUNTER 19–23 -->
+  <section class="scene" id="sG">
+    <div class="glow" style="left:90px;top:520px;width:900px;height:1000px;background:radial-gradient(closest-side,rgba(243,226,154,.16),rgba(243,226,154,0))"></div>
+    <div class="floor" style="top:1430px"></div>
+    <div class="head" id="hG"><div class="lab">04 — Mobile-first</div><div class="fr">Pensée pour le téléphone.</div><div class="ar">مصممة للتيليفون قبل كلشي.</div></div>
+    <div id="phG" class="dev" style="left:329px;top:520px" data-clip="m_counter" data-start="19" data-src0="0.2" data-rate="1" data-end="23.2"></div>
+  </section>
+
+  <!-- H · PHONE CHECKOUT 23–27.5 -->
+  <section class="scene" id="sH">
+    <div class="glow" style="left:90px;top:520px;width:900px;height:1000px;background:radial-gradient(closest-side,rgba(215,228,190,.16),rgba(215,228,190,0))"></div>
+    <div class="floor" style="top:1430px"></div>
+    <div class="head" id="hH"><div class="lab">05 — Checkout</div><div class="fr">Paiement à la livraison.</div><div class="ar">الخلاص عند الاستلام.</div></div>
+    <div id="phH" class="dev" style="left:329px;top:520px" data-clip="m_product" data-start="23" data-src0="0.3" data-rate="1.05" data-end="27.7"></div>
+  </section>
+
+  <!-- I · DUO 27.5–31 -->
+  <section class="scene" id="sI">
+    <div class="glow" style="left:-100px;top:420px;width:1280px;height:1100px;background:radial-gradient(closest-side,rgba(199,207,244,.16),rgba(199,207,244,0))"></div>
+    <div class="floor" style="top:1380px"></div>
+    <div class="head" id="hI"><div class="lab">06 — Responsive</div><div class="fr">Même boutique. Partout.</div><div class="ar">نفس المتجر فكل بلاصة.</div></div>
+    <div id="lpI" class="dev" style="left:-240px;top:470px" data-clip="d_looks" data-start="27.5" data-src0="0.3" data-rate="1.15" data-end="31.2"></div>
+    <div id="phI" class="dev" style="left:560px;top:790px" data-clip="m_looks" data-start="27.5" data-src0="0.3" data-rate="1.15" data-end="31.2"></div>
+  </section>
+
+  <!-- J · PROOF 31–34 -->
+  <section class="scene" id="sJ">
+    <div class="glow" style="left:90px;top:520px;width:900px;height:1000px;background:radial-gradient(closest-side,rgba(247,205,174,.15),rgba(247,205,174,0))"></div>
+    <div class="floor" style="top:1430px"></div>
+    <div class="head" id="hJ"><div class="lab">07 — Confiance</div><div class="fr">Avis réels. Garanties claires.</div><div class="ar">آراء حقيقية. ضمانات واضحة.</div></div>
+    <div id="phJ" class="dev" style="left:329px;top:520px" data-clip="m_reviews" data-start="31" data-src0="0.4" data-rate="1.25" data-end="34.2"></div>
+  </section>
+
+  <!-- K · PAYOFF 34–36.5 -->
+  <section class="scene" id="sK">
+    <div class="glow" style="left:90px;top:460px;width:900px;height:900px;background:radial-gradient(closest-side,rgba(174,237,250,.14),rgba(174,237,250,0))"></div>
+    <div class="abs center" style="top:700px">
+      <div class="disp" style="font-size:136px"><span class="mask"><span class="w" id="k1">Ta marque</span></span><span class="mask"><span class="w" id="k2">mérite</span></span><span class="mask"><span class="w ice" id="k3">ce niveau.</span></span></div>
+      <div class="ar" id="k4" style="font-size:58px;margin-top:26px;color:var(--dim)">البراند ديالك يستاهل هاد المستوى.</div>
+    </div>
+  </section>
+
+  <!-- L · END 36.5–42 -->
+  <section class="scene" id="sL">
+    <div class="glow" style="left:40px;top:280px;width:1000px;height:1000px;background:radial-gradient(closest-side,rgba(174,237,250,.22),rgba(174,237,250,0))"></div>
+    <div class="abs" id="lLogo" style="left:200px;top:360px;width:680px;height:504px">
+      <img id="lBase" src="assets/brand/layer-base.png" style="position:absolute;left:0;top:0;width:680px">
+      <img id="lPlate" src="assets/brand/layer-plate-white.png" style="position:absolute;left:0;top:0;width:680px">
+    </div>
+    <div class="abs center" style="top:950px">
+      <div id="l1" style="font:600 40px var(--body);color:var(--white)">Boutiques e-commerce sur mesure</div>
+      <div class="ar" id="l2" style="font-size:40px;color:var(--dim);margin-top:4px;font-weight:600">متاجر إلكترونية على المقاس</div>
+      <div id="cta" style="display:inline-block;margin-top:56px;padding:32px 60px;border-radius:999px;background:var(--ice);color:#0b0b0c;position:relative">
+        <div style="font:800 52px var(--disp);letter-spacing:-.02em">Écris « BOUTIQUE » en DM</div>
+        <div class="ar" style="font-size:40px;font-weight:700;margin-top:2px">صيفط لينا «BOUTIQUE» فالخاص</div>
+      </div>
+    </div>
+    <div class="click" id="ctaRing" style="left:540px;top:1180px;width:160px;height:160px;margin:-80px 0 0 -80px;border-color:var(--ice)"></div>
+  </section>
+
+  <img id="wm" src="assets/brand/casacraft-logo-light.png" alt="">
+  <img id="wm2" src="assets/brand/casacraft-logo.png" alt="" style="position:absolute;left:58px;top:150px;width:150px;z-index:60;opacity:0">
+  <div id="vig"></div>
+  <div id="grain"></div>
+</div>
+
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+/* ---------- device builders (real footage inside realistic hardware) ---------- */
+const LOCK = '<svg width="12" height="14" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="8" rx="2" fill="#555"/><path d="M3 6V4.5a3 3 0 016 0V6" stroke="#555" stroke-width="1.6" fill="none"/></svg>';
+const STATUS = '<svg width="78" height="14" viewBox="0 0 78 14"><g fill="#111"><rect x="0" y="9" width="3.5" height="5" rx="1"/><rect x="5.5" y="6.5" width="3.5" height="7.5" rx="1"/><rect x="11" y="4" width="3.5" height="10" rx="1"/><rect x="16.5" y="1" width="3.5" height="13" rx="1"/></g><path d="M29 5.2a10 10 0 0114 0l-1.6 1.7a7.6 7.6 0 00-10.8 0z M32.2 8.6a5.4 5.4 0 017.6 0L36 12.4z" fill="#111"/><rect x="50" y="1.5" width="24" height="11.5" rx="3.5" fill="none" stroke="#111" stroke-opacity=".45"/><rect x="52" y="3.5" width="18" height="7.5" rx="2" fill="#111"/><rect x="75.5" y="5" width="2" height="4.5" rx="1" fill="#111" fill-opacity=".45"/></svg>';
+const CURSOR = '<svg class="cursor" viewBox="0 0 24 34"><path d="M1.5 1.5 L1.5 26 L7.6 20.2 L12 30.5 L16.2 28.7 L11.8 18.8 L20 18.8 Z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
+function seqImg(el, w, h) { const d = el.dataset; return `<img class="seq" data-clip="${d.clip}" data-start="${d.start}" data-src0="${d.src0}" data-rate="${d.rate}" data-end="${d.end}" style="width:${w}px;height:${h}px">`; }
+function buildPhone(el) {
+  el.classList.add('phone');
+  el.innerHTML = `<div class="btn" style="left:-3px;top:180px;height:34px"></div><div class="btn" style="left:-3px;top:240px;height:62px"></div><div class="btn" style="left:-3px;top:316px;height:62px"></div><div class="btn" style="right:-3px;top:262px;height:96px"></div>
+    <div class="scr"><div class="stat"><span class="tm">9:41</span>${STATUS}</div>
+      <div class="pg">${seqImg(el, 393, 716)}<div class="touch"></div></div>
+      <div class="bar"><div class="url">${LOCK}<span>scoop-casablanca.vercel.app</span></div><div class="home"></div></div>
+      <div class="glass"></div></div><div class="island"></div>`;
+}
+function buildLaptop(el) {
+  el.classList.add('laptop');
+  el.innerHTML = `<div class="lid"><div class="cam"></div><div class="ls">
+      <div class="chrome"><i style="left:22px;background:#ED6A5E"></i><i style="left:46px;background:#F5BF4F"></i><i style="left:70px;background:#61C454"></i><span class="nav">‹ ›</span><div class="addr">${LOCK}<span>scoop-casablanca.vercel.app</span></div></div>
+      <div class="lp">${seqImg(el, 1440, 810)}<div class="click"></div>${CURSOR}</div><div class="glass" style="border-radius:0"></div></div></div>
+    <div class="base"></div><div class="notch"></div>`;
+}
+document.querySelectorAll('.dev').forEach(el => el.dataset.clip.startsWith('m_') ? buildPhone(el) : buildLaptop(el));
+
+/* ---------- timeline ---------- */
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+const show = (id, a, b) => { tl.set('#' + id, { opacity: 1 }, a); if (b !== undefined) tl.set('#' + id, { opacity: 0 }, b); };
+gsap.set('.dev', { transformPerspective: 2600, transformOrigin: '50% 50%' });
+const LS = 0.64;                 // laptop scale (1560 -> ~1000 px)
+const PS = 0.98;                 // phone scale
+
+/* A · HOOK: phone already on screen at frame 0, turning to face the viewer */
+show('sA', 0, 3.0);
+tl.fromTo('#phA', { scale: 1.06, rotationY: -26, rotationX: 12, rotationZ: -4, y: 60 }, { scale: 1.14, rotationY: -6, rotationX: 4, rotationZ: 0, y: 0, duration: 3.0, ease: 'sine.inOut' }, 0);
+tl.fromTo('#a1', { yPercent: 0 }, { yPercent: 0, duration: .01 }, 0);
+tl.fromTo('#a2', { letterSpacing: '-0.035em' }, { letterSpacing: '-0.02em', duration: 3, ease: 'none' }, 0);
+tl.to(['#a1', '#a2', '#a3'], { yPercent: -120, opacity: 0, duration: .3, ease: 'power3.in', stagger: .04 }, 2.62);
+tl.to('#phA', { y: 1400, rotationX: 30, duration: .42, ease: 'power3.in' }, 2.58);
+
+/* B · PROBLEM: kinetic hard cuts on the beat */
+show('sB', 3.0, 5.0);
+['#b1', '#b2', '#b3', '#b4'].forEach((s, i) => {
+  const t = 3.0 + i * 0.5;
+  tl.set(s, { opacity: 1 }, t); if (i < 3) tl.set(s, { opacity: 0 }, t + 0.5);
+  tl.fromTo(s, { scale: 1.18 }, { scale: 1, duration: .45, ease: 'expo.out' }, t);
+});
+tl.to('#b4', { scale: .6, opacity: 0, duration: .25, ease: 'power3.in' }, 4.76);
+
+/* C · ANSWER: logo assembles, statement lands */
+show('sC', 5.0, 7.0);
+tl.from('#cBase', { y: 120, opacity: 0, duration: .45, ease: 'expo.out' }, 5.0);
+tl.from('#cPlate', { y: -260, opacity: 0, duration: .42, ease: 'bounce.out' }, 5.2);
+tl.from('#c1', { yPercent: 110, duration: .4, ease: 'expo.out' }, 5.35);
+tl.from('#c2', { yPercent: 110, duration: .4, ease: 'expo.out' }, 5.5);
+tl.from('#c3', { yPercent: 110, duration: .45, ease: 'expo.out' }, 5.65);
+tl.from('#c4', { y: 30, opacity: 0, duration: .4 }, 5.95);
+// transition: the white plate of the logo flies at camera and becomes the white case-study page
+tl.set('#cWipe', { opacity: 1, transformOrigin: '50% 50%' }, 6.55);
+tl.fromTo('#cWipe', { scale: .2, y: -380 }, { scale: 14, y: 0, duration: .45, ease: 'power3.in' }, 6.55);
+
+/* D · CASE TITLE */
+show('sD', 7.0, 9.0);
+tl.from('#d0', { opacity: 0, y: 20, duration: .4 }, 7.05);
+tl.from('#d1', { yPercent: 105, duration: .55, ease: 'expo.out' }, 7.1);
+tl.from('#d2', { opacity: 0, y: 24, duration: .4 }, 7.4);
+tl.from('#d3', { opacity: 0, y: 24, duration: .4 }, 7.55);
+tl.fromTo('#lpD', { scale: LS, y: 900, rotationX: 28 }, { scale: LS, y: 0, rotationX: 10, duration: .9, ease: 'expo.out' }, 7.6);
+// D -> E: the white page drops away, the laptop rises to its stage
+tl.to('#sD', { backgroundColor: '#070708', duration: .35, ease: 'power2.in' }, 8.65);
+tl.to(['#d0', '#d1', '#d2', '#d3'], { opacity: 0, y: -40, duration: .3, ease: 'power3.in' }, 8.65);
+
+/* E · LAPTOP HERO */
+show('sE', 9.0, 15.0);
+const eMap = s => 9 + (s - 1.4) / 1.2;
+tl.fromTo('#lpE', { scale: LS, y: 130, rotationX: 10 }, { scale: LS, y: 0, rotationX: 4, duration: .6, ease: 'expo.out' }, 9.0);
+tl.from('#hE1', { y: -30, opacity: 0, duration: .45 }, 9.1);
+// slow push toward the look as the shuffles land
+tl.to('#lpE', { scale: LS * 1.3, y: 140, rotationX: 0, duration: 3.0, ease: 'sine.inOut' }, eMap(2.0) + .2);
+// "Add the look": glide to the right where the bag drawer opens
+tl.to('#hE1', { opacity: 0, y: -20, duration: .25 }, eMap(7.5) - .5);
+tl.fromTo('#hE2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, eMap(7.5) - .3);
+tl.to('#lpE', { scale: LS * 1.75, x: -420, y: 150, duration: .8, ease: 'power3.inOut' }, eMap(7.5) + .05);
+// E -> F: push through the screen
+tl.to('#lpE', { scale: LS * 2.6, x: 0, y: 200, opacity: 0, duration: .35, ease: 'power3.in' }, 14.65);
+tl.to('#hE2', { opacity: 0, duration: .2 }, 14.7);
+
+/* F · LAPTOP SCROLL */
+show('sF', 15.0, 19.0);
+tl.fromTo('#lpF', { scale: LS * 1.5, y: 120, opacity: 0 }, { scale: LS * 1.08, y: 60, opacity: 1, duration: .55, ease: 'expo.out' }, 15.0);
+tl.from('#hF', { y: -30, opacity: 0, duration: .45 }, 15.15);
+tl.to('#lpF', { scale: LS * 1.16, rotationY: 6, duration: 3.2, ease: 'sine.inOut' }, 15.6);
+tl.to('#lpF', { x: -1400, rotationY: 30, duration: .45, ease: 'power3.in' }, 18.6);
+tl.to('#hF', { opacity: 0, x: -200, duration: .3, ease: 'power3.in' }, 18.65);
+
+/* G · PHONE COUNTER */
+show('sG', 19.0, 23.0);
+tl.fromTo('#phG', { scale: PS, x: 1300, rotationY: -35 }, { scale: PS, x: 0, rotationY: 0, duration: .6, ease: 'expo.out' }, 19.0);
+tl.from('#hG', { y: -30, opacity: 0, duration: .45 }, 19.15);
+tl.to('#phG', { scale: PS * 1.08, rotationY: -6, duration: 3.2, ease: 'sine.inOut' }, 19.6);
+tl.to('#phG', { y: -1500, duration: .42, ease: 'power3.in' }, 22.58);
+tl.to('#hG', { opacity: 0, duration: .2 }, 22.7);
+
+/* H · PHONE CHECKOUT (taps at 24.15 / 24.9, drawer, punch on Checkout · cash on delivery) */
+show('sH', 23.0, 27.5);
+tl.fromTo('#phH', { scale: PS, y: 1500 }, { scale: PS, y: 0, duration: .55, ease: 'expo.out' }, 23.0);
+tl.from('#hH', { y: -30, opacity: 0, duration: .45 }, 23.15);
+tl.to('#phH', { scale: 1.45, y: -330, duration: .8, ease: 'power3.inOut' }, 25.75);
+tl.to('#phH', { scale: .55, y: 120, opacity: 0, duration: .38, ease: 'power3.in' }, 27.12);
+tl.to('#hH', { opacity: 0, duration: .2 }, 27.2);
+
+/* I · DUO */
+show('sI', 27.5, 31.0);
+tl.fromTo('#lpI', { scale: LS * .8, x: -200, opacity: 0 }, { scale: LS * .92, x: -110, opacity: 1, duration: .6, ease: 'expo.out' }, 27.5);
+tl.fromTo('#phI', { scale: .5, y: 500, rotationY: -20 }, { scale: .66, y: 0, rotationY: -10, duration: .7, ease: 'expo.out' }, 27.65);
+tl.from('#hI', { y: -30, opacity: 0, duration: .45 }, 27.7);
+tl.to('#lpI', { x: -80, duration: 3, ease: 'sine.inOut' }, 28.1);
+tl.to('#phI', { y: -30, rotationY: -4, duration: 3, ease: 'sine.inOut' }, 28.3);
+tl.to(['#lpI', '#phI'], { y: 1500, duration: .42, ease: 'power3.in', stagger: .05 }, 30.58);
+tl.to('#hI', { opacity: 0, duration: .2 }, 30.7);
+
+/* J · PROOF */
+show('sJ', 31.0, 34.0);
+tl.fromTo('#phJ', { scale: PS, y: -1500 }, { scale: PS, y: 0, duration: .55, ease: 'expo.out' }, 31.0);
+tl.from('#hJ', { y: -30, opacity: 0, duration: .45 }, 31.15);
+tl.to('#phJ', { scale: PS * 1.1, duration: 2.6, ease: 'sine.inOut' }, 31.5);
+tl.to('#phJ', { scale: .4, opacity: 0, duration: .4, ease: 'power3.in' }, 33.6);
+tl.to('#hJ', { opacity: 0, duration: .2 }, 33.7);
+
+/* K · PAYOFF */
+show('sK', 34.0, 36.5);
+tl.from('#k1', { yPercent: 110, duration: .4, ease: 'expo.out' }, 34.05);
+tl.from('#k2', { yPercent: 110, duration: .4, ease: 'expo.out' }, 34.3);
+tl.from('#k3', { yPercent: 110, duration: .45, ease: 'expo.out' }, 34.55);
+tl.from('#k4', { y: 30, opacity: 0, duration: .4 }, 34.9);
+tl.to(['#k1', '#k2', '#k3', '#k4'], { yPercent: -110, opacity: 0, duration: .3, ease: 'power3.in', stagger: .04 }, 36.12);
+
+/* L · END CARD: the logo is performed — base rises, plate drops onto it */
+show('sL', 36.5);
+tl.from('#lBase', { y: 160, opacity: 0, duration: .55, ease: 'expo.out' }, 36.55);
+tl.from('#lPlate', { y: -520, duration: .6, ease: 'bounce.out' }, 36.85);
+tl.fromTo('#lLogo', { scale: 1 }, { scale: 1.04, duration: 5.4, ease: 'sine.inOut' }, 36.6);
+tl.from('#l1', { y: 30, opacity: 0, duration: .45 }, 37.6);
+tl.from('#l2', { y: 30, opacity: 0, duration: .45 }, 37.75);
+tl.from('#cta', { scale: .7, opacity: 0, duration: .5, ease: 'back.out(2)' }, 38.1);
+tl.to('#cta', { scale: .95, duration: .1, yoyo: true, repeat: 1 }, 39.5);
+tl.fromTo('#ctaRing', { scale: .4, opacity: 1 }, { scale: 2.2, opacity: 0, duration: .7, ease: 'power2.out', immediateRender: false }, 39.5);
+tl.to('#cta', { scale: .95, duration: .1, yoyo: true, repeat: 1 }, 41.0);
+tl.fromTo('#ctaRing', { scale: .4, opacity: 1 }, { scale: 2.2, opacity: 0, duration: .7, ease: 'power2.out', immediateRender: false }, 41.0);
+
+/* agency logo: small, transparent, on screen for the whole film */
+tl.set('#wm', { opacity: .96 }, 0);
+// on the white case-study page the original (black plate) version takes over
+tl.set('#wm', { opacity: 0 }, 7.0); tl.set('#wm2', { opacity: 1 }, 7.0); tl.set('#wm2', { opacity: 0 }, 8.8); tl.set('#wm', { opacity: .96 }, 8.8);
+tl.set('#ctaRing', { opacity: 0 }, 0);
+
+/* ---------- frame-accurate footage + real input overlays ---------- */
+const META = {};
+const devs = [...document.querySelectorAll('.dev')];
+const srcT = (d, t) => +d.dataset.src0 + Math.max(0, t - +d.dataset.start) * +d.dataset.rate;
+function cursorAt(ev, s) {
+  const c = ev.cur; if (!c.length) return null;
+  let lo = 0, hi = c.length - 1; if (s <= c[0].t) return c[0]; if (s >= c[hi].t) return c[hi];
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; (c[m].t <= s ? lo = m : hi = m); }
+  const a = c[lo], b = c[hi], k = (s - a.t) / (b.t - a.t); return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+}
+window.__duration = 42;
+window.__seek = async (t) => {
+  tl.seek(t + 1e-4, false);
+  const frame = Math.round(t * 30);
+  document.getElementById('grain').style.backgroundImage = `url(assets/fx/grain${frame % 4}.png)`;
+  const jobs = [];
+  for (const d of devs) {
+    const st = +d.dataset.start, en = +d.dataset.end; if (t < st - 0.7 || t > en + 0.1) continue;
+    const m = META[d.dataset.clip]; const s = srcT(d, t);
+    const f = Math.min(m.frames, Math.max(1, Math.floor(s * 30) + 1));
+    const img = d.querySelector('img.seq'); const url = `assets/clips/${d.dataset.clip}/${String(f).padStart(4, '0')}.jpg`;
+    if (img.dataset.cur !== url) { img.dataset.cur = url; img.src = url; jobs.push(img.decode().catch(() => {})); }
+    const clicks = m.events.filter(e => e.type === 'click' || e.type === 'tap');
+    if (d.classList.contains('laptop')) {
+      const c = cursorAt(m, s), cur = d.querySelector('.cursor'), ring = d.querySelector('.click');
+      if (c) { cur.style.opacity = 1; cur.style.transform = `translate(${c.x * 1440 - 3}px, ${c.y * 810 - 2}px)`; } else cur.style.opacity = 0;
+      const last = clicks.filter(e => e.t <= s).pop(); const dt = last ? s - last.t : 9;
+      if (dt < .45) { ring.style.left = last.x * 1440 + 'px'; ring.style.top = last.y * 810 + 'px'; ring.style.opacity = 1 - dt / .45; ring.style.transform = `scale(${.4 + dt / .45 * 1.2})`; }
+      else ring.style.opacity = 0;
+      cur.style.transform += (dt < .12 ? ' scale(.86)' : '');
+    } else {
+      const touch = d.querySelector('.touch');
+      const near = clicks.find(e => s > e.t - .14 && s < e.t + .32);
+      if (near) { const u = s - near.t; touch.style.left = near.x * 393 + 'px'; touch.style.top = near.y * 716 + 'px';
+        touch.style.opacity = u < 0 ? (u + .14) / .14 : 1 - u / .32; touch.style.transform = `scale(${u < 0 ? 1 : 1 + u * 1.3})`; }
+      else touch.style.opacity = 0;
+    }
+  }
+  await Promise.all(jobs);
+};
+const clips = [...new Set(devs.map(d => d.dataset.clip))];
+window.__ready = Promise.all([document.fonts.ready, ...clips.map(c => fetch(`assets/clips/${c}/clip.json`).then(r => r.json()).then(j => { j.cur = j.events.filter(e => e.type === 'cursor'); META[c] = j; }))])
+  .then(() => Promise.all([...document.images].filter(i => i.src).map(i => i.decode().catch(() => {}))));
+const q = new URLSearchParams(location.search);
+window.__ready.then(() => window.__seek(q.has('t') ? +q.get('t') : 0));
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" fill="none">
+  <!-- Casacraft mark: a Casablanca arch (casa) that opens into a C, with a zellige star (craft) at its heart -->
+  <path d="M82 64 L82 50 A32 32 0 0 0 18 50 L18 108 L82 108 L82 90" stroke="#17140F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(50 74)" fill="#17140F">
+    <rect x="-9" y="-9" width="18" height="18"/>
+    <rect x="-9" y="-9" width="18" height="18" transform="rotate(45)"/>
+  </g>
+</svg>
