@@ -22,3 +22,14 @@ node render3.cjs full                    # film3.html -> frames/
 ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart casacraft-40s-en-ar.mp4
 ```
 `assets/logo.png` is the agency logo cut out from its background.
+
+## Version 4: supplied iPhone and MacBook images (40 s, EN + AR, silent)
+
+`film4.html` places the recordings behind cut-outs of the two device images supplied by the client
+(`assets/iphone.png`, `assets/macbook.png`: upscaled 4x with EDSR, then cut out by `device_cutout.py`).
+It reuses the version 2 and 3 recordings in `clips/`. `v4capture.cjs` records optional 9:16 phone clips that this film does not use.
+
+```
+node render4.cjs full
+ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -preset fast -crf 16 -pix_fmt yuv420p -movflags +faststart casacraft-devices-40s.mp4
+```

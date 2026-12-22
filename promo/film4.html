@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Ar;src:url(assets/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Ar;src:url(assets/ibm-plex-sans-arabic-arabic-600-normal.woff2);font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#e9e6df;font-family:Inter,Ar,sans-serif;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}#px{position:absolute;left:0;top:0}
+.studio{position:absolute;inset:0;background:radial-gradient(900px 760px at 50% 56%,#ffffff4d,#fff0 70%),linear-gradient(#0000 62%,#0000001f)}
+.logo{position:absolute;left:0;top:0;width:472px;transform-origin:0 0}
+.en{position:absolute;left:0;top:352px;width:1080px;text-align:center;font-family:'Inter Display',Inter;font-weight:900;font-size:92px;line-height:.98;letter-spacing:-.035em}
+.en .m{display:inline-block;overflow:hidden;padding:.06em .05em .1em;margin:-.06em -.05em -.1em;vertical-align:top}.en span span{display:inline-block}
+.arb{position:absolute;left:0;top:552px;width:1080px;text-align:center;direction:rtl;font-family:Ar;font-weight:600;font-size:52px}
+.dev{position:absolute;left:0;top:0;transform-origin:0 0}
+.scr{position:absolute;overflow:hidden;background:#ece9e3}.scr img{display:block}
+.bar{position:absolute;left:0;top:0;width:100%;background:#f7f5f1;color:#161412}
+.bar.d{background:#1b1917;color:#eee9df}
+.cur{position:absolute;width:17px;height:17px;margin:-2px 0 0 -3px;filter:drop-shadow(0 2px 2px #0007)}
+.finger{position:absolute;width:64px;height:64px;margin:-32px;border-radius:50%;background:radial-gradient(#ffffffd8,#ffffff80 60%,#ffffff30);border:2px solid #0004;box-shadow:0 4px 14px #0005}
+.ripple{position:absolute;border-radius:50%;border:4px solid #a3472a}
+.kb{position:absolute;left:0;bottom:0;width:439px;height:304px;background:#d1d3d9;padding:11px 5px;color:#111}
+.kr{display:flex;justify-content:center;gap:6px;margin-bottom:9px}.k{width:37px;height:47px;border-radius:7px;background:#fff;box-shadow:0 1px 0 #0004;display:flex;align-items:center;justify-content:center;font-size:21px}
+.k.on{background:#555a63;color:#fff;transform:translateY(-6px) scale(1.25)}.k.on[data-k=" "]{transform:none}
+.sh{position:absolute;border-radius:50%;background:#000;filter:blur(26px)}
+.cta{position:absolute;left:150px;top:1395px;width:780px;height:138px;border-radius:80px;background:#0d1214;color:#fff;display:flex;align-items:center;justify-content:center;gap:16px;font-size:54px;font-weight:800}
+.cta em{font-style:normal;color:#63d6e8}
+</style></head><body>
+<canvas id="px" width="1080" height="1920"></canvas><div class="studio"></div><div id="root"></div>
+<script>
+const $=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+const clamp=x=>Math.max(0,Math.min(1,x)), e=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, out=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x)-1;return 1+2.2*x*x*x+1.2*x*x};
+const META={};let pending=[];
+function load(img,src){if(img.dataset.s!==src){img.dataset.s=src;img.src=src;pending.push(img.decode().catch(()=>{}));}}
+const ICON={cash:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
+ truck:'<svg viewBox="0 0 24 24"><path d="M2 6h11v11H2zM13 10h5l3 3v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+ ret:'<svg viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 010 10H9M4 9l4-4M4 9l4 4"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>',
+ moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>',
+ globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+ msg:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>'};
+const pill=(icon,text,x,y)=>$(`<div class="pill" style="left:${x}px;top:${y}px">${ICON[icon]}${text}</div>`);
+const pop=(el,t,a,b=1e9)=>{const u=back((t-a)/.5),o=clamp((t-a)/.2)*clamp((b-t)/.25);el.style.opacity=o;el.style.scale=.6+.4*u;};
+const rows=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'],nums=['1234567890'];
+function keyboard(){const k=$('<div class="kb"></div>');[...nums,...rows].forEach(r=>k.append($(`<div class="kr">${[...r].map(c=>`<div class="k" data-k="${c}">${c}</div>`).join('')}</div>`)));k.append($('<div class="kr"><div class="k" data-k=" " style="width:340px;font-size:24px">space</div></div>'));return k;}
+
+const root=document.getElementById('root'),V=1.5,MARKS={};
+const src=(c,i)=>`clips/${c}/${String(i).padStart(4,'0')}.jpg`, idx=(c,t)=>Math.max(0,Math.min(META[c].length-1,Math.round(t*30)));
+const warp=(k,t)=>{let i=1;while(i<k.length-1&&t>k[i][0])i++;const[a,x]=k[i-1],[b,y]=k[i];return x+(y-x)*clamp((t-a)/(b-a));};
+const taps=c=>META[c].map((m,i)=>m.touch&&m.touch.tap===0?i/30:null).filter(x=>x!=null);
+const key=(k,t)=>{if(t<=k[0][0])return k[0].slice(1);for(let i=1;i<k.length;i++)if(t<=k[i][0]){const a=k[i-1],b=k[i],u=e((t-a[0])/(b[0]-a[0]));return a.slice(1).map((v,j)=>v+(b[j+1]-v)*u);}return k.at(-1).slice(1);};
+/* laptop: source crop starts at (10,220), screen 101..635.5 x 246.5..612.5 */
+const mac=$('<div class="dev" style="width:716px;height:610px"><div class="sh" style="left:20px;top:560px;width:676px;height:46px;opacity:.5"></div><div class="scr" style="left:90px;top:25px;width:537px;height:369px"><div class="bar" style="height:33px"><svg width="537" height="33"><circle cx="16" cy="17" r="4.6" fill="#ff5f57"/><circle cx="31" cy="17" r="4.6" fill="#febc2e"/><circle cx="46" cy="17" r="4.6" fill="#28c840"/><rect x="336" y="7" width="180" height="19" rx="9.5" fill="#8883"/><text x="426" y="20.5" text-anchor="middle" font-size="10" fill="currentColor" font-family="Inter" font-weight="500">ombrine-one.vercel.app</text></svg></div><img class="v" style="position:absolute;left:0;top:33px;width:537px;height:336px"><svg class="cur" viewBox="0 0 24 24"><path d="M4 2l16 11-7 1.2L9.5 21z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg></div><img src="assets/macbook.png" class="abs" style="left:0;top:0;width:716px;height:610px"></div>');
+/* phone: source crop starts at (96,124), screen 128.5..567.5 x 152..1074 */
+const ph=$('<div class="dev" style="width:504px;height:976px"><div class="abs" style="left:20px;top:16px;width:466px;height:946px;border-radius:78px;box-shadow:0 50px 80px #0007,0 14px 28px #0005"></div><div class="scr" style="left:31px;top:27px;width:441px;height:924px;border-radius:55px"><div class="bar" style="height:47px;font-size:18px;font-weight:600"><span class="abs" style="left:48px;top:21px">9:41</span><svg class="abs" style="right:40px;top:24px" width="55" height="17" viewBox="0 0 52 16" fill="currentColor"><path d="M0 12h3v4H0zM5 9h3v7H5zM10 6h3v10h-3zM15 3h3v13h-3z"/><rect x="26" y="3" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="28.5" y="5.5" width="15" height="6" rx="1"/></svg></div><div class="abs view" style="left:1px;top:47px;width:439px;height:878px"><img class="v" style="width:439px;height:878px"><div class="finger"></div><div class="ripple"></div></div></div><img src="assets/iphone.png" class="abs" style="left:0;top:0;width:504px;height:976px"></div>');
+root.append(mac,ph);const kb=keyboard();ph.querySelector('.view').insertBefore(kb,ph.querySelector('.finger'));
+function setMac(c,ct,dark){const i=idx(c,ct),m=META[c][i],cu=mac.querySelector('.cur');load(mac.querySelector('.v'),src(c,i));mac.querySelector('.bar').classList.toggle('d',!!dark);
+ cu.style.display=m&&m.x!=null?'block':'none';if(m&&m.x!=null){cu.style.left=m.x*537+'px';cu.style.top=33+m.y*336+'px';cu.style.scale=m.down?.78:1;}}
+function setPh(c,ct,dark){const i=idx(c,ct),m=META[c][i],T=m.touch,f=ph.querySelector('.finger'),r=ph.querySelector('.ripple');load(ph.querySelector('.v'),src(c,i));ph.querySelector('.bar').classList.toggle('d',!!dark);
+ f.style.display=T?'block':'none';r.style.display=T&&T.tap!=null?'block':'none';
+ if(T){f.style.left=T.x*439+'px';f.style.top=T.y*878+'px';f.style.opacity=T.a;f.style.scale=T.tap!=null?.8:1;if(T.tap!=null){const d=44+T.tap*140;Object.assign(r.style,{width:d+'px',height:d+'px',left:T.x*439-d/2+'px',top:T.y*878-d/2+'px',opacity:1-T.tap});}}
+ kb.style.display=m.kb?'block':'none';if(m.kb){let k='';for(let j=i;j>Math.max(0,i-3);j--)if(META[c][j].key){k=META[c][j].key.toUpperCase();break;}kb.querySelectorAll('.k').forEach(x=>x.classList.toggle('on',x.dataset.k===k));}}
+/* set colour changes behind the products as a pixel dissolve: [time, background, text, arabic] */
+const COL=[[-1,'#e9e6df','#171411','#a3472a'],[5,'#a3472a','#fff6ea','#ffd3a6'],[10,'#b4c6dc','#14202e','#24466e'],[12.1,'#ecc979','#2b1f08','#8a4a10'],[13.8,'#b9a9dc','#1d1433','#51338f'],[15.5,'#12452f','#f3f0e4','#a9e2bd'],[21.2,'#e9e6df','#171411','#12693f'],[26.3,'#bfe6c4','#0f2a1a','#12693f'],[28,'#e9e6df','#171411','#a3472a'],[29,'#12100e','#f4efe6','#e9b777'],[34,'#f1f1ec','#0d1214','#0e8ea3']];
+const cv=document.getElementById('px').getContext('2d'),hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);};
+function paint(T){let i=0;while(i+1<COL.length&&T>=COL[i+1][0]-.12)i++;const D=.62,c=COL[i],p=COL[Math.max(0,i-1)],t=T-(c[0]-.12);cv.fillStyle=t<D?p[1]:c[1];cv.fillRect(0,0,1080,1920);
+ if(t<D){cv.fillStyle=c[1];for(let y=0;y<16;y++)for(let x=0;x<9;x++){const d=(x/9*.35+y/16*.4+hash(x,y+i)*.25)*D*.75,u=e((t-d)/(D*.3))*120;if(u>0)cv.fillRect(x*120+60-u/2-.5,y*120+60-u/2-.5,u+1,u+1);}}
+ return T>=c[0]+.12?c:p;}
+/* copy */
+const TXT=[[-.5,'STOP SELLING<br>IN YOUR DMs.','كفى بيعاً في الرسائل الخاصة'],[2.55,'GIVE YOUR BRAND<br>A REAL STORE.','امنح علامتك متجراً حقيقياً'],[5.3,'MAKE THEM<br>STOP SCROLLING.','متجر يخطف الأنظار'],[10.3,'SELL A STORY,<br>NOT JUST CLOTHES.','بِع القصة، لا المنتج فقط'],[15.8,'FROM LOOK TO<br>ORDER, FAST.','من الإعجاب إلى الطلب بسرعة'],[21.5,'NO CARD. CASH<br>ON DELIVERY.','بدون بطاقة، الدفع عند الاستلام'],[26.6,'ORDER PLACED.<br>SALE MADE.','تم الطلب'],[28.3,'DARK MODE.<br>ONE TAP.','الوضع الليلي بلمسة'],[30.5,'YOUR CUSTOMER’S<br>LANGUAGE.','متجرك يتكلم لغة زبائنك'],[34.55,'WANT A STORE<br>LIKE THIS?','تريد متجراً مثل هذا؟']];
+const en=$('<div class="en"></div>'),ar=$('<div class="arb"></div>'),logo=$('<img class="logo" src="assets/logo.png">'),cta=$('<div class="cta">Comment <em>STORE</em></div>'),cta2=$('<div class="arb" style="top:1575px;font-size:50px;color:#0d1214">اكتب <span dir="ltr" style="font-family:Inter;font-weight:800">STORE</span> في التعليقات</div>'),sig=$('<div class="abs" style="left:0;top:1700px;width:1080px;text-align:center;font-size:30px;font-weight:600;letter-spacing:.24em;color:#49575b">CASACRAFT · WEBSITE DESIGN</div>');
+root.append(en,ar,logo,cta,cta2,sig);let cur=-1;
+function copy(T,c){let i=0;while(i+1<TXT.length&&T>=TXT[i+1][0])i++;const[at,a,b]=TXT[i],nx=TXT[i+1]?.[0]??99;
+ if(cur!==i){cur=i;en.innerHTML=a.split('<br>').map(l=>l.split(' ').map(w=>`<span class="m"><span>${w}</span></span>`).join(' ')).join('<br>');ar.textContent=b;}
+ const lead=[5.3,10.3,15.8,21.5,26.6,28.3,34.55].includes(nx)?.42:.02,o=clamp((nx-lead-T)/.12);[...en.querySelectorAll('.m>span')].forEach((w,j)=>{const u=out((T-at-j*.06)/.5);w.style.transform=`translateY(${(1-u)*115}%)`;});
+ const end=i===TXT.length-1;en.style.top=end?'1010px':'352px';ar.style.top=end?'1240px':'552px';en.style.opacity=o;en.style.color=c[2];ar.style.color=c[3];const u=out((T-at-.28)/.4);ar.style.opacity=u*o;ar.style.translate=`0 ${(1-u)*24}px`;}
+/* camera choreography: x, y, scale, tilt for each device (x,y = centre) */
+const MAC=[[0,540,1210,1.44,0],[4.6,540,1200,1.5,0],[5.5,540,1200,1.5,0],[9.6,540,1190,1.54,0],[10.4,540,1200,1.47,0],[15.2,540,1190,1.52,0],[15.9,540,1200,1.47,0],[20.9,540,1190,1.52,0],[21.8,540,1075,1.3,0],[26.1,540,1075,1.3,0],[27,540,1200,1.47,0],[33.6,540,1190,1.52,0],[34.4,540,2600,1.3,0]];
+const PH=[[0,830,1420,.88,-7],[4.6,822,1412,.91,4],[5.5,238,1420,.89,7],[9.6,244,1410,.92,-3],[10.4,836,1420,.9,-7],[15.2,828,1410,.93,3],[15.9,244,1420,.89,7],[20.9,250,1410,.92,-3],[21.8,540,1330,1.2,0],[26.1,540,1325,1.23,0],[27,832,1420,.9,-6],[33.6,824,1410,.93,4],[34.4,824,2800,.9,10]];
+function place(el,w,h,[x,y,s,r],T,p=0){el.style.transform=`translate(${x-w*s/2}px,${y-h*s/2+Math.sin(T*1.5+p)*5}px) scale(${s})`+(r?` perspective(1700px) translateX(${w/2}px) rotateY(${r}deg) translateX(${-w/2}px)`:'');}
+let shopM,shopP,arM,arP,qa;
+window.ready=(async()=>{for(const c of ['p_hero','p_story','d_hero','d_story','d_shop','d_ar','shop','arabic'])META[c]=await(await fetch(`clips/${c}/meta.json`)).json();
+ for(const c of ['p_story','d_story','d_shop','d_ar'])MARKS[c]=await(await fetch(`clips/${c}/marks.json`)).json();
+ const m=k=>MARKS.d_shop[k]/30,q=taps('shop'),at=[15.5,17,18.2,19.1,20.4,21.2,26.1,28],a=k=>MARKS.d_ar[k]/30;qa=taps('arabic');
+ const D=[m('product')-2.2,m('product'),m('size'),m('add'),m('pay'),m('form'),m('place'),m('place')+2.3],P=[q[2]-2.2,q[2],q[3],q[4],q[5],q[6]-.3,q.at(-1),q.at(-1)+2.5];
+ shopM=at.map((x,i)=>[x,D[i]]);shopP=at.map((x,i)=>[x,P[i]]);
+ arM=[[28,a('dark')-1.3],[29,a('dark')],[30.5,a('ar')],[34.4,a('ar')+5]];arP=[[28,qa[3]-1.3],[29,qa[3]],[30.5,qa[4]],[34.4,qa[4]+5.4]];
+ await document.fonts.load('600 30px Ar','ا');await document.fonts.load('900 30px "Inter Display"');await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.decode()));return{dur:40};})();
+window.render=async T=>{pending=[];const c=paint(T);copy(T,c);
+ const dm=MARKS.d_story.day/30,dp=MARKS.p_story.day/30;
+ if(T<5){setMac('d_hero',T*1.08);setPh('p_hero',T*1.08);}
+ else if(T<10){setMac('d_story',warp([[5,.5],[10,dm]],T));setPh('p_story',warp([[5,.5],[10,dp]],T));}
+ else if(T<15.5){setMac('d_story',dm+(T-10)*V);setPh('p_story',dp+(T-10)*V);}
+ else if(T<28){setMac('d_shop',warp(shopM,T));setPh('shop',warp(shopP,T));}
+ else{const pt=warp(arP,T),mt=warp(arM,T);setMac('d_ar',mt,T>29.05);setPh('arabic',pt,T>29.05);}
+ const inn=1-out(T/1);const M=key(MAC,T),P=key(PH,T);M[1]+=inn*260;P[1]+=inn*620;place(mac,716,610,M,T);place(ph,504,976,P,T,1);
+ mac.style.filter=T>21.2&&T<27?`blur(${3*e((T-21.2)/.6)*(1-e((T-26.2)/.7))}px)`:'none';
+ const L=key([[0,540,190,.44],[33.9,540,190,.44],[34.8,540,590,1.32]],T);logo.style.transform=`translate(${L[0]-236*L[2]}px,${L[1]-290*L[2]+Math.sin(T*1.8)*4}px) scale(${L[2]})`;
+ pop(cta,T,35.3);if(T>36)cta.style.scale=1+.03*Math.sin((T-36)*5);cta2.style.opacity=out((T-35.6)/.4);sig.style.opacity=out((T-35.9)/.4);
+ await Promise.all(pending);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));};
+</script></body></html>
