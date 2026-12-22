@@ -33,3 +33,16 @@ It reuses the version 2 and 3 recordings in `clips/`. `v4capture.cjs` records op
 node render4.cjs full
 ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -preset fast -crf 16 -pix_fmt yuv420p -movflags +faststart casacraft-devices-40s.mp4
 ```
+
+## Version 5: master cut (40 s, EN + AR, silent)
+
+The store's own world becomes the set: hero crowd, clothes and photographs (`assets/looks/`, `assets/bg_*`, from the store's pages).
+Dark mode and Arabic are shown in the opening scene. `v5capture.cjs phone|desk` records that opening take; the other clips come from versions 2 and 3.
+
+```
+node v5capture.cjs phone && node v5capture.cjs desk
+node render5.cjs full
+ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -preset fast -crf 16 -pix_fmt yuv420p -movflags +faststart casacraft-master-40s.mp4
+```
+
+Headlines: Cormorant Garamond Italic (SIL Open Font License).
