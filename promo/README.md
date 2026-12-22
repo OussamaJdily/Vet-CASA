@@ -72,3 +72,14 @@ ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -preset fast -crf 18 -p
 ```
 
 Titles: Sora (SIL Open Font License).
+
+## Version 8: two stores
+
+`casacraft-two-stores-36s.mp4`: Ombrine and QUEUE in one agency reel. Twelve three-second shots; the desktop and phone windows glide between layouts. It reuses the hero and checkout clips of versions 2, 5 and 6. `assets/wall` holds reduced full-page screenshots.
+
+```
+node v8capture.cjs desk atelier product journal & node v8capture.cjs desk lookbook size contact &
+node v8capture.cjs phone atelier product journal & node v8capture.cjs phone lookbook size contact & wait
+node render8.cjs full
+ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -movflags +faststart casacraft-two-stores-36s.mp4
+```
