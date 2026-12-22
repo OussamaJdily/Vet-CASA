@@ -13,3 +13,12 @@ python3 adcut.py        # 15 s cut
 ```
 
 Version 1 (36 s): `casacraft-ombrine-reel.mp4` (`film.html`, `render.cjs`, `audio.py`).
+
+Version 3 (40 s, no audio, English + Arabic, desktop and phone): `casacraft-40s-en-ar.mp4`.
+
+```
+node journey.cjs && node v3capture.cjs   # recordings
+node render3.cjs full                    # film3.html -> frames/
+ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart casacraft-40s-en-ar.mp4
+```
+`assets/logo.png` is the agency logo cut out from its background.
