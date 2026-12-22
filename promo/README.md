@@ -111,3 +111,13 @@ node v11capture.cjs c_d_home c_m_talk c_m_home & node v11capture.cjs c_d_work c_
 node v11capture.cjs c_d_red c_m_red c_m_work & node v11capture.cjs c_d_set & wait
 node render11.cjs carter full && python3 join11.py carter casacraft-carter-30s.mp4
 ```
+
+## Version 12: second photographer portfolio
+
+`casacraft-yassine-30s.mp4`, from `film12.html`: the Yassine Amrani portfolio. The first six seconds stay on the site's own hero spiral, whose photos orbit out of the laptop; photos fill the frame and open like doors between scenes; then a photo corridor, words filled with pictures, and the orbit again on the end card. Photos and fonts are in `assets/yassine/`.
+
+```
+node v12capture.cjs y_d_hero & node v12capture.cjs y_d_home & node v12capture.cjs y_d_work y_d_contact y_m_contact &
+node v12capture.cjs y_d_about y_m_home & node v12capture.cjs y_m_work y_m_rider y_m_about & wait
+node render12.cjs yassine full && python3 join12.py yassine casacraft-yassine-30s.mp4
+```
