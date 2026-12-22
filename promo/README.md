@@ -101,3 +101,13 @@ node render9.cjs queue full && python3 join9.py queue casacraft-queue-30s.mp4
 node render10.cjs ombrine full && python3 join10.py ombrine casacraft-ombrine-pro-30s.mp4
 node render10.cjs queue full && python3 join10.py queue casacraft-queue-pro-30s.mp4
 ```
+
+## Version 11: photographer portfolio
+
+`casacraft-carter-30s.mp4`, from `film11.html`: the Carter Studio portfolio seen through a camera. Autofocus opening, nine-blade aperture and shutter-curtain cuts, contact sheet, the three exposure settings acted out (blur, motion, grain). Titles use the site's own typeface. Photos are in `assets/carter/` (`sizes.json` holds their pixel sizes).
+
+```
+node v11capture.cjs c_d_home c_m_talk c_m_home & node v11capture.cjs c_d_work c_d_journal c_m_journal &
+node v11capture.cjs c_d_red c_m_red c_m_work & node v11capture.cjs c_d_set & wait
+node render11.cjs carter full && python3 join11.py carter casacraft-carter-30s.mp4
+```
