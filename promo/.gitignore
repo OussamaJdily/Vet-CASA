@@ -3,3 +3,5 @@ frames/
 *.wav
 stills.py
 sheet.py
+events.json
+adparts.json
