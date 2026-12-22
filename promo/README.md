@@ -83,3 +83,12 @@ node v8capture.cjs phone atelier product journal & node v8capture.cjs phone look
 node render8.cjs full
 ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -movflags +faststart casacraft-two-stores-36s.mp4
 ```
+
+## Version 9: one reel per store
+
+`casacraft-ombrine-30s.mp4` and `casacraft-queue-30s.mp4`: ten three-second scenes each, both from `film9.html` (`?s=ombrine` or `?s=queue`). They reuse the clips of versions 2 and 5 to 8. Frames around each cut are rendered as five sub-frames and averaged for motion blur.
+
+```
+node render9.cjs ombrine full && python3 join9.py ombrine casacraft-ombrine-30s.mp4
+node render9.cjs queue full && python3 join9.py queue casacraft-queue-30s.mp4
+```
