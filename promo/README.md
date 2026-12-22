@@ -46,3 +46,16 @@ ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -preset fast -crf 16 -p
 ```
 
 Headlines: Cormorant Garamond Italic (SIL Open Font License).
+
+## Version 6: QUEUE
+
+`casacraft-queue-40s.mp4`, for queue-casablanca.vercel.app. One camera moves along a clothes rail built from the store's own garments, photos and fonts.
+The homepage is recorded with its clock set to just before the drop, so the countdown runs. Nothing is ever sent to the store.
+
+```
+node v6capture.cjs phone home & node v6capture.cjs desk home & node v6capture.cjs phone order & node v6capture.cjs desk order & wait
+node render6.cjs full
+ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -preset fast -crf 16 -pix_fmt yuv420p -movflags +faststart casacraft-queue-40s.mp4
+```
+
+Fonts: Instrument Serif and Geist Mono (SIL Open Font License).
