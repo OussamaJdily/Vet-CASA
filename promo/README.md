@@ -92,3 +92,12 @@ ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -preset fast -crf 17 -p
 node render9.cjs ombrine full && python3 join9.py ombrine casacraft-ombrine-30s.mp4
 node render9.cjs queue full && python3 join9.py queue casacraft-queue-30s.mp4
 ```
+
+## Version 10: agency palette
+
+`casacraft-ombrine-pro-30s.mp4` and `casacraft-queue-pro-30s.mp4`, from `film10.html`. Ink, studio white, deep teal and one cyan accent from the logo; devices with bezels, glass and floor reflections; push and zoom cuts with nine sub-frames of motion blur.
+
+```
+node render10.cjs ombrine full && python3 join10.py ombrine casacraft-ombrine-pro-30s.mp4
+node render10.cjs queue full && python3 join10.py queue casacraft-queue-pro-30s.mp4
+```
