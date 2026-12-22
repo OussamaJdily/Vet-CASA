@@ -121,3 +121,12 @@ node v12capture.cjs y_d_hero & node v12capture.cjs y_d_home & node v12capture.cj
 node v12capture.cjs y_d_about y_m_home & node v12capture.cjs y_m_work y_m_rider y_m_about & wait
 node render12.cjs yassine full && python3 join12.py yassine casacraft-yassine-30s.mp4
 ```
+
+## Version 13: one real visit
+
+`casacraft-yassine-scroll-31s.mp4`, from `film13.html`: a single uncut visit to the Yassine Amrani portfolio on a tall screen (six seconds on the hero, home, a clicked project, about), then the same with a thumb on a phone. `v13capture.cjs` also records where each photo card stands in every frame, and the film lifts those cards out of the glass in 3D as the scroll passes them.
+
+```
+node v13capture.cjs desk & node v13capture.cjs phone & wait
+node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scroll-31s.mp4
+```
