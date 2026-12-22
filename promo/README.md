@@ -59,3 +59,16 @@ ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -preset fast -crf 16 -p
 ```
 
 Fonts: Instrument Serif and Geist Mono (SIL Open Font License).
+
+## Version 7: monitor
+
+`casacraft-monitor-25s.mp4`: the QUEUE homepage scrolling on a desktop display. The display, desk, keyboard and mouse are a Blender render (`set7_blender.py`), made twice, with the screen bright and dark, and mixed to follow the page. The two people are cut out of a supplied reference picture by @ddooesick.
+
+```
+node v7capture.cjs      # then write clips/q_monitor/lum.json: mean brightness (0 to 1) of each frame
+python set7_blender.py lit 1.5 110 lit.png && python set7_blender.py dim 1.5 110 dim.png   # needs bpy; saved as assets/set/*.jpg
+node render7.cjs full
+ffmpeg -framerate 30 -i frames/%05d.jpg -an -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart casacraft-monitor-25s.mp4
+```
+
+Titles: Sora (SIL Open Font License).
