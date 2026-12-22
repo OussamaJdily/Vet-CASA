@@ -8,7 +8,7 @@ def fr(i):
     a=[p+'.jpg'] if os.path.exists(p+'.jpg') else [f'{p}_{k}.jpg' for k in range(9)]
     x=[np.asarray(Image.open(f).convert('RGB'),np.float32) for f in a]
     return (x[0] if len(x)==1 else np.sqrt(sum(v*v for v in x)/len(x))+.5).clip(0,255).astype(np.uint8).tobytes()
-f=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -an -c:v libx264 -preset medium -crf 17 -vf scale=out_color_matrix=bt709:out_range=tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -pix_fmt yuv420p -movflags +faststart {sys.argv[2]}'.split(),stdin=subprocess.PIPE)
+f=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -an -c:v libx264 -preset medium -crf 19 -maxrate 13M -bufsize 26M -vf scale=out_color_matrix=bt709:out_range=tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -pix_fmt yuv420p -movflags +faststart {sys.argv[2]}'.split(),stdin=subprocess.PIPE)
 with ThreadPoolExecutor(3) as ex:
     for k in range(0,900,12):
         for b in ex.map(fr,range(k,k+12)):f.stdin.write(b)
