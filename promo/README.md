@@ -226,3 +226,10 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - The board: `billboard_blender.py samples out.png` (needs `bpy` and `numpy`, uses helpers of `darkroom_blender.py`), saved as `assets/billboard/board.webp`. The blades and posters are drawn in `film29.html`.
 - Recordings: `node v29phone.cjs home`, `node v29phone.cjs test`, `node v29laptop.cjs home`, then `python3 edges18.py o_home` and `o_test`. The seven questions of the test are answered in the page; no contact form is filled or sent.
 - Render: `node render29.cjs full`, then `python3 join16.py v29 oj-studio-obj-billboard.mp4`.
+
+## v30: the slides
+
+- The Carter Studio portfolio, for photographers and filmmakers: "your photos deserve more than a grid." over nine slides on a light table; the middle one is the site and the camera goes into its window. The page comes out as a slide again and drops into a projector, which throws the sentences on the wall behind the laptop and the phone. The last slide is empty, "the next one is yours.", and its coral dot becomes the dot of the logo.
+- Mount and room: `slides_blender.py mount|room samples out.png` (needs `bpy` and `numpy`, uses helpers of `darkroom_blender.py`), saved as `assets/slides/*.webp`. The room is lit in white; `film30.html` multiplies it by the projected light.
+- Recordings: `p_visit` and `p_talk` (`v15capture.cjs`), `d_carter` (`v18capture.cjs`), then `python3 edges18.py p_talk`. The film stops on the tap on "Book a shoot"; nothing is sent.
+- Render: `node render30.cjs full`, then `python3 join16.py v30 oj-studio-carter-slides.mp4`.
