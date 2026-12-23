@@ -7,7 +7,7 @@
 .w{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}.a{position:absolute}
 .t{position:absolute;white-space:nowrap}.l{display:block;overflow:hidden}.l>b{display:inline-block}
 .en{font:700 100px/.94 Sg,Ar;letter-spacing:-.055em}.en .l{padding:.05em .08em .21em .05em;margin:-.05em -.08em -.21em -.05em}
-.ar{font:600 100px/1.16 Ar,Sg;direction:rtl;text-align:right}.ar .l{padding:.1em .05em .22em;margin:-.1em -.05em -.22em}
+.ar{font:600 100px/1.16 Ar,Sg;direction:rtl;text-align:right}.ar .l{padding:.4em .05em .22em;margin:-.4em -.05em -.22em}
 .o{display:inline-block;width:.178em;height:.178em;border-radius:50%;margin-left:.075em}
 .c{position:absolute;left:-100px;top:-100px;width:200px;height:200px;border-radius:50%;background:#ff4d55;display:none}
 #touch{position:absolute;left:-42px;top:-42px;width:84px;height:84px;border-radius:50%;background:#ff4d55;border:4px solid #fff;display:none;z-index:40}
@@ -29,7 +29,7 @@ const page=(bg,z)=>{const p=el(document.body,`<div class="pg" style="background:
 /* a block of lines, set as large as the width allows */
 const text=(p,cls,y,L,col,max=999,W=964,x=56)=>{const e=el(p.w,`<div class="t ${cls}" style="${cls==='en'?'left':'right'}:${x}px;top:${y}px;color:${col}">${L.map(s=>`<span class="l"><b>${s}</b></span>`).join('')}</div>`),b=[...e.querySelectorAll('b')];
   const w=Math.max(...b.map(i=>i.getBoundingClientRect().width));e.style.fontSize=Math.min(max,100*W/w)+'px';e.b=b;
-  e.set=f=>b.forEach((n,i)=>n.style.transform=`translateY(${(1-f(i))*150}%)`);return e;};
+  e.set=f=>b.forEach((n,i)=>n.style.transform=`translateY(${(1-f(i))*175}%)`);return e;};
 /* centre and radius of a full stop, or of the dot of a question mark */
 const dotOf=e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2,r:r.width/2};};
 const markDot=(e,font,ch)=>{const s=parseFloat(getComputedStyle(e).fontSize),c=document.createElement('canvas');c.width=c.height=600;const g=c.getContext('2d');g.font=font.replace('#','400px');g.fillText(ch,100,440);const m=g.measureText(ch),d=g.getImageData(0,0,600,600).data;
