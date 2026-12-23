@@ -180,3 +180,9 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - For the barbershop site, in the colours of the logo. One idea: "cut the calls", and a razor line slices each scene in two; the halves slide apart and the next scene is behind them.
 - Record: `node v21phone.cjs home | book` (the form is filled in, nothing is sent), `node v21laptop.cjs barber`, then `python3 edges18.py --skip=14 b_home b_book`.
 - Render: `node render21.cjs full`, then `python3 join16.py v21 oj-studio-barbor.mp4`.
+
+## v22: the chameleon
+
+- For the Scoop store, whose home page changes colour with every shuffle. The whole film takes the colour of the page: the background turns scale by scale from the point of the tap, the phone and the laptop are the colour of the room, and words come out of the background. The two o's of "look" are a chameleon's eyes, and its tongue pulls the laptop in.
+- Record: `node v22phone.cjs shuffle | buy` (no order is sent), `node v22laptop.cjs scoop`, then `python3 edges18.py s_shuffle s_buy`. The marks of the recordings are written into `film22.html`, so a new recording needs new marks there.
+- Render: `node render22.cjs full`, then `python3 join16.py v22 oj-studio-scoop.mp4`.
