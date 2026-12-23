@@ -39,7 +39,7 @@ function build(){
   const px=el(o,'<div class="t" style="font:700 36px Sg;color:#fff;letter-spacing:-.02em"></div>');
   const e1=lines(o,'en','left:58px;top:146px;color:#fff',['your best photo','is a thumbnail'+DOT]),r1=lines(o,'ar','right:58px;top:416px;color:#fff',['أفضل صورك','مجرد صورة مصغّرة']);
   const e2=lines(o,'en','left:58px;top:146px;color:#fff',['show it','full size'+DOT]),r2=lines(o,'ar','right:58px;top:1590px;color:#fff',['اعرضها بحجمها الكامل']);r2.style.fontSize='92px';
-  const head=el(o,'<div class="a" style="left:0;top:0;width:1080px;height:418px;overflow:hidden"><img class="a" style="left:0;top:0;width:1080px;height:1920px" src="clips/p_visit/0000.jpg"></div>'),hi=head.firstChild;
+  const head=el(o,'<div class="a" style="left:0;top:0;width:1080px;height:418px;overflow:hidden"><img class="a" style="left:0;top:0;width:1080px;height:1920px" src="clips/p_visit/0000.jpg"></div>');
   PG.open.draw=T=>{
     const off=2700*(1-cl(T/1.5))**4;
     for(const[r,c,e]of tiles){const d=Math.hypot(r,c-2),k=1-io((T-1.62-d*.035)/.42),y=402+r*176+off;e.style.display=k<=0||y>1150||y<-170?'none':'block';e.style.transform=`translateY(${y}px) scale(${k})`;}
@@ -49,7 +49,7 @@ function build(){
     const m=out((T-1.95)/.35)*(1-io((T-3.95)/.25));rule.style.cssText+=`;left:${x+w/2-w*m/2}px;width:${w*m}px;top:${y+h+20}px;display:${m>.01?'block':'none'}`;px.textContent=Math.round(w)+' px';px.style.left=x+w/2-px.offsetWidth/2+'px';px.style.top=y+h+44+'px';px.style.opacity=m;
     e1.set(i=>1+io((T-2.3-i*.05)/.45));r1.set(i=>1+io((T-2.22-i*.05)/.42));
     e2.set(i=>out((T-2.75-i*.08)/.6)+io((T-3.92-i*.04)/.42));r2.set(()=>out((T-3.05)/.6)+io((T-3.9)/.35));
-    const hh=out((T-4.08)/.45);head.style.clipPath=`inset(0 0 ${(1-hh)*0}% 0)`;hi.style.transform=`translateY(${(1-hh)*-418}px)`;head.style.display=T>4.08?'block':'none';
+    const hh=out((T-4.08)/.45);head.style.transform=`translateY(${(1-hh)*-418}px)`;head.style.display=T>4.08?'block':'none';
   };
   for(const k in clips){const p=PG[k]=page('#0f0f0f');IMG[k]=el(p,'<img class="f">');}
   /* one link, not forty photos */
