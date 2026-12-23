@@ -91,7 +91,7 @@ const people=T=>{crowd.length=0;
   if(T<4.2)[1,3,0,2].forEach((c,j)=>{const x=-0+140-j*742+T*118,y=A[1]+170,h=CUT[c][1]*PS;move(P.sa[j],x,y,1);for(let i=0;i<10;i++)put(x+(i%5-2)*142+(R(i+j*9)-.5)*22,y+(i<5?-1:1)*(h/2+13),Math.PI/2,T*8.2+i*1.9+j,.85,j*20+i,COL[(i+j)%4]);});
   if(T>1.5&&T<4.4)CLOVER.forEach(([x,y,c],i)=>{const k=io((T-1.35-R(i)*.55)/.95),a=R(i+5)*6.28,d=(1-k)*(420+R(i+8)*300);put(K[0]+x+Math.sin(a)*d,K[1]+y-Math.cos(a)*d,k<.98?a+Math.PI:R(i+2)*6.28,d/22+i,k<.98&&k>.01?1:0,700+i,COL[c]);});
   /* the build: each slab comes up from below and drops into its place */
-  if(T>2.4&&T<ZE+.1)for(let c=0;c<5;c++){const t=cl((T-LAND[c]+1.75)/1.75),k=1-(1-t)**2.1,y=slotY(c)+(1-k)*(1200+c*70),l=1-io((T-LAND[c]+.14)/.2),n=SIDE(c),out_=io((T-LAND[c]-.05)/.55);if(T<TD-.001)move(P.sb[c],PB[0],y,l);else P.sb[c].style.display='none';
+  if(T>2.4&&T<ZE+.1)for(let c=0;c<5;c++){const t=cl((T-LAND[c]+1.75)/1.75),k=1-(1-t)**2.1,y=slotY(c)+(1-k)*(1200+c*70),l=1-io((T-LAND[c]+.14)/.2),n=SIDE(c),out_=io((T-LAND[c]-.05)/.55);if(T<TD-.001){move(P.sb[c],PB[0],y,l);P.sb[c].style.borderBottomLeftRadius=P.sb[c].style.borderBottomRightRadius=c===4?mix(76,18,l)+'px':18*l+'px';}else P.sb[c].style.display='none';
       const h=CUT[c][1]*PS;for(let i=0;i<n*2;i++){const s=i%2?1:-1,r=Math.floor(i/2),Y=y+(n===1?0:(r/(n-1)-.5)*(h-46)),X=PB[0]+s*(362+out_*(18+R(i+c*7)*62));put(X,Y,mix(0,-s*Math.PI/2,out_),(T<LAND[c]?y/26:X/20)+i*1.7,T<LAND[c]-.03?1:out_<.98?.6:0,40+c*14+i,COL[(c+r+(i%2)*2)%4]);}}
   /* the laptop is carried in; then the night shift pulls the dark over the square */
   if(T>TC&&T<TX+1.25){const x=C[0]+lapX(T),w=lapX(T)>3?1:0,off=io((T-B0-.15)/.8),ex=edgeX(T);
