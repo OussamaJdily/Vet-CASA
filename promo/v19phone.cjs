@@ -1,6 +1,6 @@
 // Records the store full screen on a phone at 60 fps, scrolled with the physics of a real finger:
 // a short drag that speeds up, a release, then a coast that slows down until the next touch.
-// node v19phone.cjs home | order     (nothing is ever sent: only GET requests pass)
+// node v19phone.cjs home | lang | order     (nothing is ever sent: only GET requests pass)
 const {chromium}=require('playwright'),fs=require('fs');
 const FPS=60,VW=432,VH=768,O='https://ombrine-one.vercel.app',TAU=.42;
 const src=fs.readFileSync(__dirname+'/v14capture.cjs','utf8'),i=src.indexOf('const VCLOCK='),VCLOCK=eval('('+src.slice(i+13,src.indexOf('\nasync function frame'))
@@ -21,7 +21,7 @@ async function swipe(y,c=1.1,td=.17+rnd()*.06){
   for(let i=1,F=Math.round((td+c)*FPS);i<=F;i++){const t=i/FPS,drag=v*Math.min(t,td)**2/(2*td),s=t<=td?drag:v*td/2+v*TAU*(1-Math.exp(-(t-td)/TAU));
     await to(y0+s);const k=t-td;touch=k<.1?{x:x+bend*Math.min(1,t/td),y:fy-(drag+Math.max(0,k)*v*.5)/VH,a:k<0?Math.min(1,t/.05):1-k/.1}:null;await frame();}
 }
-async function tap(l,mark,after){const r=await l.boundingBox(),x=r.x+r.width*.56,y=Math.min(VH-120,Math.max(140,r.y+r.height*.52));
+async function tap(l,mark,after){const r=await l.boundingBox(),x=r.x+r.width*.56,y=r.y+r.height*.52;
   for(let i=0;i<8;i++){touch={x:x/VW,y:y/VH,a:(i+1)/8,press:i/8};await frame();}
   marks[mark]=n;await p.touchscreen.tap(x,y);
   for(let i=0;i<10;i++){touch={x:x/VW,y:y/VH,a:1-i/10,press:1-i/10};await frame();}
@@ -34,6 +34,7 @@ async function wander(x,dx,s){const c=await p.context().newCDPSession(p),y=.56,t
   for(let i=1,F=Math.round(s*FPS);i<=F;i++){const u=i/F,q=x+dx*(1-(1-u)**2.2);await t('touchMove',q);touch={x:q,y,a:Math.min(1,i/5,(F-i+1)/6)};await frame();}await t('touchEnd');touch=null;}
 const R={
  async home(){await wait(.6);await wander(.8,-.52,.75);await wait(.55);await wander(.3,.36,.6);await wait(.45);await swipe(700,1.0);await swipe(1330,.75);await swipe(1980,.8);await swipe(2850,1.0);await swipe(3500,1.0);await swipe(4080,1.3);},
+ async lang(){await wait(.5);const c=t=>p.locator('button:visible').filter({hasText:new RegExp('^\\s*'+t+'\\s*$')}).first();await tap(c('Menu'),'menu',.8);await tap(c('العربية'),'arabic',.65);await tap(c('إغلاق'),'close',.9);await swipe(690,1.0);await swipe(1330,.9);await swipe(1980,1.0);},
  async order(){await wait(.5);const z=p.locator('main button').filter({hasText:/^\s*48\s*$/}).first(),q=await z.boundingBox(),y=await Y()+q.y-430;await swipe(y*.5,.55);await swipe(y,1.0);await tap(p.locator('main button').filter({hasText:/^\s*48\s*$/}).first(),'size',.35);
   await tap(p.locator('main button').filter({hasText:/أضف/}).first(),'bag',1.25);await tap(p.locator('a[href="/checkout"]').first(),'order',.1);}};
 (async()=>{const k=process.argv[2],b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY}});await open(b,k==='order'?'/products/corduroy-jacket-tobacco':'/');

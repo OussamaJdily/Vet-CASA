@@ -1,8 +1,8 @@
 // Records the store on a laptop screen at 60 fps, with a pointer and a trackpad:
 // a short drag that speeds up, a release, then a coast that slows down until the next touch.
-// node v19laptop.cjs ombrine     (nothing is ever sent: only GET requests pass)
+// node v19laptop.cjs ombrine | night     (nothing is ever sent: only GET requests pass)
 const {chromium}=require('playwright'),fs=require('fs');
-const FPS=60,VW=1440,VH=900,O={carter:'https://navarro-mu.vercel.app/work',ombrine:'https://ombrine-one.vercel.app/'},TAU=.42;
+const FPS=60,VW=1440,VH=900,O={carter:'https://navarro-mu.vercel.app/work',ombrine:'https://ombrine-one.vercel.app/',night:'https://ombrine-one.vercel.app/'},TAU=.42;
 const src=fs.readFileSync(__dirname+'/v14capture.cjs','utf8'),i=src.indexOf('const VCLOCK='),VCLOCK=eval('('+src.slice(i+13,src.indexOf('\nasync function frame'))
   .trim().replace(/;$/,'')+')');
 let p,name,n=0,meta=[],marks={},touch=null,seed=7;
@@ -37,6 +37,7 @@ const hold=async s=>{for(let i=0;i<Math.round(s*FPS);i++)await frame();};
 async function glide(y,c=1.0){const y0=await Y(),td=.14,d=y-y0,v=d/(td/2+TAU*(1-Math.exp(-c/TAU)));for(let i=1,F=Math.round((td+c)*FPS);i<=F;i++){const t=i/FPS;await to(y0+(t<=td?v*t*t/(2*td):v*td/2+v*TAU*(1-Math.exp(-(t-td)/TAU))));await frame();}}
 async function click(k,after){press=1;for(let i=0;i<5;i++)await frame();marks[k]=n;await p.mouse.click(mx,my);for(let i=0;i<5;i++)await frame();press=0;await hold(after);}
 const mid=async(l,fx=.5,fy=.5)=>{const r=await l.boundingBox();return[r.x+r.width*fx,r.y+r.height*fy];};
-const R={async ombrine(){await hold(.5);await p.mouse.down();await move(420,540,1.1);await p.mouse.up();await hold(.35);await p.mouse.down();await move(840,560,.8);await p.mouse.up();await hold(.2);await glide(1010,.95);await glide(2350,.95);await glide(3230,1.5);await glide(4800,1.15);await glide(5600,1.25);await glide(6400,1.5);}};
-(async()=>{const k=process.argv[2],b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY}});await open(b,k);await p.mouse.move(mx,my);await tick(20);start('d_'+k);await R[k]();
+const R={async night(){await hold(.35);const b=await p.evaluate(()=>{const e=[...document.querySelectorAll('button')].find(b=>/Nuit/.test((b.getAttribute('aria-label')||'')+b.textContent)&&b.getBoundingClientRect().width>0&&b.getBoundingClientRect().top<120),r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]});await move(b[0],b[1],.9);await hold(.12);await click('night',1.5);await move(900,520,.8);await glide(1010,1.0);await glide(2350,1.0);await glide(3230,1.2);},
+ async ombrine(){await hold(.5);await p.mouse.down();await move(420,540,1.1);await p.mouse.up();await hold(.35);await p.mouse.down();await move(840,560,.8);await p.mouse.up();await hold(.2);await glide(1010,.95);await glide(2350,.95);await glide(3230,1.5);await glide(4800,1.15);await glide(5600,1.25);await glide(6400,1.5);}};
+(async()=>{const k=process.argv[2],b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY}});await open(b,k);await p.mouse.move(mx,my);await tick(20);start('d_'+k);await R[k==='night'?'night':k]();
  fs.writeFileSync(`clips/${name}/meta.json`,JSON.stringify(meta));fs.writeFileSync(`clips/${name}/marks.json`,JSON.stringify(marks));console.log(name,n,n/FPS,JSON.stringify(marks));await b.close();})();

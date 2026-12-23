@@ -168,3 +168,9 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - Record: `node v19phone.cjs home`, `node v19phone.cjs order` (the Arabic store; no order is sent), `node v19laptop.cjs ombrine`, then `python3 edges18.py o_home o_order`.
 - Render: `node render19.cjs full`, then `python3 join16.py v19 oj-studio-ombrine-lookbook.mp4`.
 - Cormorant Garamond and Amiri in `assets/couture` are under the SIL Open Font License 1.1.
+
+## v20: the store
+
+- The website itself is the subject, in the colours of the logo: a home that moves, one click to dark mode, English and Arabic, checkout in three taps, on phone and laptop.
+- Record: `node v19phone.cjs home | lang | order`, `node v19laptop.cjs night`, then `python3 edges18.py o_home o_lang o_order`.
+- Render: `node render20.cjs full`, then `python3 join16.py v20 oj-studio-ombrine-store.mp4`.
