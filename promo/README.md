@@ -150,3 +150,8 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - Same phone recordings as v15, with a new opening, new hooks and a new ending in the logo colours only (ink, white, coral).
 - The dot of the logo carries every transition: it floods the frame from the question mark, opens as a lens on the site, scrolls and taps, then closes "oj." which opens into "oussama jdily studio."
 - `film16.html`; `node render16.cjs full && python3 join16.py v16 oj-studio-the-dot-36s.mp4` renders 1080x1920, 60 fps, no sound, with motion blur on the graphics.
+
+## v17: the dot, Yassine Amrani
+
+- Same system as v16 for the second portfolio: `v17capture.cjs home | contact`, `film17.html`, `render17.cjs`, then `python3 join16.py v17 oj-studio-yassine-33s.mp4`.
+- The hero's photo ring turns very slowly on the site, so its clock runs up to five times faster while the page is still.
