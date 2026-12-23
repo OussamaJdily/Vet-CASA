@@ -186,3 +186,9 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - For the Scoop store, whose home page changes colour with every shuffle. The whole film takes the colour of the page: the background turns scale by scale from the point of the tap, the phone and the laptop are the colour of the room, and words come out of the background. The two o's of "look" are a chameleon's eyes, and its tongue pulls the laptop in.
 - Record: `node v22phone.cjs shuffle | buy` (no order is sent), `node v22laptop.cjs scoop`, then `python3 edges18.py s_shuffle s_buy`. The marks of the recordings are written into `film22.html`, so a new recording needs new marks there.
 - Render: `node render22.cjs full`, then `python3 join16.py v22 oj-studio-scoop.mp4`.
+
+## v23: the queue
+
+- For the QUEUE store. One shot from above: people queue across a square, and the phone lying on the floor is the door of the store. The page's own countdown runs out, the doors open and the square rushes in. The person in coral is the dot of the logo. People are drawn on a canvas in `film23.html` from the time alone, so any frame can be rendered by itself.
+- Record: `node v23phone.cjs drop | order` (the clock of the recorded browser is set to just before the drop; no order is sent), `node v23laptop.cjs queue`, then `python3 edges18.py u_drop u_order`.
+- Render: `node render23.cjs full`, then `python3 join16.py v23 oj-studio-queue.mp4`.
