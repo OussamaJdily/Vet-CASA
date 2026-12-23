@@ -6,6 +6,6 @@ def f(p):
     return [np.median(np.concatenate([r[:,4:16],r[:,-16:-4]],1).reshape(-1,3),0).tolist() for r in(a[:6],a[-6:])]
 if __name__=='__main__':
     with ProcessPoolExecutor() as e:
-        for c in('p_visit','p_talk','y_home','y_contact'):
-            x=np.array(list(e.map(f,sorted(glob.glob(f'clips/{c}/[0-9]*.jpg')),chunksize=20)));k=4
+        for c,n in(('p_visit',333),('p_talk',150),('y_home',454),('y_contact',132)): # up to the tap: what follows is the next page
+            x=np.array(list(e.map(f,sorted(glob.glob(f'clips/{c}/[0-9]*.jpg'))[:n],chunksize=20)));k=4
             json.dump(np.stack([x[max(0,i-k):i+k+1].mean(0) for i in range(len(x))]).round().astype(int).tolist(),open(f'clips/{c}/edge.json','w'))
