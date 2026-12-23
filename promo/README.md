@@ -174,3 +174,9 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - The website itself is the subject, in the colours of the logo: a home that moves, one click to dark mode, English and Arabic, checkout in three taps, on phone and laptop.
 - Record: `node v19phone.cjs home | lang | order`, `node v19laptop.cjs night`, then `python3 edges18.py o_home o_lang o_order`.
 - Render: `node render20.cjs full`, then `python3 join16.py v20 oj-studio-ombrine-store.mp4`.
+
+## v21: the razor cut
+
+- For the barbershop site, in the colours of the logo. One idea: "cut the calls", and a razor line slices each scene in two; the halves slide apart and the next scene is behind them.
+- Record: `node v21phone.cjs home | book` (the form is filled in, nothing is sent), `node v21laptop.cjs barber`, then `python3 edges18.py --skip=14 b_home b_book`.
+- Render: `node render21.cjs full`, then `python3 join16.py v21 oj-studio-barbor.mp4`.
