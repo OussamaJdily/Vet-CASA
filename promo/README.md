@@ -205,3 +205,10 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - Gelato: `gelato_blender.py vanilla|pistachio|strawberry|lemon|blueberry|peach|cone|cherry pixels samples out.png` (needs `bpy` and `numpy`), saved as `assets/gelato/*.webp`.
 - Record: `node v26phone.cjs home`, `node v26laptop.cjs home`, then `python3 edges18.py g_home`. The order is the `s_buy` recording of v22 (no order is sent).
 - Render: `node render26.cjs full`, then `python3 join16.py v26 oj-studio-scoop-2.mp4`.
+
+## v27: always open
+
+- The Scoop store again, without the gelato: the store is the subject. A painted rolling shutter ("your shop closes at 8.") goes up on the store standing on a shop counter ("this one never does."). The clock runs from 20:00 to 03:05 and the room goes dark while the laptop keeps scrolling, an order comes in ("sold while you sleep."), and the shutter comes down with "now open yours.".
+- Shutter and counter: `shop_blender.py shutter assets/shop/lettering-hook.png 48 out.png`, `shop_blender.py counter - 64 out.png` (needs `bpy` and `numpy`), saved as `assets/shop/*.webp`.
+- Record: `node v27phone.cjs home`, `node v27laptop.cjs home`, then `python3 edges18.py h_home`. The order is the `s_buy` recording of v22 (no order is sent).
+- Render: `node render27.cjs full`, then `python3 join16.py v27 oj-studio-scoop-open.mp4`.
