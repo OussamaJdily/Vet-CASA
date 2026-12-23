@@ -233,3 +233,9 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - Mount and room: `slides_blender.py mount|room samples out.png` (needs `bpy` and `numpy`, uses helpers of `darkroom_blender.py`), saved as `assets/slides/*.webp`. The room is lit in white; `film30.html` multiplies it by the projected light.
 - Recordings: `p_visit` and `p_talk` (`v15capture.cjs`), `d_carter` (`v18capture.cjs`), then `python3 edges18.py p_talk`. The film stops on the tap on "Book a shoot"; nothing is sent.
 - Render: `node render30.cjs full`, then `python3 join16.py v30 oj-studio-carter-slides.mp4`.
+
+## v31: the frame
+
+- Yassine Amrani's portfolio as a brand promo, no film set: flat pages in the colours of the logo, big type, and the four corners of a viewfinder that hold every subject in turn. Hook: "still sending your photos on whatsapp?" over a photo that loses quality each time it is sent. Then "send one link.", which opens into the site; phone, laptop, four kinds of work, "one tap to book you.", "you're next."
+- Recordings: `y_home`, `y_contact` (run `python3 edges18.py` on both) and `d_yassine`. The film stops on the tap on "Send email"; nothing is sent.
+- Render: `node render31.cjs full`, then `python3 join16.py v31 oj-studio-yassine-frame.mp4`.
