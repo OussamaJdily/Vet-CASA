@@ -37,7 +37,7 @@ const src=(c,i)=>`clips/${c}/${String(Math.max(0,i)).padStart(4,'0')}.jpg`;
 const load=async(p,s)=>{if(p.s!==s){p.s=s;p.im.src=s;await p.im.decode();}};
 function build(){
   P.a=page(GR,1);P.b=page(CO,2);P.c=page(GR,3);P.ring=page(CO,4);P.v=page(INK,5);P.v.im=el(P.v,'<img class="f">');
-  P.h=page(CO,6);P.ring2=page(INK,7);P.n=page(INK,8);P.n.im=el(P.n,'<img class="f">');P.k=page(GR,9);P.t=page(INK,10);P.t.im=el(P.t,'<img class="f">');P.e=page(GR,11);P.y=page(CO,12);
+  P.h=page(CO,6);P.ring2=page(INK,7);P.n=page(INK,8);P.n.im=el(P.n,'<img class="f">');P.k=page(GR,9);P.t=page(INK,10);P.t.im=el(P.t,'<img class="f">');P.t.cv=el(P.t,'<div class="a" style="left:0;top:0;width:1080px;height:56px;background:rgb(237, 234, 227)"></div>');P.e=page(GR,11);P.y=page(CO,12);
   for(const k in P){P[k].style.display='block';}
   const dot=(c)=>`<i class="o" style="background:${c}"></i>`;
   P.a.t=text(P.a,'en',470,['still','sending','clients','your',`instagram<u style="text-decoration:none;color:${CO}">?</u>`],'#fff');
@@ -60,7 +60,7 @@ function build(){
 const clip=(p,d,r)=>p.style.clipPath=d?`circle(${r}px at ${d.x}px ${d.y}px)`:'none';
 const cur=T=>T>=T0&&T<=TAP?['p_visit',Math.round((T-T0)*FPS),'v']:T>=B0&&T<SW1?['p_visit',V2+Math.round((T-B0)*FPS),'n']:T>=SW2+J&&T<=TAP2?['p_talk',Math.round((T-C0)*FPS),'t']:null;
 const LENS=.85;
-window.pure=T=>{const c=cur(T);if(!c||T<L1+LENS||(T>=B0&&T<L2+LENS)||T>TAP-.001&&T<B0||T>TAP2-.001)return null;const m=META[c[0]][c[1]];return m&&m.a>.01?null:src(c[0],c[1]);};
+window.pure=T=>{const c=cur(T);if(!c||c[0]==='p_talk'&&T-C0<.55||T<L1+LENS||(T>=B0&&T<L2+LENS)||T>TAP-.001&&T<B0||T>TAP2-.001)return null;const m=META[c[0]][c[1]];return m&&m.a>.01?null:src(c[0],c[1]);};
 /* moments with fast graphics, drawn several times per frame for real motion blur */
 window.blur=T=>[[0,1],[F1-.05,F1+1.35],[F2-.05,F2+.95],[S3-.05,L1+LENS],[TAP-.02,TAP+1.1],[L2-.5,L2+LENS],[TAP2-.02,TAP2+1],[CL-.4,CL+.95],[MO-.05,MO+1.6]].some(([a,b])=>T>=a&&T<=b);
 /* a coloured ring runs outwards and the next picture is inside it */
@@ -76,7 +76,7 @@ window.render=async T=>{
   if(T>=L2&&T<SW1+J){const s=mix(1,1.03,(T-TAP)/3.2),d={x:540+(D.h.x-540)*s,y:960+(D.h.y-960)*s,r:D.h.r*s};const v=T-L2;await load(P.n,src('p_visit',Math.min(V,V2+Math.round((T-B0)*FPS))));
     if(v<LENS){const R=mix(d.r,2100,io(v/(LENS-.05))),q=mix(0,2100,io((v-.07)/(LENS-.07)));on(P.ring2);clip(P.ring2,d,R);on(P.n);clip(P.n,d,q);}else{on(P.n);clip(P.n,null);}}
   if(T>=SW1&&T<SW2+J){const g=sw(T-SW1);on(P.k);P.n.style.transform=`translateY(${-1920*g}px)`;P.k.style.transform=`translateY(${1920*(1-g)}px)`;}
-  if(T>=SW2&&T<TAP2+.55){const g=sw(T-SW2);on(P.t);await load(P.t,src('p_talk',Math.min(K-1,Math.round((T-C0)*FPS))));P.t.style.transform=`translateY(${1920*(1-g)}px)`;if(g<1)P.k.style.transform=`translateY(${-1920*g}px)`;}
+  if(T>=SW2&&T<TAP2+.55){const g=sw(T-SW2);on(P.t);await load(P.t,src('p_talk',Math.min(K-1,Math.round((T-C0)*FPS))));P.t.style.transform=`translateY(${1920*(1-g)}px)`;P.t.cv.style.display=T-C0<.55?'block':'none';if(g<1)P.k.style.transform=`translateY(${-1920*g}px)`;}
   if(T>=TAP2&&T<CL+.75){const u=T-TAP2,m=META.p_talk[K-1],d={x:m.x*1080,y:m.y*1920,r:34},g=T-CL+.36;on(P.y);clip(P.y,u<.55?d:null,grow(d,io(u/.55)));P.y.t.set(i=>out((u-.3-i*.09)/.65)+(g>0?io((g-i*.03)/.4):0));P.y.r.set(()=>out((u-.5)/.65)+(g>0?io(g/.4):0));}
   if(T>=CL){const e=P.e,u=T-CL,v=T-MO,{k,X,Y}=e.K,s=1.08,ox=540-595*1.313*s/2,oy=560,d0={x:ox+1.189*595*s,y:oy+.6758*714*s,r:.1244*595*s},d1={x:X+749*k,y:Y+.9517*569*k,r:22.5*k},m=io(v/.75),mo=io(v/.6),mx=io((v-.24)/.58),ms=(a,b)=>Math.exp(mix(Math.log(a),Math.log(b),mo));on(e);
     if(u<.7){const c=io(u/.68);on(P.y);clip(P.y,{x:mix(540,d0.x,c),y:mix(960,d0.y,c)},Math.exp(mix(Math.log(1250),Math.log(d0.r),c)));e.d.style.display='none';}
