@@ -144,3 +144,9 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - `v15capture.cjs visit | about | talk` records the site full screen on a phone at 60 fps with finger physics (drag, release, coast).
 - `film15.html` joins the recordings and the text pages with the same swipe. The tap on the last button leaves the dot that closes the logo.
 - `node render15.cjs full && sh join15.sh oj-studio-one-scroll-40s.mp4` renders 1080x1920, 60 fps, no sound.
+
+## v16: the dot
+
+- Same phone recordings as v15, with a new opening, new hooks and a new ending in the logo colours only (ink, white, coral).
+- The dot of the logo carries every transition: it floods the frame from the question mark, opens as a lens on the site, scrolls and taps, then closes "oj." which opens into "oussama jdily studio."
+- `film16.html`; `node render16.cjs full && python3 join16.py v16 oj-studio-the-dot-36s.mp4` renders 1080x1920, 60 fps, no sound, with motion blur on the graphics.
