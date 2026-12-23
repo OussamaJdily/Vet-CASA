@@ -137,3 +137,10 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - `film14.html` is the film. The coral dot of the logo is the cursor, then lands as the full stop of "oussama jdily studio."
 - `node render14.cjs oj full && python3 join14.py oj oj-studio-carter-36s.mp4` renders 1080x1920, 30 fps, no sound.
 - Logo and title font are in `assets/oj/`.
+
+## v15: the whole film is one scroll
+
+- Five seconds of motion graphics: a feed of thumbnails, one photo grows and becomes the hero of the site.
+- `v15capture.cjs visit | about | talk` records the site full screen on a phone at 60 fps with finger physics (drag, release, coast).
+- `film15.html` joins the recordings and the text pages with the same swipe. The tap on the last button leaves the dot that closes the logo.
+- `node render15.cjs full && sh join15.sh oj-studio-one-scroll-40s.mp4` renders 1080x1920, 60 fps, no sound.
