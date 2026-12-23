@@ -198,3 +198,9 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - For the Kreavik site. The same view from above as v23, with a crew in the four colours of the site: they carry the page in as five slabs and set it into the phone, the night shift pulls the dark theme over the laptop, and at the end they line up as the logo. The slabs are cut from the first recorded frame, so the built page and the live page match.
 - Record: `node v24phone.cjs site | arabic`, `node v24laptop.cjs light` and `node v24laptop.cjs dark` (the same moves twice, so frame n of one lies over frame n of the other; no message is sent), then `python3 edges18.py k_site k_arabic`.
 - Render: `node render24.cjs full`, then `python3 join16.py v24 oj-studio-kreavik.mp4`.
+
+## v25: the pour
+
+- For the Ferea cafe site. A cold, empty phone is filled with coffee like a glass; the full glass is the site's own loading screen, which then opens. The coffee is one WebGL shader in `film25.html` (a pool, a stream and drops joined into one body), driven by the time alone, and it also carries the scene changes and turns into the coral of the logo.
+- Record: `node v25phone.cjs home | order`, `node v25laptop.cjs home` (nothing is sent), then `python3 edges18.py f_home f_order`.
+- Render: `node render25.cjs full`, then `python3 join16.py v25 oj-studio-ferea.mp4`.
