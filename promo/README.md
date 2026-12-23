@@ -155,3 +155,9 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 
 - Same system as v16 for the second portfolio: `v17capture.cjs home | contact`, `film17.html`, `render17.cjs`, then `python3 join16.py v17 oj-studio-yassine-33s.mp4`.
 - The hero's photo ring turns very slowly on the site, so its clock runs up to five times faster while the page is still.
+
+## v18: phone and laptop
+
+- One film for both portfolios, `film18.html?s=carter|yassine`: the site on a phone, then on a laptop, then the contact page on the phone, on the colours of the logo (ink, coral, white).
+- Record with `v15capture.cjs visit|talk`, `v17capture.cjs home|contact` (phone) and `v18capture.cjs carter|yassine` (laptop), then `python3 edges18.py` (page colours for the rounded ends of the phone).
+- Render: `node render18.cjs carter full`, then `python3 join16.py v18_carter oj-studio-carter-phone-laptop.mp4`; the same with `yassine`.
