@@ -219,3 +219,10 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - Tray, wall, safelight and peg: `darkroom_blender.py tray|room|lamp|peg samples out.png` (needs `bpy` and `numpy`), saved as `assets/darkroom/*.webp`. They are lit in white; the film multiplies them by the red light. The liquid, the sheet and the development are a shader in `film28.html`.
 - Recordings: `y_home` and `y_contact` (`v17capture.cjs`), `d_yassine` (`v18capture.cjs`), then `python3 edges18.py y_contact`. No email is sent.
 - Render: `node render28.cjs full`, then `python3 join16.py v28 oj-studio-yassine-darkroom.mp4`.
+
+## v29: the billboard
+
+- The OBJ agency site, for freelancers and advertising agencies: "you advertise everyone." / "except yourself." on a tall board at night whose face is made of fifteen turning blades. The blades turn to the site itself, the camera goes into it, and every other sentence is a poster on the same board; the laptop and the phone stand on its walkway. The last turn is plain coral and becomes the dot of the logo.
+- The board: `billboard_blender.py samples out.png` (needs `bpy` and `numpy`, uses helpers of `darkroom_blender.py`), saved as `assets/billboard/board.webp`. The blades and posters are drawn in `film29.html`.
+- Recordings: `node v29phone.cjs home`, `node v29phone.cjs test`, `node v29laptop.cjs home`, then `python3 edges18.py o_home` and `o_test`. The seven questions of the test are answered in the page; no contact form is filled or sent.
+- Render: `node render29.cjs full`, then `python3 join16.py v29 oj-studio-obj-billboard.mp4`.
