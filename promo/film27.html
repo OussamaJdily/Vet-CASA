@@ -95,7 +95,7 @@ const clock=v=>{const m=Math.floor(v),f=v-m,h=Math.floor(m/60),mm=m%60,o=mm%10,t
   [[Math.floor(H(h)/10),Math.floor(H(h+1)/10),c3],[H(h)%10,H(h+1)%10,c2],[t,(t+1)%6,c1],[o,(o+1)%10,cf]].forEach(([a,b,u],i)=>{const e=io(u);P.dg[i][0].textContent=a;P.dg[i][1].textContent=b;P.dg[i][0].style.transform=`translateY(${-300*e}px)`;P.dg[i][1].style.transform=`translateY(${300*(1-e)}px)`;});};
 window.render=async T=>{
   P.y.style.display=P.e.style.display='none';P.y.style.clipPath='none';P.y.style.opacity=1;$t().style.display='none';let tp=null;
-  const live=T<CL+.1,[S,k]=sy(T),A=T<D1,B=T>=D1&&T<TX+.95,D=T>TX&&T<D2+.02,n=T<D1?0:T<TX?.86*io((T-B0-.3)/(TX-B0-1.2)):.86,ink=rgbm([26,19,17],[255,255,255],cl((n-.22)/.3));
+  const live=T<CL+.1,[S,k]=sy(T),A=T<D1,B=T>=D1&&T<TX+.95,D=T>TX&&T<D2+.02,n=T<D1?0:T<TX?.86*io((T-B0-.3)/(TX-B0-1.2)):.86,ink=rgbm([26,19,17],[255,255,255],cl((n-.30)/.10));
   P.sh.forEach((e,i)=>{if(show(e,live&&i===k&&S<2050)){const j=T<OP1+UP&&T>D1-.1||T>D2-.1?0:0;e.style.transform=`translateY(${-S+j}px)`;}});
   if(show(P.ed,live&&S>4&&S<2050))P.ed.style.transform=`translateY(${1915-S}px)`;
   show(P.rm,live&&T<D2+.02);show(P.nt,live&&T<D2+.02&&n>0);P.nt.style.opacity=n;
