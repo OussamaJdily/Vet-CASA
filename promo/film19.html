@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8"><title>Ombrine, the lookbook</title>
+<style>
+@font-face{font-family:Co;src:url(assets/couture/cormorant-garamond-latin-600-italic.woff2);font-weight:600}
+@font-face{font-family:Am;src:url(assets/couture/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Sg;src:url(assets/oj/space-grotesk-700.woff2);font-weight:700}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#14110e}
+.pg{position:absolute;inset:0;overflow:hidden;display:none}.st{position:absolute;top:0;width:271px;height:1920px;overflow:hidden}.st img{position:absolute;top:0;width:1080px;height:1920px}
+.a{position:absolute}.t{position:absolute;white-space:nowrap;font-size:100px}.en{font-family:Co;font-weight:600;letter-spacing:-.025em;line-height:.9}.ar{font-family:Am,Co;font-weight:700;line-height:1.32;direction:rtl}
+.l{display:block;overflow:hidden;width:max-content}.en .l{padding:.06em .12em .24em .04em;margin-bottom:-.3em}.ar .l{padding:.3em .06em .1em;margin-bottom:-.52em}.ar{margin-top:-.3em}.l b{display:block;font-weight:inherit}
+.m{position:absolute;filter:drop-shadow(0 30px 34px #0006)}#touch{position:absolute;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;background:#14110e66;border:3px solid #fffc;box-shadow:0 4px 18px #0004;z-index:99;display:none}
+.ph{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+.ph .rim{position:absolute;left:-44px;top:-154px;width:1168px;height:2142px;border-radius:176px;background:linear-gradient(100deg,#5a5a5e,#1d1d1f 7%,#2c2c2e 50%,#151517 93%,#6b6b70);box-shadow:0 90px 130px -30px #0009,0 20px 40px #0005}
+.ph .bz{position:absolute;left:-34px;top:-144px;width:1148px;height:2122px;border-radius:166px;background:#050505}
+.ph .sc{position:absolute;left:0;top:-110px;width:1080px;height:2054px;border-radius:134px;overflow:hidden}.ph .up{position:absolute;left:0;top:0;width:1080px;height:111px}.ph .dn{position:absolute;left:0;bottom:0;width:1080px;height:25px}
+.ph img{position:absolute;left:0;top:110px;width:1080px;height:1920px}.ph .isl{position:absolute;left:390px;top:30px;width:300px;height:62px;border-radius:40px;background:#000}
+.ph .tm{position:absolute;left:96px;top:34px;font:700 44px Sg;letter-spacing:-.02em}.ph .bt{position:absolute;right:96px;top:44px;width:72px;height:34px;border:4px solid;border-radius:11px;padding:4px}.ph .bt:before{content:"";display:block;width:80%;height:100%;border-radius:4px;background:currentColor}
+.lt{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 985px}
+.lid{position:absolute;left:44px;top:650px;width:992px;height:640px;border-radius:30px 30px 6px 6px;background:#0a0a0b;box-shadow:inset 0 0 0 3px #a9abb0,inset 0 0 0 5px #2a2a2c;transform-origin:50% 100%}
+.lid .cam{position:absolute;left:492px;top:13px;width:8px;height:8px;border-radius:50%;background:#26262a}.lid .in{position:absolute;left:20px;top:30px;width:952px;height:595px;overflow:hidden;border-radius:6px;background:#111}.lid .in img{position:absolute;left:0;top:0;width:952px;height:595px}
+.base{position:absolute;left:-8px;top:1288px;width:1096px;height:30px;border-radius:4px 4px 26px 26px;background:linear-gradient(#f1f2f4,#c6c8cc 38%,#8b8d92 82%,#5d5f64);box-shadow:0 46px 60px -8px #000a}.base:before{content:"";position:absolute;left:463px;top:0;width:170px;height:12px;border-radius:0 0 12px 12px;background:linear-gradient(#8d8f94,#b9bbc0)}
+</style><body><script>
+const FPS=60,INK='#14110e',BONE='#ece8e2',OX='#651420',NAVY='#1b2745',COG='#a4501f',CAM='#c9935a';
+const cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,x)=>a+(b-a)*x,io=x=>(x=cl(x))<.5?8*x**4:1-(-2*x+2)**4/2,out=x=>1-(1-cl(x))**4;
+const el=(p,h)=>{const d=document.createElement('div');d.innerHTML=h;const e=d.firstElementChild;p.appendChild(e);return e;};
+const src=(c,i)=>`clips/${c}/${String(Math.max(0,i)).padStart(4,'0')}.jpg`;
+/* ---- timing ---- */
+const A2=.72,A3=1.38,B=2.05,C=3.85,D=4.8,T0=D+.3,NH=604,Z0=T0+2.55,ZD=1.2,E=T0+NH/FPS-.05,F=E+2.75,B0=F+.55,ND=663,G=B0+ND/FPS-.1,C0=G+.5,NO=302,H=C0+NO/FPS-.02,I=H+2.35,DUR=I+3.9;
+const HOURS=[0,0,0]; // laptop frames where the day turns: filled from the recording
+const P={},META={},EDGE={};
+/* a page of cloth: four lengths that slide in, one down, one up */
+const page=(col,z,pic)=>{const p=el(document.body,`<div class="pg" style="z-index:${z}"></div>`);p.s=[0,1,2,3].map(i=>el(p,`<div class="st" style="left:${270*i}px;background:${col}">${pic?`<img style="left:${-270*i}px">`:''}</div>`));p.w=el(p,'<div class="a" style="inset:0"></div>');return p;};
+const cloth=(p,u)=>{p.style.display=u<0?'none':'block';p.s.forEach((s,i)=>s.style.transform=`translateY(${(i%2?1:-1)*1925*(1-io((u-i*.055)/.58))}px)`);};
+const text=(p,cls,y,L,col,W=964,max=999,x=56)=>{const e=el(p.w,`<div class="t ${cls}" style="${cls==='en'?'left':'right'}:${x}px;top:${y}px;color:${col}">${L.map(s=>`<span class="l"><b>${s}</b></span>`).join('')}</div>`),b=[...e.querySelectorAll('b')];p.style.display='block';
+  const w=Math.max(...b.map(i=>i.getBoundingClientRect().width));e.style.fontSize=Math.min(max,100*W/w)+'px';e.set=f=>b.forEach((n,i)=>n.style.transform=`translateY(${(1-f(i))*130}%)`);return e;};
+const model=(p,n,h,x,y)=>{const e=el(p.w,`<img class="m" src="assets/looks/${n}.webp" style="height:${h}px;left:${x}px;top:${y}px">`);return e;};
+const load=async(im,s)=>{if(im.k!==s){im.k=s;im.src=s;await im.decode();}};
+const phone=p=>{const e=el(p.w,'<div class="ph"><div class="rim"></div><div class="bz"></div><div class="sc"><div class="up"></div><div class="dn"></div><img><div class="isl"></div><div class="tm">9:41</div><div class="bt"></div></div></div>'),q=c=>e.querySelector(c);p.ph=e;p.im=q('img');p.up=q('.up');p.dn=q('.dn');p.st=[q('.tm'),q('.bt')];p.st.forEach(x=>x.style.color=INK);};
+const PS=.7,PY=1130;
+const place=(p,z,c,f,dy=0)=>{const k=mix(1,PS,z);p.ph.style.transform=`translateY(${mix(0,PY-960,z)+dy}px) scale(${k})`;const e=EDGE[c][Math.min(EDGE[c].length-1,f)];p.up.style.background=`rgb(${e[0]})`;p.dn.style.background=`rgb(${e[1]})`;p.at=(x,y)=>[540+(x*1080-540)*k,mix(960,PY,z)+dy+(y*1920-960)*k,k];};
+function build(){
+  P.a=page(OX,1);P.a2=page(NAVY,2);P.a3=page(COG,3);P.at=page('transparent',4);P.b=page(BONE,5);P.c=page(INK,6);P.dp=page(BONE,7,true);P.d=page(CAM,8);
+  P.e=page(NAVY,9);P.f=page('#93a7bf',10);P.f2=page('#d6a63a',11);P.f3=page('#37264a',12);P.f4=page('transparent',13);P.g=page(COG,14);P.h=page(OX,15);P.i=page(INK,16);
+  for(const k in P)P[k].style.display='block';
+  P.at.t=text(P.at,'en',110,['Beautiful','clothes.'],BONE,890);P.at.m=[model(P.at,'m11',1560,565,520),model(P.at,'m0',1560,540,520),model(P.at,'m10',1460,400,540)];P.at.r=text(P.at,'ar',1330,['ملابس','جميلة'],BONE,999,160,650);
+  P.b.t=text(P.b,'en',400,['Does your','store match','them?'],INK);P.b.r=text(P.b,'ar',1180,['هل يليق بها','متجرك؟'],OX,964,190);
+  P.c.t=text(P.c,'en',640,['Now it does.'],BONE);P.c.r=text(P.c,'ar',900,['الآن، نعم'],CAM,964,170);
+  P.d.s.forEach(s=>s.style.background=CAM);phone(P.d);P.d.t=text(P.d,'en',78,['Every look, one thumb.'],INK);P.d.r=text(P.d,'ar',196,['كل إطلالة بلمسة إصبع'],INK,964,78);
+  P.e.t=text(P.e,'en',110,['Sold by the piece,','or the whole look.'],BONE);P.e.r=text(P.e,'ar',1640,['قطعة قطعة، أو الإطلالة كاملة'],CAM);
+  P.e.o=[['trousers',449,[405,870,.62],[655,500,.82],'Trousers','8,550'],['loafer',953,[352,1490,.4],[70,1240,.52],'Loafers','8,950'],['jacket',787,[300,440,.62],[60,500,.66],'Jacket','18,250']].map(([n,w,a,b,l,pr])=>{const e=el(P.e.w,`<img class="m" src="assets/looks/${n}.webp" style="left:0;top:0;width:${w}px;transform-origin:0 0">`),h={trousers:1167,loafer:441,jacket:965}[n];
+    const t=el(P.e.w,`<div class="a" style="left:${b[0]+10}px;top:${b[1]+h*b[2]+16}px;font:600 44px Co;color:${BONE};white-space:nowrap">${l} <span style="opacity:.7">${pr} DH</span></div>`);return{e,a,b,t};});
+  const F4=P.f4;F4.lt=el(F4.w,'<div class="lt"><div class="base"></div><div class="lid"><div class="cam"></div><div class="in"><img></div></div></div>');F4.im=F4.lt.querySelector('img');
+  F4.x=[[['A shop window,','on the laptop.'],['واجهة متجر','على الحاسوب'],INK],[['Morning'],['صباحاً'],INK],[['Noon'],['ظهراً'],INK],[['Night'],['مساءً'],BONE]].map(([a,b,c],i)=>[text(F4,'en',i?230:190,a,c,964,i?330:999),text(F4,'ar',i?1440:1420,b,c,964,i?210:150)]);
+  phone(P.g);P.g.x=[[['In their language.'],['يطلبون بلغتهم']],[['Cash on delivery.'],['والدفع عند الاستلام']]].map(([a,b])=>[text(P.g,'en',78,a,BONE,900,118),text(P.g,'ar',200,b,BONE,964,82)]);
+  P.h.t=text(P.h,'en',120,['Dress','your store.'],BONE);P.h.r=text(P.h,'ar',640,['ألبِس متجرك ما يليق به'],CAM);P.h.m=[['m4',1080,-70],['m0',1090,250],['m11',1100,410],['m3',1030,690],['m10',1040,770]].map(([n,h,x])=>model(P.h,n,h,x,1960-h));
+  P.i.r=[[0,150],[150,388],[388,569]].map(([a,b])=>{const k=.82,e=el(P.i.w,`<div class="a" style="overflow:hidden;left:130px;top:${520+a*k}px;width:${1000*k}px;height:${(b-a)*k}px"><img class="a" src="assets/oj/studio.png" style="left:0;top:${-a*k}px;width:${1000*k}px"></div>`);return[e.firstChild,(b-a)*k];});
+  P.i.d=el(P.i.w,`<div class="a" style="left:${130+(749-22.5)*.82}px;top:${520+(541.5-22.5)*.82}px;width:${45*.82}px;height:${45*.82}px;border-radius:50%;background:#ff4d55"></div>`);
+  P.i.t=text(P.i,'en',1070,['Online stores for fashion brands'],BONE,820,999,130);P.i.q=text(P.i,'ar',1150,['متاجر إلكترونية لعلامات الأزياء'],BONE,820,74,130);P.i.ln=el(P.i.w,`<div class="a" style="left:130px;top:1310px;width:820px;height:2px;background:${CAM};transform-origin:0 0"></div>`);
+  P.i.c=text(P.i,'en',1350,['Comment STORE'],CAM,820,104,130);P.i.g=text(P.i,'ar',1460,['اكتب STORE في التعليقات'],CAM,820,74,130);
+  el(document.body,'<div id="touch"></div>');
+}
+const fh=T=>Math.max(0,Math.min(NH-1,Math.round((T-T0)*FPS))),fd=T=>Math.max(0,Math.min(ND-1,Math.round((T-B0)*FPS))),fo=T=>Math.max(0,Math.min(NO-1,Math.round((T-C0)*FPS)));
+window.pure=T=>{if(T<D+.8||T>=Z0-.02)return null;const f=fh(T),m=META.o_home[f];return m&&m.a>.01?null:src('o_home',f);};
+window.blur=T=>[[0,2.8],[B-.02,B+1.2],[C-.02,C+.9],[D-.02,D+.8],[Z0,Z0+ZD],[E-.02,E+1.9],[F-.02,F+1.3],[B0+HOURS[0]/60-.1,B0+HOURS[0]/60+.9],[B0+HOURS[1]/60-.1,B0+HOURS[1]/60+.9],[B0+HOURS[2]/60-.1,B0+HOURS[2]/60+.9],[G-.02,G+1.1],[H-.02,H+1.5],[I-.02,I+1.3]].some(([a,b])=>T>=a&&T<=b);
+const show=(p,v)=>p.style.display=v?'block':'none';
+window.render=async T=>{for(const k in P)show(P[k],false);let tp=null;
+  if(T<B+.8){cloth(P.a,9);cloth(P.a2,T-A2);cloth(P.a3,T-A3);show(P.at,true);P.at.w.style.transform='none';
+    P.at.t.set(i=>1);P.at.r.set(i=>i<1?1:out((T+.25)/.6));P.at.m.forEach((m,i)=>{const a=[-9,A2,A3][i],b=[A2,A3,99][i],q=io((T-a-.02)/.6),o=io((T-b-.02)/.6);m.style.transform=`translateX(${(1-q)*1000-o*1250}px) scale(${1+.02*Math.min(1,cl(T-a))})`;});}
+  if(T>=B&&T<C+.8){const u=T-B;cloth(P.b,u);P.b.t.set(i=>out((u-.36-i*.09)/.7));P.b.r.set(i=>out((u-.62-i*.09)/.7));P.b.w.style.transform=`scale(${1+.02*u/2})`;}
+  if(T>=C&&T<D+.8){const u=T-C;cloth(P.c,u);P.c.t.set(()=>out((u-.3)/.6));P.c.r.set(()=>out((u-.42)/.6));}
+  if(T>=D&&T<Z0){const f=fh(T),s=src('o_home',f);cloth(P.dp,T-D);await Promise.all(P.dp.s.map(x=>load(x.firstElementChild,s)));}
+  if(T>=Z0&&T<E+.8){const f=fh(T),z=io((T-Z0)/ZD);cloth(P.d,9);await load(P.d.im,src('o_home',f));place(P.d,z,'o_home',f);P.d.t.set(()=>out((T-Z0-.6)/.7));P.d.r.set(()=>out((T-Z0-.72)/.7));}
+  if(T>=D+.7&&T<E){const f=fh(T),m=META.o_home[f];if(m){const[x,y,k]=T>=Z0?P.d.at(m.x,m.y):[m.x*1080,m.y*1920,1];tp=[x,y,k*mix(.6,1.15,m.a),m.a*(1-cl((T-E+.1)*10))];}}
+  if(T>=E&&T<F+.8){const u=T-E;cloth(P.e,u);const v=io((u-.95)/.85);P.e.t.set(i=>out((u-[.35,1.1][i])/.7));P.e.r.set(()=>out((u-1.35)/.7));
+    P.e.o.forEach(({e,a,b,t},i)=>{const r=out((u-.3-[.08,.16,0][i])/.75);e.style.transform=`translate(${mix(a[0],b[0],v)}px,${mix(a[1],b[1],v)+(1-r)*1500}px) scale(${mix(a[2],b[2],v)})`;t.style.opacity=cl((u-1.65-i*.08)/.3);});}
+  if(T>=F&&T<G+.8){const u=T-F,f=fd(T),h=HOURS.map(x=>T-B0-x/FPS);cloth(P.f,u);cloth(P.f2,h[1]);cloth(P.f3,h[2]);show(P.f4,true);await load(P.f4.im,src('d_ombrine',f));
+    const r=out((u-.28)/1);P.f4.lt.style.transform=`translateY(${(1-r)*1500+10}px) scale(1.07)`;
+    const seg=[u-.55,h[0],h[1],h[2]];P.f4.x.forEach(([a,b],i)=>{const q=seg[i],o=i<3?seg[i+1]:-9;[a,b].forEach((t,j)=>{t.style.display=q>0&&o<.45?'block':'none';t.set(k=>out((q-(i?.3:0)-j*.1-k*.08)/.65)+(o>0?io(o/.4):0));});});}
+  if(T>=G&&T<H+.8){const u=T-G,f=fo(T),r=out((u-.25)/.85),s=T-C0-(META.bag+8)/FPS;cloth(P.g,u);await load(P.g.im,src('o_order',f));place(P.g,1,'o_order',f,(1-r)*1700);
+    P.g.x.forEach(([a,b],i)=>{const q=i?s-.15:u-.55,o=i?-9:s;[a,b].forEach((t,j)=>{t.style.display=q>0&&o<.45?'block':'none';t.set(()=>out((q-j*.1)/.6)+(o>0?io(o/.35):0));});});
+    const m=META.o_order[f];if(m&&T<H){const[x,y,k]=P.g.at(m.x,m.y);tp=[x,y,k*mix(.6,1.15,m.a)*(1-.2*(m.press||0)),m.a];}}
+  if(T>=H&&T<I+.8){const u=T-H;cloth(P.h,u);P.h.t.set(i=>out((u-.36-i*.1)/.7));P.h.r.set(()=>out((u-.65)/.7));P.h.m.forEach((m,i)=>m.style.transform=`translateX(${(1-out((u-.3-i*.09)/1.05))*1300-u*10}px)`);}
+  if(T>=I){const u=T-I;cloth(P.i,u);P.i.r.forEach(([e,h],i)=>e.style.transform=`translateY(${(1-out((u-.9-i*.1)/.75))*h}px)`);P.i.d.style.transform=`scale(${out((u-1.35)/.45)})`;P.i.t.set(()=>out((u-1.25)/.6));P.i.q.set(()=>out((u-1.35)/.6));P.i.ln.style.transform=`scaleX(${io((u-1.4)/.7)})`;P.i.c.set(()=>out((u-1.65)/.6));P.i.g.set(()=>out((u-1.75)/.6));}
+  const t=document.getElementById('touch');if(tp&&tp[3]>.02){t.style.display='block';t.style.transform=`translate(${tp[0]}px,${tp[1]}px) scale(${tp[2]})`;t.style.opacity=tp[3];}else t.style.display='none';
+};
+window.ready=(async()=>{const j=async f=>(await fetch(f)).json();await Promise.all(['600 90px Co','700 90px Sg'].map(f=>document.fonts.load(f)).concat(document.fonts.load('700 90px Am','متجر')));
+  for(const c of['o_home','o_order','d_ombrine'])META[c]=await j(`clips/${c}/meta.json`);for(const c of['o_home','o_order'])EDGE[c]=await j(`clips/${c}/edge.json`);META.bag=(await j('clips/o_order/marks.json')).bag;
+  [4250,5150,5950].forEach((y,i)=>HOURS[i]=META.d_ombrine.findIndex(m=>m.s>y));build();document.querySelectorAll('.pg').forEach(p=>p.style.display='block');await Promise.all([...document.images].filter(i=>i.src).map(i=>i.decode()));await render(0);return{dur:DUR,ev:{A2,A3,B,C,D,Z0,E,F,B0,day:HOURS.map(h=>+(B0+h/60).toFixed(2)),G,H,I}};})();
+</script>

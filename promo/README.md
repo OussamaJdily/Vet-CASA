@@ -161,3 +161,10 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - One film for both portfolios, `film18.html?s=carter|yassine`: the site on a phone, then on a laptop, then the contact page on the phone, on the colours of the logo (ink, coral, white).
 - Record with `v15capture.cjs visit|talk`, `v17capture.cjs home|contact` (phone) and `v18capture.cjs carter|yassine` (laptop), then `python3 edges18.py` (page colours for the rounded ends of the phone).
 - Render: `node render18.cjs carter full`, then `python3 join16.py v18_carter oj-studio-carter-phone-laptop.mp4`; the same with `yassine`.
+
+## v19: Ombrine, the lookbook
+
+- A fashion campaign for the store on phone and laptop: plates in the colours of the looks, four lengths of cloth as the only transition, cut-out models, a serif in English and Arabic.
+- Record: `node v19phone.cjs home`, `node v19phone.cjs order` (the Arabic store; no order is sent), `node v19laptop.cjs ombrine`, then `python3 edges18.py o_home o_order`.
+- Render: `node render19.cjs full`, then `python3 join16.py v19 oj-studio-ombrine-lookbook.mp4`.
+- Cormorant Garamond and Amiri in `assets/couture` are under the SIL Open Font License 1.1.
