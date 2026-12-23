@@ -192,3 +192,9 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - For the QUEUE store. One shot from above: people queue across a square, and the phone lying on the floor is the door of the store. The page's own countdown runs out, the doors open and the square rushes in. The person in coral is the dot of the logo. People are drawn on a canvas in `film23.html` from the time alone, so any frame can be rendered by itself.
 - Record: `node v23phone.cjs drop | order` (the clock of the recorded browser is set to just before the drop; no order is sent), `node v23laptop.cjs queue`, then `python3 edges18.py u_drop u_order`.
 - Render: `node render23.cjs full`, then `python3 join16.py v23 oj-studio-queue.mp4`.
+
+## v24: the site crew
+
+- For the Kreavik site. The same view from above as v23, with a crew in the four colours of the site: they carry the page in as five slabs and set it into the phone, the night shift pulls the dark theme over the laptop, and at the end they line up as the logo. The slabs are cut from the first recorded frame, so the built page and the live page match.
+- Record: `node v24phone.cjs site | arabic`, `node v24laptop.cjs light` and `node v24laptop.cjs dark` (the same moves twice, so frame n of one lies over frame n of the other; no message is sent), then `python3 edges18.py k_site k_arabic`.
+- Render: `node render24.cjs full`, then `python3 join16.py v24 oj-studio-kreavik.mp4`.
