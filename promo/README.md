@@ -198,3 +198,10 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - For the Ferea cafe site. A cold, empty phone is filled with coffee like a glass; the full glass is the site's own loading screen, which then opens. The coffee is one WebGL shader in `film25.html` (a pool, a stream and drops joined into one body), driven by the time alone, and it also carries the scene changes and turns into the coral of the logo.
 - Record: `node v25phone.cjs home | order`, `node v25laptop.cjs home` (nothing is sent), then `python3 edges18.py f_home f_order`.
 - Render: `node render25.cjs full`, then `python3 join16.py v25 oj-studio-ferea.mp4`.
+
+## v26: flavours
+
+- A second film for the Scoop store. One material: scoops of gelato, modelled and rendered in Blender. "Your store is vanilla", then a scoop of each of the store's five colours falls on the tower and the phone lands on top like the wafer. Between the scenes scoops fall past the lens, the laptop is served on three of them, and the cherry on the last one becomes the coral of the logo.
+- Gelato: `gelato_blender.py vanilla|pistachio|strawberry|lemon|blueberry|peach|cone|cherry pixels samples out.png` (needs `bpy` and `numpy`), saved as `assets/gelato/*.webp`.
+- Record: `node v26phone.cjs home`, `node v26laptop.cjs home`, then `python3 edges18.py g_home`. The order is the `s_buy` recording of v22 (no order is sent).
+- Render: `node render26.cjs full`, then `python3 join16.py v26 oj-studio-scoop-2.mp4`.
