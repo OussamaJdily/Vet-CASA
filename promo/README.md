@@ -212,3 +212,10 @@ node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scro
 - Shutter and counter: `shop_blender.py shutter assets/shop/lettering-hook.png 48 out.png`, `shop_blender.py counter - 64 out.png` (needs `bpy` and `numpy`), saved as `assets/shop/*.webp`.
 - Record: `node v27phone.cjs home`, `node v27laptop.cjs home`, then `python3 edges18.py h_home`. The order is the `s_buy` recording of v22 (no order is sent).
 - Render: `node render27.cjs full`, then `python3 join16.py v27 oj-studio-scoop-open.mp4`.
+
+## v28: the darkroom
+
+- The Yassine Amrani portfolio again, in the photographer's own place. "Your best work is in the dark." over a blank sheet in the developing tray; "let's develop it." and the site comes up in the paper like a print, then comes alive full screen. The page is hung on the line with the other prints, the laptop stands on the bench under the safelight, the white light is switched on for the contact page, and the safelight itself becomes the dot of the logo.
+- Tray, wall, safelight and peg: `darkroom_blender.py tray|room|lamp|peg samples out.png` (needs `bpy` and `numpy`), saved as `assets/darkroom/*.webp`. They are lit in white; the film multiplies them by the red light. The liquid, the sheet and the development are a shader in `film28.html`.
+- Recordings: `y_home` and `y_contact` (`v17capture.cjs`), `d_yassine` (`v18capture.cjs`), then `python3 edges18.py y_contact`. No email is sent.
+- Render: `node render28.cjs full`, then `python3 join16.py v28 oj-studio-yassine-darkroom.mp4`.
