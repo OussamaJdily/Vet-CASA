@@ -130,3 +130,10 @@ node render12.cjs yassine full && python3 join12.py yassine casacraft-yassine-30
 node v13capture.cjs desk & node v13capture.cjs phone & wait
 node render13.cjs scroll full && python3 join13.py scroll casacraft-yassine-scroll-31s.mp4
 ```
+
+## v14: Carter Studio, oussama jdily studio edition
+
+- `v14capture.cjs desk | phone` records one uncut visit of the portfolio (hero, home, Red Room, work index, about) and the phone clips.
+- `film14.html` is the film. The coral dot of the logo is the cursor, then lands as the full stop of "oussama jdily studio."
+- `node render14.cjs oj full && python3 join14.py oj oj-studio-carter-36s.mp4` renders 1080x1920, 30 fps, no sound.
+- Logo and title font are in `assets/oj/`.
