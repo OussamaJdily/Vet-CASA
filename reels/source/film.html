@@ -1,0 +1,130 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:SG;font-weight:700;src:url(fonts/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2)}
+@font-face{font-family:PA;font-weight:600;src:url(fonts/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2);unicode-range:U+600-6FF}
+@font-face{font-family:PA;font-weight:600;src:url(fonts/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2);unicode-range:U+0-FF}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#F4EFE7;position:relative}
+#stage{position:absolute;inset:0;overflow:hidden}
+#world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+.sc{position:absolute;width:1080px;height:1920px}
+.a{position:absolute}.en{position:absolute;font:700 150px/1.0 SG;letter-spacing:-.045em;color:#141210;white-space:nowrap}
+.ar{position:absolute;direction:rtl;text-align:right;font:600 74px/1.35 PA;color:#141210;white-space:nowrap}
+.en i,.ar i{font-style:normal;color:#FF5A4F}.ln{display:block;padding:0 .1em .2em 0;margin-bottom:-.2em}
+.dots{position:absolute;left:-3000px;top:-1500px;width:7600px;height:9600px;background:radial-gradient(circle,rgba(60,45,30,.17) 2.6px,transparent 3.2px) 0 0/60px 60px}
+.flood{position:absolute;width:400px;height:400px;border-radius:50%}
+.phone{position:absolute;left:237px;top:478px;width:606px;height:1274px;border-radius:92px;background:#0c0b0b;box-shadow:inset 0 0 0 3px #3b3835,inset 0 0 0 7px #000}
+.phsh{position:absolute;left:237px;top:478px;width:606px;height:1274px;border-radius:92px;background:rgba(40,25,10,.26);filter:blur(34px);transform:translate(34px,60px)}
+.phone canvas{position:absolute;left:17px;top:17px;width:572px;height:1240px;border-radius:76px}
+.dot{position:absolute;width:62px;height:62px;margin:-31px;border-radius:50%;background:#FF5A4F;box-shadow:0 6px 16px rgba(120,20,10,.28)}
+.ring{position:absolute;width:62px;height:62px;margin:-31px;border-radius:50%;border:5px solid #FF5A4F;opacity:0}
+.ts{position:absolute;width:0;height:0}.ts img{position:absolute;left:-50%}
+.lsh{position:absolute;border-radius:999px;background:rgba(60,40,25,.17);transform-origin:0 50%}
+#out{position:absolute;inset:0;background:linear-gradient(#0f0e0e 0,#110f0f 52%,#3c1c1a 78%,#8c3631 100%);clip-path:circle(0 at 50% 50%)}
+#out .w{color:#fff}
+</style><div id=stage><div id=world></div><div id=coral class=a style="left:440px;top:1015px;width:200px;height:200px;border-radius:50%;background:#FF5A4F;transform:scale(0)"></div><div id=out></div></div>
+<script src="fonts/node_modules/gsap/dist/gsap.min.js"></script><script>
+const $=(h,p)=>{const d=document.createElement('div');d.innerHTML=h.trim();const e=d.firstChild;p.appendChild(e);return e};
+const W=document.getElementById('world'),out=document.getElementById('out');
+const tl=gsap.timeline({paused:true});
+const P={s1:[0,0],s2:[0,2300],s4:[1900,2300],s5:[1900,4700],s6:[0,4700]};
+$('<div class=dots></div>',W);
+const pist=$('<div class=flood style="background:#D5E5BE"></div>',W);
+const fl1=$('<div class=flood style="background:#F6C9CF"></div>',W),fl2=$('<div class=flood style="background:#F5E7A6"></div>',W);
+const dots2=$('<div class=dots></div>',W);
+const S={};for(const k in P)S[k]=$(`<div class=sc style="left:${P[k][0]}px;top:${P[k][1]}px"></div>`,W);
+const cam={x:540,y:960,s:1,r:0};
+// ---- text
+const lines=(p,cls,x,y,size,arr,o={})=>arr.map((t,i)=>$(`<div class="${cls} ${o.w||''}" style="${cls=='ar'?'right':'left'}:${x}px;top:${y+i*size*(o.lh||1.02)}px;font-size:${size}px"><span class=ln>${t}</span></div>`,p));
+const wipe=(els,t,ar,d=.38,st=.09)=>els.forEach((e,i)=>tl.fromTo(e,{clipPath:ar?'inset(-20% -5% -30% 105%)':'inset(-20% 105% -30% -5%)'},{clipPath:ar?'inset(-20% -5% -30% -5%)':'inset(-20% -5% -30% -5%)',duration:d,ease:'power2.inOut'},t+i*st));
+// ---- top-view scoop with the long legacy shadow
+const balls=[];
+function ball(p,f,x,y,sz,ph=0){const e=$(`<div class=ts style="left:${x}px;top:${y}px"><div class=lsh></div><img src="bl/top_${f}.png" style="width:${sz}px;height:${sz}px;left:${-sz/2}px;top:${-sz/2}px"></div>`,p);
+ const b={e,sh:e.children[0],im:e.children[1],sz,z:0,rot:ph*57,s:1,x:0,y:0};const h=sz*.62;Object.assign(b.sh.style,{height:h+'px',left:'0px',top:-h/2+'px'});balls.push(b);return b}
+function drawBalls(){for(const b of balls){const L=b.sz*(.62+.55)*Math.max(.001,b.s)+b.z*.9,h=b.sz*.62*b.s;b.e.style.transform=`translate(${b.x}px,${b.y}px)`;b.sh.style.width=L+'px';b.sh.style.height=h+'px';b.sh.style.top=-h/2+'px';b.sh.style.opacity=b.s>.02?1/(1+b.z/260):0;b.sh.style.transform=`rotate(58deg) translateX(${-h/2}px)`;b.im.style.transform=`translateY(${-b.z*.25}px) rotate(${b.rot}deg) scale(${b.s*(1+b.z/420)})`}}
+const hop=(b,t,z=70,r=50,d=.5)=>{tl.to(b,{z,duration:d*.42,ease:'power2.out'},t).to(b,{z:0,duration:d*.42,ease:'power2.in'},t+d*.42).to(b,{rot:'+='+r,duration:d*.84,ease:'power1.inOut'},t).to(b,{s:'*=1',duration:.01},t)};
+// ================= S1 hook
+{const s=S.s1;lines(s,'en',64,218,152,['what flavour','are you','wearing<i>?</i>']);lines(s,'ar',64,700,76,['ما نكهة إطلالتك اليوم؟']);
+ const U=146,cx=540,top=1295,sp=(img,x,y,w)=>$(`<img class=a src="${img}" style="left:${x-w/2}px;top:${y-w/2}px;width:${w}px">`,s);
+ $(`<div class=a style="left:470px;top:1640px;width:420px;height:120px;border-radius:50%;background:rgba(60,40,25,.2);filter:blur(26px);transform:rotate(14deg)"></div>`,s);
+ const cw=3*U,g=$('<div class=a style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1640px"></div>',s);
+ const add=(img,x,y,w)=>$(`<img class=a src="${img}" style="left:${x-w/2}px;top:${y-w/2}px;width:${w}px;transform-origin:50% 72%">`,g);
+ const cone=add('bl/cone.png',cx,top+U*1.12*.95,cw);
+ const sc=['strawberry','blueberry','lemon'].map((f,i)=>{const w=cw*(1-.07*i);return add(`bl/side_${f}.png`,cx+[0,6,-5][i],top-U*.32-i*U*.92,w)});
+ // garments float around the cone from frame 0, then jump in
+ const G=[['boucle-jacket',205,1120,300,-9],['tailored-blazer',880,1130,262,8],['cashmere-cardigan',225,1530,262,7]];
+ G.forEach(([n,x,y,w,r],i)=>{const e=$(`<div class=a style="left:${x}px;top:${y}px;width:0;height:0"><img src="a/${n}.png" style="position:absolute;width:${w}px;left:${-w/2}px;top:${-w*.65}px;filter:drop-shadow(22px 34px 18px rgba(60,40,25,.26))"></div>`,s);
+  const t=.42+i*.46,ty=top-U*.35-i*U*.92,D=.36;gsap.set(e,{rotation:r});
+  tl.fromTo(e,{y:0},{y:-26,duration:t,ease:'sine.inOut'},0);
+  tl.to(e,{x:cx-x,duration:D,ease:'power1.in'},t).to(e,{y:Math.min(ty-y,-60)-130,duration:D*.5,ease:'power2.out'},t).to(e,{y:ty-y,duration:D*.5,ease:'power2.in'},t+D*.5)
+   .to(e,{rotation:r+(i==1?-200:200),scale:.36,duration:D,ease:'power2.in'},t).set(e,{autoAlpha:0},t+D);
+  gsap.set(sc[i],{scaleX:0,scaleY:0});tl.fromTo(sc[i],{scaleX:.5,scaleY:.3},{scaleX:1.2,scaleY:.72,duration:.07,ease:'power2.out',immediateRender:false},t+D-.02).to(sc[i],{scaleX:1,scaleY:1,duration:.5,ease:'elastic.out(1.1,.42)'},t+D+.05);
+  tl.to(g,{scaleY:.955,scaleX:1.02,duration:.06},t+D).to(g,{scaleY:1,scaleX:1,duration:.36,ease:'elastic.out(1,.45)'},t+D+.06);
+ });
+ tl.fromTo(g,{rotation:-1.6},{rotation:2.4,duration:2.3,ease:'sine.inOut'},0)}
+// ================= phones
+const TW=1118,TH=2423,SY=135;
+function phone(p){$('<div class=phsh></div>',p);const d=$('<div class=phone><canvas width=1118 height=2423></canvas></div>',p);return {d,c:d.firstChild.getContext('2d',{willReadFrequently:true}),last:-1}}
+function draw(ph,im){if(!im||ph.last===im)return;ph.last=im;const c=ph.c;c.drawImage(im,0,SY,TW,2288);const q=c.getImageData(4,SY+3,1,1).data;c.fillStyle=`rgb(${q[0]},${q[1]},${q[2]})`;c.fillRect(0,0,TW,SY+1);
+ c.fillStyle='#0c0b0b';c.beginPath();c.roundRect(TW/2-160,32,320,86,43);c.fill();c.fillStyle='#17140F';c.font='700 44px SG';c.fillText('9:41',118,92);c.lineWidth=4;c.strokeStyle='#17140F';c.beginPath();c.roundRect(930,60,62,32,10);c.stroke();c.beginPath();c.roundRect(936,66,42,20,5);c.fill();c.fillRect(996,70,5,12)}
+const K=572/430,pt=(x,y)=>[237+17+x*K,478+17+(y+52)*K];
+function tapper(p,pts){const r=$('<div class=ring></div>',p),d=$('<div class=dot></div>',p);const [x0,y0]=pts[0].from;gsap.set(d,{x:x0,y:y0,scale:0});
+ pts.forEach(o=>{const[x,y]=pt(...o.at);if(o.from)tl.to(d,{scale:1,duration:.15,ease:'back.out(2)'},o.t-.42);tl.to(d,{x,y,duration:o.mv||.3,ease:'power3.inOut'},o.t-(o.mv||.3)-.04).to(d,{scale:.62,duration:.06},o.t-.04).to(d,{scale:1,duration:.25,ease:'back.out(3)'},o.t+.04)
+  .set(r,{x,y},o.t-.02).fromTo(r,{scale:.6,opacity:.95},{scale:3.4,opacity:0,duration:.45,ease:'power2.out',immediateRender:false},o.t)});return d}
+// ================= S2 shuffle
+let ph2,ph5;{const s=S.s2;
+ const B=[ball(s,'strawberry',70,760,270,1),ball(s,'lemon',1010,980,300,2),ball(s,'blueberry',60,1420,310,3),ball(s,'pistachio',985,1560,280,5),ball(s,'peach',935,560,170,4),ball(s,'coral',165,1735,140,2)];
+ ph2=phone(s);const a=lines(s,'en',64,212,100,['one tap<i>,</i> new flavour<i>.</i>']);a[0].style.fontSize='97px';wipe(a,2.2);wipe(lines(s,'ar',64,322,68,['نقرة واحدة، نكهة جديدة']),2.4,1);
+ const t1=2.75,t2=4.25;const d=tapper(s,[{t:t1,at:[74,781],from:[620,1500],mv:.36},{t:t2,at:[74,781],mv:.2}]);
+ tl.to(d,{x:'+=90',y:'-=70',duration:.4,ease:'power2.inOut'},t1+.35).to(d,{scale:0,duration:.2},t2+.4);
+ const[x,y]=pt(74,781);[fl1,fl2].forEach((f,i)=>{gsap.set(f,{left:P.s2[0]+x-200,top:P.s2[1]+y-200,scale:0});tl.fromTo(f,{scale:0},{scale:9.6,duration:.7,ease:'power2.inOut'},[t1,t2][i]+.05)});
+ [t1,t2].forEach((t,j)=>B.forEach((b,i)=>hop(b,t+.08+Math.hypot(b.e.offsetLeft-x,b.e.offsetTop-y)/3200,110,(i%2?1:-1)*(70+20*j),.62)));
+ tl.fromTo(ph2.d,{scale:1},{scale:.975,duration:.07,yoyo:true,repeat:1},t1).fromTo(ph2.d,{scale:1},{scale:.975,duration:.07,yoyo:true,repeat:1,immediateRender:false},t2);
+ tl.set([fl1,fl2],{autoAlpha:0},6.4)}
+// ================= S4 laptop
+let lapC,lapLast;{const s=S.s4;wipe(lines(s,'en',64,214,140,['looks good','enough to eat<i>.</i>'],{lh:.98}),8.3);wipe(lines(s,'ar',64,510,72,['إطلالات تفتح الشهية']),8.55,1);
+ $('<div class=a style="left:70px;top:1250px;width:960px;height:80px;background:rgba(50,30,15,.38);filter:blur(30px);border-radius:50%"></div>',s);
+ const l=$('<div class=a style="left:62px;top:670px;width:956px;height:606px;border-radius:26px 26px 0 0;background:#0c0b0b"><canvas width=2160 height=1350 style="position:absolute;left:14px;top:14px;width:928px;height:580px;border-radius:10px 10px 0 0"></canvas></div>',s);
+ $('<div class=a style="left:30px;top:1272px;width:1020px;height:30px;border-radius:4px 4px 22px 22px;background:linear-gradient(#e9e6e1,#a9a49d)"><div class=a style="left:430px;top:0;width:160px;height:11px;border-radius:0 0 12px 12px;background:#8f8a83"></div></div>',s);
+ lapC=l.firstChild.getContext('2d');
+ const F=['pistachio','strawberry','lemon','blueberry','peach'];for(let r=0;r<3;r++)for(let i=0;i<5;i++){const b=ball(s,F[(i+r*2)%5],116+i*212+(r%2?0:0),1455+r*205,190,i+r);const t=8.45+i*.05+r*.07;tl.fromTo(b,{s:0,z:160},{s:1,z:0,duration:.42,ease:'back.out(1.7)'},t);hop(b,9.35+i*.07+r*.05,60,45,.5)}}
+// ================= S5 checkout
+{const s=S.s5;gsap.set(pist,{left:P.s5[0]+340,top:P.s5[1]+760,scale:5.6});tl.set(pist,{autoAlpha:0},0).set(pist,{autoAlpha:1},8.7);
+ // a queue of scoops: nod to the previous film
+ const F=['pistachio','strawberry','lemon','blueberry','peach'],N=15;const path=u=>{const y=500+u*1180;return u<.86?[118-52*Math.sin(u*3.4),y]:[118-52*Math.sin(.86*3.4)+(u-.86)*1700,520+.86*1090+(u-.86)*760]};
+ const q=[];for(let i=0;i<N;i++){const b=ball(s,i==4?'coral':F[i%5],0,0,122,i);q.push(b)}
+ const o={p:0};S.q=()=>q.forEach((b,i)=>{const u=(i-o.p)/N*1.25;const[x,y]=path(u);b.x=x;b.y=y;b.s=Math.max(0,Math.min(1,(u+.01)/.06));b.rot=i*57+o.p*80});
+ [10.9,11.4,11.9].forEach((t,i)=>tl.to(o,{p:i+1,duration:.32,ease:'power2.inOut'},t));q.forEach((b,i)=>{tl.to(b,{z:90,duration:.2,ease:'power2.out'},12.22+i*.018).to(b,{z:0,duration:.2,ease:'power2.in'},12.42+i*.018)});
+ ph5=phone(s);wipe(lines(s,'en',64,206,118,['pay at the door<i>.</i>']),10.62);wipe(lines(s,'ar',64,328,70,['ادفع عند الباب']),10.8,1);
+ const d=tapper(s,[{t:10.95,at:[339,839],from:[700,1500],mv:.26},{t:11.4,at:[215,819],mv:.24},{t:12.1,at:[215,789],mv:.24}]);tl.to(d,{scale:0,duration:.18},12.3)}
+// ================= S6 question
+let hero;{const s=S.s6;wipe(lines(s,'en',64,330,160,['what flavour','is your','brand<i>?</i>']),12.78,0,.32,.08);gsap.set(s.querySelectorAll('.en'),{fontSize:152});wipe(lines(s,'ar',64,1480,78,['وما نكهة علامتك التجارية؟']),13.0,1,.32);
+ hero=ball(s,'coral',540,1180,300,1);tl.fromTo(hero,{z:900,s:.9},{z:0,s:1,duration:.38,ease:'power2.in'},12.68);tl.to(hero,{s:1.1,duration:.05},13.06).to(hero,{s:1,duration:.4,ease:'elastic.out(1,.4)'},13.11);hop(hero,13.5,70,90,.36)}
+// ================= camera
+const mv=(t,d,o,e='expo.inOut')=>tl.to(cam,{...o,duration:d,ease:e},t);const C=k=>({x:P[k][0]+540,y:P[k][1]+960});
+tl.fromTo(cam,{s:1},{s:1.035,duration:1.8,ease:'none'},0);
+mv(1.78,.62,{...C('s2'),s:1});tl.to(cam,{s:1.03,duration:2.9,ease:'none'},2.42);
+const Z=1080/566;mv(5.38,.55,{x:540,y:P.s2[1]+478+17+960/Z+52,s:Z},'power3.inOut');
+mv(7.95,.62,{...C('s4'),s:1});tl.to(cam,{s:1.03,duration:1.7,ease:'none'},8.58);
+mv(10.3,.52,{...C('s5'),s:1});tl.to(cam,{s:1.03,duration:1.7,ease:'none'},10.84);
+mv(12.55,.5,{...C('s6'),s:1});tl.to(cam,{s:1.02,duration:.8,ease:'none'},13.06);
+// ================= outro
+const coral=document.getElementById('coral');gsap.set(coral,{x:0,y:0});
+tl.to(hero,{z:260,s:1.15,duration:.22,ease:'power2.in'},13.82).fromTo(coral,{scale:0,opacity:0},{scale:1.7,opacity:1,duration:.1,ease:'none'},13.96).to(coral,{scale:14,duration:.22,ease:'power2.in'},14.06);
+tl.fromTo(out,{clipPath:'circle(0px at 540px 1115px)'},{clipPath:'circle(1500px at 540px 1115px)',duration:.32,ease:'power2.inOut'},14.22);
+{const o=$('<div class="en w" style="left:300px;top:640px;font-size:480px;letter-spacing:-.05em">oj<i>.</i></div>',out);
+ tl.fromTo(o,{scale:1.5,opacity:0,y:120},{scale:1,opacity:1,y:0,duration:.26,ease:'power3.out'},14.38).to(o,{scale:.5,x:-330,y:-330,duration:.28,ease:'power3.in'},14.76).to(o,{opacity:0,duration:.05},14.99);
+ const n=lines(out,'en',150,470,176,['oussama','jdily','studio<i>.</i>'],{w:'w',lh:.97});wipe(n,14.94,0,.3,.06);
+ const a=lines(out,'en',154,1016,60,['online stores people crave<i>.</i>'],{w:'w'});a[0].style.letterSpacing='-.035em';wipe(a,15.14,0,.3);wipe(lines(out,'ar',150,1090,52,['متاجر إلكترونية لا تُقاوم'],{w:'w'}),15.2,1,.3);
+ const r=$('<div class=a style="left:154px;top:1212px;width:776px;height:3px;background:#FF5A4F;transform-origin:0 50%"></div>',out);tl.fromTo(r,{scaleX:0},{scaleX:1,duration:.35,ease:'power3.out'},15.26);
+ const b=$('<div class=a style="left:150px;top:1262px;width:780px;height:138px;border-radius:69px;background:#FF5A4F;transform-origin:50% 50%"><div class="en" style="left:0;width:100%;text-align:center;top:24px;font-size:80px;color:#fff;letter-spacing:-.035em">comment SCOOP</div></div>',out);
+ tl.fromTo(b,{scale:0},{scale:1,duration:.45,ease:'back.out(1.8)'},15.32).to(b,{scale:1.045,duration:.14,yoyo:true,repeat:1,ease:'sine.inOut'},16.0).to(b,{scale:1.045,duration:.14,yoyo:true,repeat:1,ease:'sine.inOut'},16.5);
+ const c=lines(out,'ar',150,1430,58,['اكتب SCOOP في التعليقات'],{w:'w'});wipe(c,15.5,1,.3)}
+// ================= footage maps  [t,frame]
+const map=(k,t)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*(t-k[i-1][0])/(k[i][0]-k[i-1][0]);return k.at(-1)[1]};
+const M=[[2.0,6],[2.75,8],[4.25,152],[5.6,299],[5.75,304],[8.25,479]],Dk=[[7.9,0],[8.95,44],[10.65,172]],By=[[10.4,6],[10.95,12],[11.4,54],[12.1,116],[13.0,175]];
+const cache=new Map();const img=async(d,f)=>{const u=`cap/${d}/${String(Math.round(f)).padStart(4,'0')}.jpg`;if(!cache.has(u)){if(cache.size>40)cache.clear();const i=new Image();i.src=u;await i.decode();cache.set(u,i)}return cache.get(u)};
+window.seek=async(t,ft=t)=>{tl.seek(t,false);S.q();drawBalls();
+ W.style.transform=`translate(540px,960px) scale(${cam.s}) translate(${-cam.x}px,${-cam.y}px)`;
+ const vis={s1:t<2.45,s2:t>1.7&&t<8.6,s4:t>7.9&&t<10.9,s5:t>10.2&&t<13.1,s6:t>12.5&&t<14.4};for(const k in vis)S[k].style.display=vis[k]?'':'none';
+ if(vis.s2)draw(ph2,await img('main',map(M,ft)));if(vis.s4){const i=await img('desk',map(Dk,ft));if(i!==lapLast){lapLast=i;lapC.drawImage(i,0,0,2160,1350)}}if(vis.s5)draw(ph5,await img('buy',map(By,ft)))};
+window.ready=(async()=>{await Promise.all([document.fonts.load('700 50px SG'),document.fonts.load('600 50px PA','ن'),document.fonts.load('600 50px PA','S')]);await Promise.all([...document.images].map(i=>i.decode()));await seek(0)})();
+</script>
