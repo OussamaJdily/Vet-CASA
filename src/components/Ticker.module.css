@@ -1,0 +1,21 @@
+.ticker {
+  width: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.ticker:active {
+  cursor: grabbing;
+}
+.track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+.group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+  padding-right: 24px;
+}

@@ -1,0 +1,144 @@
+.order {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding: 160px 32px 120px;
+  background: var(--accent);
+  overflow: clip;
+}
+.order > * {
+  width: 100%;
+  max-width: 1360px;
+}
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.title {
+  max-width: 900px;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px 12px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  white-space: nowrap;
+}
+.pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cff35e;
+}
+.ticket {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  padding: 48px 52px;
+  border-radius: 32px;
+  background: var(--paper);
+  box-shadow: 0 40px 60px -30px rgba(17, 17, 17, 0.45);
+}
+.ticketHead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 22px;
+}
+.ticketHead::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-bottom: 2px dashed rgba(17, 17, 17, 0.25);
+  pointer-events: none;
+}
+.info {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.info > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 14px;
+  box-shadow: inset 0 2px var(--ink);
+}
+.inkLink:hover {
+  color: #fff;
+}
+.ways {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 110px 32px 140px;
+  background: var(--paper-alt);
+}
+.waysTitle,
+.waysGrid {
+  width: 100%;
+  max-width: 1360px;
+}
+.waysGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.way {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px;
+  padding: 28px;
+  border-radius: 28px;
+}
+.wayCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 1199.98px) {
+  .heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .waysGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 809.98px) {
+  .order {
+    padding: 130px 16px 80px;
+  }
+  .ticket {
+    padding: 26px 20px;
+    border-radius: 24px;
+  }
+  .ticketHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ways {
+    padding: 80px 20px 100px;
+  }
+  .way {
+    min-height: 200px;
+  }
+}
