@@ -1,0 +1,320 @@
+/* Header */
+.header {
+  display: flex;
+  justify-content: center;
+  padding: 180px 32px 80px;
+  background: var(--paper);
+}
+.headerInner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1360px;
+}
+.headerTitle {
+  position: relative;
+}
+.sticker {
+  position: absolute;
+  top: -70px;
+  right: -120px;
+  width: 150px;
+  height: 150px;
+}
+.headerLead {
+  max-width: 400px;
+}
+
+/* Menu board */
+.board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding: 110px 32px 120px;
+  background: var(--ink);
+}
+.boardHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1360px;
+  color: #fff;
+}
+.boardNote {
+  color: rgba(255, 255, 255, 0.55);
+}
+.dishes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1360px;
+}
+.dish {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 30px 30px 34px;
+  border-radius: 28px;
+  background: var(--paper);
+}
+.dishHead {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.dishPhoto {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.dishPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--stroke);
+  border-radius: inherit;
+}
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.line {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.leader {
+  flex: 1;
+  min-width: 24px;
+  height: 6px;
+  box-sizing: border-box;
+  border-bottom: 2px dotted rgba(17, 17, 17, 0.3);
+}
+.line dd {
+  white-space: nowrap;
+}
+
+/* Process */
+.process {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+  padding: 130px 32px 120px;
+  background: var(--paper);
+  overflow: clip;
+}
+.processTitle {
+  width: 100%;
+  max-width: 1360px;
+}
+.processTitle span {
+  display: block;
+  max-width: 760px;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1360px;
+  padding-top: 10px;
+}
+.steps li {
+  display: flex;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 340px;
+  padding: 26px 26px 28px;
+  border-radius: 26px;
+}
+.stepTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.stepCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Portions */
+.portions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+  padding: 120px 32px;
+  background: var(--paper-alt);
+}
+.portionsTitle {
+  width: 100%;
+  max-width: 1360px;
+}
+.portionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1360px;
+}
+.portion {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 30px;
+  border-radius: 28px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.1);
+}
+.hot {
+  background: var(--accent);
+  box-shadow: none;
+}
+.portionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 16px 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+}
+
+/* FAQ */
+.faq {
+  display: flex;
+  justify-content: center;
+  padding: 120px 32px 140px;
+  background: var(--paper);
+}
+.faqInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+  width: 100%;
+  max-width: 1360px;
+}
+.faqIntro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.faqList {
+  flex: 2;
+  min-width: 0;
+  box-shadow: inset 0 1px rgba(17, 17, 17, 0.14);
+}
+.faqItem {
+  padding: 26px 0;
+  box-shadow: inset 0 -1px rgba(17, 17, 17, 0.14);
+}
+.faqButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  text-align: left;
+}
+.faqIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.faqAnswer {
+  overflow: hidden;
+}
+.faqAnswer p {
+  max-width: 680px;
+  padding-top: 14px;
+}
+
+@media (max-width: 1199.98px) {
+  .headerInner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .boardHeading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .dishes,
+  .portionGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .faqInner {
+    flex-direction: column;
+    gap: 32px;
+  }
+  .faqIntro,
+  .faqList {
+    flex: none;
+    width: 100%;
+  }
+}
+@media (max-width: 809.98px) {
+  .header {
+    padding: 196px 20px 56px;
+  }
+  .sticker {
+    top: -96px;
+    right: -6px;
+    width: 104px;
+    height: 104px;
+  }
+  .board,
+  .process,
+  .portions,
+  .faq {
+    padding: 80px 20px;
+  }
+  .dish {
+    padding: 22px 20px 24px;
+  }
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .step {
+    min-height: 260px;
+  }
+}
