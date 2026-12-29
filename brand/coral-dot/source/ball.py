@@ -17,9 +17,11 @@ def shot(p):S.render.filepath='/tmp/claude-0/s/225899765348/scratchpad/v10/'+p;b
 def mt(c,r,coat):
     m=bpy.data.materials.new('m');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=r;b.inputs['Coat Weight'].default_value=coat;b.inputs['Coat Roughness'].default_value=.1;b.inputs['Subsurface Weight'].default_value=.08;return m
 bpy.ops.mesh.primitive_uv_sphere_add(segments=160,ring_count=80,radius=1);o=bpy.context.object;bpy.ops.object.shade_smooth();o.data.materials.append(mt((1.0,.095,.068),.36,.35))
-S.cycles.samples=36;view(2.1,1500 if MODE=='sun' else 640,1500 if MODE=='sun' else 640,D=14)
+S.cycles.samples=36;view(2.1,1500 if MODE=='glow' else 640,1500 if MODE=='glow' else 640,D=14)
 if MODE=='back':   # bright wall behind and around, darker in front
     bg.inputs[0].default_value=(.9,.95,1,1);bg.inputs[1].default_value=.62;light('AREA',420,(.75,-.8,.35),loc=(-4,4.4,-2.2),size=4);light('AREA',330,(-.9,-.3,.35),loc=(4.6,1.6,-2),size=4);light('AREA',120,(.3,-1,-.8),loc=(-1.6,5,4),size=3)
+elif MODE=='glow':   # soft key upper right, red floor glow from below
+    bg.inputs[0].default_value=(1,.42,.4,1);bg.inputs[1].default_value=.16;light('AREA',760,(-.6,-.8,-.55),loc=(3.4,4.6,3),size=3);l=light('AREA',520,(.1,1,-.35),loc=(-.6,-5,2),size=6);l.data.color=(1,.22,.2);light('AREA',170,(.9,-.1,.2),loc=(-4.8,.6,-1.2),size=2.4)
 elif MODE=='dark':
     bg.inputs[0].default_value=(.6,.66,.62,1);bg.inputs[1].default_value=.07;light('AREA',620,(-.7,-.75,-.55),loc=(3.6,4,3),size=2.6);light('AREA',160,(.9,-.1,.2),loc=(-4.8,.6,-1.2),size=2.4)
 else:
