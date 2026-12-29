@@ -1,7 +1,7 @@
 // node render.js FILM stills t1,t2 dir | node render.js FILM seg from to
 const {chromium}=require('playwright'),{spawn}=require('child_process'),fs=require('fs');const [,,film,mode,a,z]=process.argv;
-const FAST={w:[[0,2.0],[2.0,9.9],[9.9,14.9],[14.9,15.3]]}[film];
-const {C,Y}=require('./clips.js');const WH={w:[[1.98,2.8],[3,4.05],[9.9,10.7],[11.7,12.1],[14.1,14.6]]}[film];
+const FAST={w:[[0,2.0],[2.0,9.9],[9.9,14.9],[14.9,15.3]],x:[[0,31.4]]}[film];
+const {C,Y}=require('./clips.js');const WH={w:[[1.98,2.8],[3,4.05],[9.9,10.7],[11.7,12.1],[14.1,14.6]],x:[[5.6,8.1],[12.8,13.7],[18.85,19.6],[22.6,26.9],[28,28.6],[29.7,30.3]]}[film];
 const spd=t=>Math.max(...Object.keys(C).filter(k=>k[0]==film).map(k=>{const c=C[k];return t<c.t0||t>c.t1?0:Math.abs(Y(c,t+1/60)-Y(c,t))*(c.desk?.5:1)}));
 (async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&!/ERR_FILE/.test(m.text())&&console.log(m.text().slice(0,400)));
 await p.goto('file://'+__dirname+'/film.html#'+film);await p.waitForFunction(()=>window.ready,{timeout:30000});await p.evaluate(()=>ready);
