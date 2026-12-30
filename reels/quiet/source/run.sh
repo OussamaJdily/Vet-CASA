@@ -1,0 +1,4 @@
+cd "$(dirname "$0")"; rm -f seg_*
+for F in v f w; do export FMT=$F; seq 0 20 719 | xargs -P 4 -I{} sh -c 'node render.js f {} $(({}+20))'; ls seg_${F}_*.mkv | sed "s/.*/file '&'/" > sl$F.txt
+ffmpeg -v error -y -f concat -safe 0 -i sl$F.txt -i h.wav -af "loudnorm=I=-15:TP=-2:LRA=11,aresample=192000,alimiter=limit=0.75:attack=3:release=60:level=false,aresample=48000" -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -crf 16 -preset slow -r 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -t 24 -movflags +faststart final_$F.mp4
+ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames,duration -of csv=p=0 final_$F.mp4; ffmpeg -hide_banner -nostats -i final_$F.mp4 -vn -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:" | tail -2; done; echo DONE
