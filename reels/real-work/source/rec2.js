@@ -1,0 +1,8 @@
+// real page, controlled clock: node rec.js name url d|m from to frames
+const {chromium}=require('playwright'),fs=require('fs');const [,,n,u,m,A,B,N]=process.argv;(async()=>{const mob=m=='m',d=`f/${n}2_${m}`;fs.mkdirSync(d,{recursive:true});const b=await chromium.launch();const c=await b.newContext({viewport:mob?{width:390,height:844}:{width:1440,height:900},deviceScaleFactor:mob?2:1.35,isMobile:mob,hasTouch:mob,locale:'fr-FR'});const p=await c.newPage();
+await p.clock.install();await p.goto(u,{waitUntil:'load',timeout:35000});await p.waitForTimeout(4500);for(const t of['Got it','Accept','Accepter']){const q=p.getByRole('button',{name:new RegExp('^'+t)});if(await q.count())await q.first().click({timeout:1500}).catch(()=>{})}
+await p.addStyleTag({content:'html{scroll-behavior:auto!important}::-webkit-scrollbar{display:none}'});
+// walk down once so every lazy picture is loaded, then come back
+for(let y=0;y<=+B+900;y+=500){await p.evaluate(y=>window.scrollTo(0,y),y);await p.waitForTimeout(140)}await p.evaluate(y=>window.scrollTo(0,y),+A);await p.waitForTimeout(1600);
+await p.clock.pauseAt(new Date(Date.now()+60000));const t0=Date.now();for(let i=0;i<+N;i++){const w=Math.min(1,Math.max(0,(i-14)/(N-22))),e=w<.5?4*w*w*w:1-Math.pow(-2*w+2,3)/2;await p.evaluate(y=>window.scrollTo(0,y),+A+(B-A)*e);await p.clock.runFor(33);await p.screenshot({path:`${d}/${String(i).padStart(3,'0')}.jpg`,type:'jpeg',quality:93})}
+console.log(n,m,N,'ms/frame',(Date.now()-t0)/N|0,'y',await p.evaluate(()=>scrollY));await b.close()})().catch(e=>{console.log(n,m,'ERR',e.message.slice(0,200));process.exit(0)})
