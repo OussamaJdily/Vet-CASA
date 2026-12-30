@@ -14,7 +14,7 @@ const HALO=mk(512,512);on(HALO,()=>{const g=x.createRadialGradient(256,256,0,256
 const halo=(X,Y,R,a=1)=>{if(a<=0)return;x.save();x.globalCompositeOperation='screen';x.globalAlpha=cl(a);x.drawImage(HALO,X-R,Y-R,2*R,2*R);x.restore()};
 // ---- the ghost rig. units 1000, body 158..856, pivot (502,507)
 const PT=SH.match(/[MCZ]|-?[\d.]+/g);const CM=[];for(let i=0;i<PT.length;){const c=PT[i++];if(c=='Z')break;const n=c=='M'?2:6;CM.push([c,...PT.slice(i,i+n).map(Number)]);i+=n}
-function body(o){const f=(X,Y)=>{const v=sm(rg(Y,400,860)),w=v*v;return[X+v*(o.wv*13*Math.sin(o.t*6.5+Y*.012))+w*o.lx*230,Y+v*o.wv*11*Math.sin(o.t*7.5+X*.021)+w*o.ly*170]};x.beginPath();for(const c of CM){if(c[0]=='M')x.moveTo(...f(c[1],c[2]));else x.bezierCurveTo(...f(c[1],c[2]),...f(c[3],c[4]),...f(c[5],c[6]))}x.closePath()}
+function body(o){const f=(X,Y)=>{const v=sm(rg(Y,400,860)),w=v*v;return[X+v*(o.wv*13*Math.sin(o.t*2*PI+Y*.012))+w*o.lx*230,Y+v*o.wv*11*Math.sin(o.t*2*PI*7/6+X*.021)+w*o.ly*170]};x.beginPath();for(const c of CM){if(c[0]=='M')x.moveTo(...f(c[1],c[2]));else x.bezierCurveTo(...f(c[1],c[2]),...f(c[3],c[4]),...f(c[5],c[6]))}x.closePath()}
 const LAY=mk(W,H);
 function ghost(t,pos,o={}){const p=pos(t),e=1/240,a=pos(t-e),b=pos(t+e),vx=(b.x-a.x)/(2*e),vy=(b.y-a.y)/(2*e),r=(p.r||0),c=Math.cos(-r),s=Math.sin(-r),k=o.lag??1,ux=cl((vx*c-vy*s)/5200*k,-1,1),uy=cl((vx*s+vy*c)/6200*k,-1,1);
  const S=p.h/698,sq=(p.sq||0)+Math.abs(uy)*.16,sp=Math.cos(o.spin||0),al=o.al??1;if(al<=0||p.h<4)return;
