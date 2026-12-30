@@ -1,0 +1,35 @@
+FEED (post in this order: 09 first, 01 last, so the grid reads 01 to 09 from the top left)
+
+01  EN  Brother Studio. Websites, online shops, SEO, branding. Comment SITE.
+    FR  Brother Studio. Sites web, boutiques en ligne, SEO, branding. Commentez SITE.
+
+02  EN  Same layout. Same words. Same everything. Yours can bite. Comment SITE.
+    FR  Même mise en page. Mêmes mots. Tout pareil. Le vôtre peut mordre. Commentez SITE.
+
+03  EN  Carter Studio. A website for a photographer, where the picture speaks first.
+    FR  Carter Studio. Un site pour photographe, où l'image parle en premier.
+
+04  EN  People choose in a few seconds. Give them a reason to choose you.
+    FR  Les gens choisissent en quelques secondes. Donnez-leur une raison de vous choisir.
+
+05  EN  Scoop. An online shop where you build the look before you buy it.
+    FR  Scoop. Une boutique en ligne où l'on compose sa tenue avant d'acheter.
+
+06  EN  Four things, done properly. Which one do you need? Tell us in the comments.
+    FR  Quatre services, bien faits. Lequel vous faut-il ? Dites-le en commentaire.
+
+07  EN  Your clients search before they call. Can they find you? Comment SITE.
+    FR  Vos clients cherchent avant d'appeler. Vous trouvent-ils ? Commentez SITE.
+
+08  EN  Slice Town. A website that makes you hungry before you read a word.
+    FR  Slice Town. Un site qui donne faim avant même de lire un mot.
+
+09  EN  Your clients are scrolling. Make them stop. Comment SITE.
+    FR  Vos clients scrollent. Faites-les s'arrêter. Commentez SITE.
+
+CAROUSEL (7 slides)
+    EN  5 reasons your website loses clients. Save it, then check yours. Want us to look at it? Comment SITE.
+    FR  5 raisons pour lesquelles votre site perd des clients. Enregistrez, puis vérifiez le vôtre. Vous voulez notre avis ? Commentez SITE.
+
+HASHTAGS
+#webdesign #casablanca #maroc #siteweb #branding #seo #ecommerce
