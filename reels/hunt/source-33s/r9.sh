@@ -1,0 +1,3 @@
+cd m8; rm -f seg_*; seq 0 15 989 | xargs -P 4 -I{} sh -c 'node render.js f {} $(({}+15))'; ls seg_*.mkv | sed "s/.*/file '&'/" > sl.txt
+ffmpeg -v error -y -f concat -safe 0 -i sl.txt -i h.wav -af "loudnorm=I=-14:TP=-2:LRA=11,aresample=192000,alimiter=limit=0.75:attack=3:release=60:level=false,aresample=48000" -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -crf 18 -preset medium -r 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -t 33 -movflags +faststart final.mp4
+ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,nb_read_frames,duration -of csv=p=0 final.mp4; ffmpeg -hide_banner -nostats -i final.mp4 -vn -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:" | tail -2; echo DONE
