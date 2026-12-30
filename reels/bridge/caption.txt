@@ -33,3 +33,18 @@ VOICE SCRIPT (optional, start each line at the time shown)
 0:27  One plan.
 0:28  One clear path to your door.
 0:30  Comment SITE.
+
+
+VOICE SCRIPT, 17 SECOND VERSION (optional)
+0:00  Someone made your website.
+0:01  Someone else, your shop.
+0:02  A cousin, your logo.
+0:03  You even paid for SEO.
+0:04  But nothing was connected.
+0:05  Customers came and walked away.
+0:07  You needed one bridge.
+0:08  So one studio builds it all.
+0:09  Website, shop, logo and SEO.
+0:11  One studio.
+0:13  One clear path to your door.
+0:15  Comment SITE.
