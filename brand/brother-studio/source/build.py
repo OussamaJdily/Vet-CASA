@@ -1,32 +1,26 @@
-from logo import *
-import os
-O='out';os.makedirs(O+'/svg',exist_ok=True)
+from ex2 import V,text,rnd,out
+import os,json
+os.makedirs('out/svg',exist_ok=True)
 INK,COR,PAP='#121212','#FF4D55','#F4F3EF'
-dx=DX;L,B,Q=out(LOCK),out(SUB),out(SOLO)
-def star(d=0):return f'<path transform="translate({SX+d} {SY}) scale({SK})" d="{STAR}"/>'
-x0,x1,y0,y1=0,WW,-334,164   # lockup box
-def full(fg,st):return f'<g fill="{fg}"><path d="{L}"/><path d="{B}"/></g><g fill="{st}">{star(dx)}</g>'
-def solo(fg,st):return f'<g fill="{fg}"><path d="{Q}"/></g><g fill="{st}">{star()}</g>'
-def svg(n,w,h,bg,body):
+M=out(rnd(V['2'],1))                     # box x -92..92, y -112..104
+T,TW=text('Brother Studio',700,'hanken-grotesk',-30)
+T1,W1=text('Brother',700,'hanken-grotesk',-30);T2,W2=text('Studio',700,'hanken-grotesk',-30)
+def g(d,x,y,k,f):return f'<path transform="translate({x:.2f} {y:.2f}) scale({k:.4f})" fill="{f}" d="{d}"/>'
+def mark(cx,cy,h,f):k=h/216;return g(M,cx,cy+4*k,k,f)
+def hor(cx,cy,w,fm,ft):   # symbol + name on one line, total width w
+    h=1.0;ts=.00086;gap=.36;mw=184/216;tot=mw+gap*.72+TW*ts;u=w/tot;x=cx-w/2
+    return mark(x+mw*u/2,cy,u,fm)+g(T,x+(mw+gap*.72)*u,cy+.352*ts*1000*u,ts*u,ft)
+def two(cx,cy,w,fm,ft):   # symbol + name on two lines
+    ts=.00066;gap=.24;mw=184/216;tot=mw+gap+max(W1,W2)*ts;u=w/tot;x=cx-w/2;tx=x+(mw+gap)*u
+    return mark(x+mw*u/2,cy,u,fm)+g(T1,tx,cy-.031*u,ts*u,ft)+g(T2,tx,cy+.5*u,ts*u,ft)
+def svg(n,w,h,bg,b):
     r=f'<rect width="{w}" height="{h}" fill="{bg}"/>' if bg else ''
-    open(f'{O}/svg/{n}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{r}{body}</svg>')
-def fit(w,h,frac,body,cy=.5):
-    k=w*frac/WW;return f'<g transform="translate({w/2-WW/2*k:.2f} {h*cy-(y0+y1)/2*k:.2f}) scale({k:.4f})">{body}</g>'
-def fits(w,h,k,body):  # icon, optical centre of the bear
-    return f'<g transform="translate({w/2-13*k:.2f} {h/2+171*k:.2f}) scale({k:.4f})">{body}</g>'
-W0,H0=2400,1600
-svg('logo-light',W0,H0,PAP,fit(W0,H0,.7,full(INK,INK)))
-svg('logo-dark',W0,H0,INK,fit(W0,H0,.7,full(PAP,PAP)))
-svg('logo-light-coral-star',W0,H0,PAP,fit(W0,H0,.7,full(INK,COR)))
-svg('logo-dark-coral-star',W0,H0,INK,fit(W0,H0,.7,full(PAP,COR)))
-svg('logo-on-coral',W0,H0,COR,fit(W0,H0,.7,full(INK,INK)))
-k=2000/WW;hh=round((y1-y0)*k)+40
-for n,c in(('black',INK),('white',PAP)):svg('logo-transparent-'+n,2040,hh,None,f'<g transform="translate(20 {20-y0*k:.2f}) scale({k:.4f})">{full(c,c)}</g>')
-svg('icon-light',1080,1080,PAP,fits(1080,1080,2.1,solo(INK,COR)))
-svg('icon-dark',1080,1080,INK,fits(1080,1080,2.1,solo(PAP,COR)))
-svg('icon-coral',1080,1080,COR,fits(1080,1080,2.1,solo(INK,INK)))
-svg('story-light',1080,1920,PAP,fit(1080,1920,.71,full(INK,INK)))
-svg('story-dark',1080,1920,INK,fit(1080,1920,.71,full(PAP,COR)))
-
-import json
-json.dump(dict(L=L,B=B,Q=Q,STAR=STAR,WW=WW,dx=dx,SX=SX,SY=SY,SK=SK,W=out(WORD)),open('d.json','w'))
+    open(f'out/svg/{n}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{r}{b}</svg>')
+for n,bg,fm,ft in(('light',PAP,INK,INK),('light-coral',PAP,COR,INK),('dark',INK,PAP,PAP),('dark-coral',INK,COR,PAP),('on-coral',COR,INK,INK)):
+    svg('logo-'+n,2400,1350,bg,hor(1200,675,1500,fm,ft))
+svg('logo-two-lines-light',2400,1350,PAP,two(1200,675,1150,INK,INK));svg('logo-two-lines-dark',2400,1350,INK,two(1200,675,1150,COR,PAP))
+for n,c in(('black',INK),('white',PAP)):
+    svg('logo-transparent-'+n,2080,400,None,hor(1040,200,2000,c,c));svg('symbol-transparent-'+n,1080,1080,None,mark(540,540,1000,c))
+for n,bg,c in(('light',PAP,INK),('dark',INK,PAP),('coral',COR,INK),('dark-coral',INK,COR)):svg('icon-'+n,1080,1080,bg,mark(540,540,560,c))
+svg('story-dark',1080,1920,INK,hor(540,960,760,COR,PAP));svg('story-light',1080,1920,PAP,hor(540,960,760,INK,INK))
+json.dump(dict(M=M,H=hor(500,100,960,'FM','FT'),TW2=two(250,120,480,'FM','FT')),open('d.json','w'))
