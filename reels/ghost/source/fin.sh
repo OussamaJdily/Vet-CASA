@@ -1,0 +1,2 @@
+ls seg_*.mkv | sed "s/.*/file '&'/" > f.txt
+ffmpeg -v error -y -f concat -safe 0 -i f.txt -i h.wav -t 17 -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -af "volume=-2dB,alimiter=limit=0.72:level=0:attack=2:release=60" -c:v libx264 -preset fast -crf 15 -maxrate 22M -bufsize 30M -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -r 30 -c:a aac -b:a 256k -ar 48000 -movflags +faststart ghost-17s.mp4

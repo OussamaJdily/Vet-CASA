@@ -1,0 +1,13 @@
+const P=require('./shape.json').g;let id=0;
+const EY={open:1,happy:0,wink:0,blink:0};
+module.exports=(o={})=>{const{skin='glow',eye='open',dot='#FF4D55',shadow=true}=o,n='g'+(id++),B=(x,y,rx,ry,c,a=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" opacity="${a}"/>`;
+let f,ink='#0d0c0c',ring='#fff',rim=1;
+if(skin=='glow')f=`<rect width="1000" height="1000" fill="#fff"/><g filter="url(#${n}B)">${B(330,520,90,190,'#FFC4B8')}${B(265,690,80,130,'#B5303F')}${B(385,650,72,170,'#FF5A5E')}${B(500,640,66,150,'#FF9478')}${B(600,600,62,160,'#FFCDB0')}${B(700,570,60,190,'#FF9A98')}${B(785,650,72,190,'#F5404F')}</g><g filter="url(#${n}b)">${B(505,872,170,40,'#fff',.8)}${B(520,235,240,105,'#fff',.95)}${B(500,420,120,70,'#fff',.55)}</g>`;
+if(skin=='ink'){f=`<rect width="1000" height="1000" fill="#141212"/><g filter="url(#${n}b)">${B(540,240,170,80,'#4a4042')}${B(270,720,80,90,'#7e2d34')}${B(400,770,80,80,'#FF4D55')}${B(530,790,70,70,'#FF8B73')}${B(700,760,90,90,'#C22F3D')}</g>`;ink='#fff';ring='';rim=.35}
+if(skin=='white'){f=`<rect width="1000" height="1000" fill="#fff"/><g filter="url(#${n}b)">${B(280,740,90,80,'#FF9C98')}${B(480,790,110,60,'#FFD0C8')}${B(720,740,80,90,'#FF8F8C')}</g>`;ink='#121212'}
+if(skin=='flat'){f=`<rect width="1000" height="1000" fill="${o.color}"/>`;ink=o.ink||'#fff';ring='';rim=0}
+const eyes=[[585,408],[700,401]].map(([x,y],i)=>eye=='happy'?`<path d="M${x-37} ${y+20}q37 -60 74 0" fill="none" stroke="${ink}" stroke-width="21" stroke-linecap="round"/>`:(eye=='blink'||(eye=='wink'&&i))?`<path d="M${x-37} ${y+4}q37 27 74 0" fill="none" stroke="${ink}" stroke-width="20" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="${y}" rx="${i?35:37}" ry="53" fill="${ink}" ${ring?`stroke="${ring}" stroke-width="7"`:''}/>`).join('');
+return `<defs><clipPath id="${n}c"><path d="${P}"/></clipPath><filter id="${n}b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="44"/></filter><filter id="${n}B" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="54"/></filter><filter id="${n}r" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter><filter id="${n}s" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="30"/></filter></defs>`
++(shadow&&rim?`<path d="${P}" fill="#000" opacity=".5" transform="translate(0 34)" filter="url(#${n}s)"/>`:'')
++`<g clip-path="url(#${n}c)">${f}${rim?`<path d="${P}" fill="none" stroke="#fff" stroke-width="22" opacity="${.8*rim}" filter="url(#${n}r)"/><path d="${P}" fill="none" stroke="#fff" stroke-width="9" opacity="${rim}"/>`:''}</g>${eyes}`
++(dot?`<circle cx="${o.dx||880}" cy="${o.dy||150}" r="50" fill="${dot}"/>`:'')}

@@ -1,0 +1,46 @@
+Post in this order: 09, 08, 07 ... 01. Your profile will then look like grid-preview.jpg.
+
+09 COMMENT SITE
+EN  Websites, online shops, SEO, branding. Comment SITE.
+FR  Sites web, boutiques en ligne, SEO, branding. Commentez SITE.
+DA  مواقع، متاجر أونلاين، SEO، لوغو. كتب SITE فالتعليقات.
+
+08 YOUR SHOP HERE
+EN  A photographer. A pizza place. A barber. Your shop is next. Comment SITE.
+FR  Un photographe. Une pizzeria. Un barbier. Le prochain, c'est vous. Commentez SITE.
+DA  مصور. بيتزيريا. حلاق. الدور ديالك دابا. كتب SITE فالتعليقات.
+
+07 LET'S BUILD SOMETHING
+EN  You bring the idea. We build the website. Comment SITE.
+FR  Vous avez l'idée. On construit le site. Commentez SITE.
+DA  نتا عندك الفكرة. حنا كنصاوبو الموقع. كتب SITE فالتعليقات.
+
+06 BARBER
+EN  Your chair is ready. So is your website. Barbers, comment SITE.
+FR  Votre fauteuil est prêt. Votre site aussi. Barbiers, commentez SITE.
+DA  الكرسي ديالك واجد. حتى الموقع ديالك. الحلاقة، كتبو SITE فالتعليقات.
+
+05 WE ARE OPEN TO YOUR IDEA
+EN  Tell us your idea in one line. Comment SITE.
+FR  Dites-nous votre idée en une phrase. Commentez SITE.
+DA  قول لينا الفكرة ديالك فجملة وحدة. كتب SITE فالتعليقات.
+
+04 PHOTO
+EN  A website that looks like your work. Photographers, comment SITE.
+FR  Un site qui ressemble à votre travail. Photographes, commentez SITE.
+DA  موقع كيشبه لخدمتك. المصورين، كتبو SITE فالتعليقات.
+
+03 WHAT WE DO
+EN  Four things. One studio. Which one do you need?
+FR  Quatre métiers. Un studio. Lequel vous faut-il ?
+DA  ربعة د الخدمات. ستوديو واحد. شنو خاصك؟
+
+02 REAL WEBSITES
+EN  Real websites. Open them, scroll them, use them. Comment SITE.
+FR  De vrais sites. À ouvrir, à parcourir, à utiliser. Commentez SITE.
+DA  مواقع حقيقية. حلها، دور فيها، خدم بيها. كتب SITE فالتعليقات.
+
+01 YOUR WEBSITE?
+EN  Your business is good. Your website? Comment SITE.
+FR  Votre business est bon. Votre site ? Commentez SITE.
+DA  البيزنس ديالك مزيان. والموقع ديالك؟ كتب SITE فالتعليقات.
