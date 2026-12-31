@@ -1,6 +1,6 @@
 # original scores. python score.py v18|v19|v20|v21 -> <v>/h.wav
-import os,sys;V=sys.argv[1];os.chdir('v13')
-s=open('au.py').read();exec(s[:s.index('# 0-2 nobody')]);os.chdir('../'+V)
+import os,sys;V=sys.argv[1];OUT=os.path.abspath(sys.argv[2]);os.chdir('v13')
+s=open('au.py').read();exec(s[:s.index('# 0-2 nobody')]);os.chdir(OUT)
 DUR={'v18':17,'v19':12,'v20':411/30,'v21':18,'m1':30,'m2':17,'m3':32,'m4':17}[V];N=int(DUR*SR);mus,bas,drm,fx=[np.zeros((N,2)) for _ in range(4)];kk=[];HOLE=[]
 E=60/105 if V=='v20' else .5
 def P(b,x,t,g=1,p=0):
@@ -169,7 +169,7 @@ if V=='m3':   # the bridge: a lonely music box, then the band arrives with the g
     for i in range(6):P(fx,tick(),18.7+i*.25,.7)
     P(fx,riser(.9),19.55,.7);P(fx,whoosh(.6),20.35,.9)
     for i in range(4):P(drm,snare(),20.5+i*.125,.12+.06*i)
-    ooo([(20.55,64),(20.8,79)],.42,-.2);HOLE.append((20.94,20.99))
+    pass;HOLE.append((20.94,20.99))
     # 21-30 the ghost builds
     P(fx,boom(1.4),21,1.3);P(drm,crash(2.2),21,.45);shine(21.05,1.1);beat(21,29.5);line(21,29.9,Em,4,((0,.6),(.75,.4),(1.5,.52),(2.75,.42),(3.5,.4)),((0,0),(.5,0),(1,12),(1.5,0),(2,7),(2.75,0),(3.25,10),(3.5,12)))
     for q in np.arange(21,29.5,.5):
@@ -179,7 +179,7 @@ if V=='m3':   # the bridge: a lonely music box, then the band arrives with the g
     for i,q in enumerate((22.15,22.75,23.65,24.25)):P(fx,pop(360+i*50,2),q,.9);P(fx,bell((79,83,88,91)[i],.8),q+.03,.45,.2*(-1)**i)
     P(fx,riser(.7),24.6,.5);shine(25.0,1.3);P(fx,boom(1.1),25.0,.8);P(drm,crash(1.6),25.0,.35)
     for q,n in((25.55,83),(26.6,88)):P(fx,thunk(),q,1.1);P(mus,key(n,1),q,.7);P(fx,pop(300,2.2),q+.2,.7)
-    ooo([(25.8,79),(26.8,83)],.42,.2)
+    pass
     for i,q in enumerate(np.arange(25.8,29.4,.25)):P(fx,tap(),q,.45,(-1)**i*.25)
     for i,n in enumerate((76,79,83,88,86,83,88,91)):P(mus,key(n,1),27.5+i*.25,.5,.2*(-1)**i)
     click(28.45,1);shine(28.55,1);
@@ -203,7 +203,7 @@ if V=='m4':   # the bridge in 17 s: tight plucks, snap, silence, drop at 8
     P(mus,key(75,1.2),5.8,.8);P(mus,key(71,1.2),6.2,.75);P(mus,key(67,1.4),6.6,.7)
     for i,q in enumerate(np.arange(6.2,6.95,.14)):P(fx,tap(),q,1.0-.13*i,-.3)
     for q,n in((7.0,71),(7.25,76),(7.5,79)):P(mus,key(n,1),q,.75);P(fx,tick(),q,1)
-    P(fx,riser(.9),7.0,.8);P(fx,whoosh(.45),7.5,1);ooo([(7.62,64),(7.8,79)],.42,-.2)
+    P(fx,riser(.9),7.0,.8);P(fx,whoosh(.45),7.5,1);pass
     for i in range(4):P(drm,snare(),7.5+i*.115,.14+.07*i)
     HOLE.append((7.94,7.99))
     P(fx,boom(1.4),8,1.3);P(drm,crash(2.2),8,.45);shine(8.05,1.1);beat(8,14.7);line(8,14.9,Em,4,((0,.6),(.75,.4),(1.5,.52),(2.75,.42),(3.5,.4)),((0,0),(.5,0),(1,12),(1.5,0),(2,7),(2.75,0),(3.25,10),(3.5,12)))
@@ -213,7 +213,7 @@ if V=='m4':   # the bridge in 17 s: tight plucks, snap, silence, drop at 8
     for a in(8.41,8.82):P(fx,whoosh(.3),a,.6);P(fx,thunk(),a+.38,1.1)
     for i,q in enumerate((8.86,9.31,9.99,10.44)):P(fx,pop(360+i*50,2),q,.9);P(fx,bell((79,83,88,91)[i],.8),q+.03,.45,.2*(-1)**i)
     P(fx,riser(.6),10.45,.5);shine(11,1.3);P(fx,boom(1.1),11,.9);P(drm,crash(1.6),11,.35)
-    P(fx,thunk(),11.5,1.1);P(mus,key(88,1),11.5,.7);P(fx,pop(300,2.2),11.8,.7);ooo([(11.7,79),(12,83)],.42,.2)
+    P(fx,thunk(),11.5,1.1);P(mus,key(88,1),11.5,.7);P(fx,pop(300,2.2),11.8,.7);pass
     for i,q in enumerate(np.arange(11.75,14.4,.21)):P(fx,tap(),q,.45,(-1)**i*.25)
     for i,n in enumerate((76,79,83,88,86,83,88,91)):P(mus,key(n,1),12.5+i*.25,.5,.2*(-1)**i)
     click(13.55,1);shine(13.65,1)
@@ -222,4 +222,11 @@ if V=='m4':   # the bridge in 17 s: tight plucks, snap, silence, drop at 8
     P(fx,boom(1.4),15,1.3);P(drm,crash(2),15,.45);shine(15.2,1.1);P(fx,pop(280,2.4),15.55,1);beat(15,16.6);line(15,16.6,[Em[0],Em[2]],4,((0,.6),(.75,.4),(1.5,.5),(2.5,.45)),((0,0),(.75,0),(1.5,12),(2,7),(3,10)))
     for i,n in enumerate((76,79,83,88)):P(mus,key(n,1),15.02+i*.25,.55,.2)
     P(fx,whoosh(.45),16.55,.8)
+if V in('m3','m4'):   # the wolf: his wheels on the planks, the jump, the roof, the end card
+    r0,j0,l0,c0=(20.35,24.72,25.3,30) if V=='m3' else (7.65,10.79,11.3,15)
+    for i,q in enumerate(np.arange(r0,j0,.09)):P(fx,tick(),q,.34+.12*(i%3==0),-.3+.6*i*.09/(j0-r0))
+    P(fx,whoosh(.4),j0-.1,.9,.3);P(fx,boing(.35),j0,.35,.3);P(fx,thunk(),l0,1.4,.3);P(fx,boom(.6),l0,.45,.3)
+    P(fx,whoosh(.3),c0+.06,.9);P(fx,thunk(),c0+.35,1.5);P(fx,boing(.35),c0+.36,.3)
+    for i in range(5):P(fx,pop(300+i*55,1.8),c0+.4+i*.05,.5,(-.4,-.2,0,.2,.4)[i])
+    P(fx,whoosh(.25),c0+.5,.6,.4);click(c0+1.37,1.1)
 t=S2[J2:].replace("mix[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]**1.4","f=int(.012*SR);mix[:f]*=np.linspace(0,1,f)[:,None];mix[-f:]*=np.linspace(1,0,f)[:,None]");exec(t)
