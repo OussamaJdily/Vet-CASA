@@ -55,7 +55,7 @@ function act1(t){const te=Math.floor(t*12)/12,b=Math.floor(t*7)%3,u=io(g(t,4.9,6
  // wool comes off
  const wt=Math.floor(t*24)/24,gw=g(wt,7.75,BURST-.12),ex=wt-BURST+.12;
  const sc={x:292,y:1506,k:1.55};
- if(t>=BURST-.14)rig(wolfO(t));
+ if(t>=BURST-.14){x.save();x.translate(0,-gr*gr*700);rig(wolfO(t));x.restore()}
  if(gw>0&&ex<1.5){const r=rnd(4);x.lineCap='round';for(let i=0;i<230;i++){const a=r()*6.2832,R=Math.sqrt(r()),s0=r(),sz=22+r()*34,sp0=500+r()*1500,w=7+r()*8,ro=r()*6;if(ex<0&&s0>gw*1.25)continue;const px=500+Math.cos(a+wt*2.4*(1-R))*R*330,py=1210+Math.sin(a+wt*2.4*(1-R))*R*300,e=Math.max(0,ex),X=px+Math.cos(a)*sp0*e,Y=py+Math.sin(a)*sp0*e*.9+900*e*e-160*e;if(Y>2050||X<-90||X>1170)continue;x.strokeStyle=K;x.fillStyle=K;const big=ex<0?1+gw*.35:1-cl(e/1.5)*.4;if(ex<.05){x.beginPath();x.arc(X,Y,sz*.92*big,0,7);x.fill()}curl(x,X,Y,sz*big,ro+wt*7,w);if(i%3==0){x.strokeStyle='rgba(236,233,226,.75)';curl(x,X,Y,sz*.8*big,ro+wt*7,1.8)}}}
  // the question
  if(t>10.55&&t<12.4){const q=sp(te-10.6,9,7)*(1-io(g(t,11.85,12.2)));sheep(x,mix(-560,-22,q),1560,1.22,0,{b,ph:te*9,walk:te<11?1:0,eye:te>10.95?1:.4,hr:te>10.95&&te<11.9?-.12:0,lx:7,ly:-3})}
