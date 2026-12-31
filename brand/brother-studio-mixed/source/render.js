@@ -1,0 +1,6 @@
+// node render.js s w h "t t t" | node render.js f w h alpha a b out
+const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');(async()=>{const[,,m,w,h,...r]=process.argv;const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+__dirname+'/film.html');
+if(m=='s'){await p.evaluate(([w,h])=>setup(w,h,0),[+w,+h]);let i=0;for(const t of r[0].split(' '))fs.writeFileSync(`st/${String(i++).padStart(3,'0')}.png`,Buffer.from(await p.evaluate(t=>seek(t,4),+t),'base64'))}
+else{const al=+r[0];await p.evaluate(([w,h,a])=>setup(w,h,a),[+w,+h,al]);const f=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','60','-c:v','png','-i','-',...(al?['-c:v','prores_ks','-profile:v','4444','-pix_fmt','yuva444p10le','-threads','1']:['-vf','format=rgb24,scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','slow','-crf','13','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-threads','2']),r[3]],{stdio:['pipe','inherit','inherit']});
+for(let i=+r[1];i<+r[2];i++){const d=Buffer.from(await p.evaluate(t=>seek(t,8),(i+.5)/60),'base64');if(!f.stdin.write(d))await new Promise(z=>f.stdin.once('drain',z))}f.stdin.end();await new Promise(z=>f.on('close',z))}
+await b.close()})()
