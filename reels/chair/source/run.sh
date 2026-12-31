@@ -1,0 +1,4 @@
+cd "$(dirname "$0")"; seq ${1:-0} 34 1019 | xargs -P 4 -I{} sh -c 'node render.js f {} $(({}+34))'; seq 0 34 1019 | awk '{printf "file seg_%04d.mkv\n",$1}' > sl.txt
+ffmpeg -v error -y -f concat -safe 0 -i sl.txt -i h.wav -af "loudnorm=I=-14:TP=-2:LRA=11,aresample=192000,alimiter=limit=0.55:attack=2:release=60:level=false,aresample=48000" -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -crf 15 -preset medium -r 60 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 320k -t 17 -movflags +faststart final.mp4
+ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,r_frame_rate,nb_read_frames,duration -of csv=p=0 final.mp4; ffmpeg -hide_banner -nostats -i final.mp4 -vn -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E "I:|Peak:"
+ffmpeg -v error -y -i final.mp4 -vf "fps=2.6,scale=190:-1,tile=11x4:padding=4" -frames:v 1 q.png; echo DONE
